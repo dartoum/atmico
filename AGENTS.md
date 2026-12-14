@@ -41,9 +41,15 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   van Device Access is iets anders). Niet "Matter" of het Matter-logo gebruiken in de
   communicatie. Later kan: samenwerken met een bedrijf met eigen VID, of zelf
   certificeren bij een paar honderd stuks per jaar; de firmware hoeft daarvoor niet om.
-- Google-route nog uitzoeken in fase A1: (1) de maker zet het Gmail-adres van de klant
-  als lid in zijn eigen developer-project, of (2) de klant maakt zelf een project aan.
-  Tot dan verwijst de installatiepagina voor Google naar de maker.
+- Google-route: de klant maakt zelf een project aan in de Google Home Developer Console,
+  met een stap-voor-stap-uitleg op de installatiepagina (na test in fase A1). Verworpen:
+  de maker zet Gmail-adressen van klanten in zijn eigen project, want de maker bewaart
+  geen persoonsgegevens van klanten (besluit 2026-12-14).
+- Geen support (besluit maker, 2026-12-14): zoals bij een onderdeel van TinyTronics; de
+  koper weet zelf wat hij ermee doet. Gevolgen: de installatiepagina moet zelfstandig te
+  volgen zijn (geen "neem contact op" als oplossing), en er komt geen diagnose-op-afstand.
+- Behuizing: altijd PETG (hittebestendiger dan PLA; in een verwarmende binnenunit kan het
+  boven 50 °C worden). Niet onder de warmtewisselaar leggen (condens).
 - Verworpen: aparte nieuwe repo naast de installer (maker wilde deze hergebruiken);
   een bordje met 8 MB flash (geen kant-en-klaar bordje met 12V-voeding en 5V-level-
   shifter; 4 MB is genoeg, ook voor meerdere merken in één firmware).
@@ -194,6 +200,19 @@ het tweede merk. Wat uit de ESPHome-tijd blijft gelden:
   hun product is.
 
 ## Open punten
+- Firmware-updates moeten ondertekend zijn (secure boot / gesigneerde OTA-images); de
+  sleutel offline, nooit in de repo. Anders kan wie het GitHub-account overneemt alle
+  dongles overnemen.
+- SB1-standaard voor productie kiezen. Bij de maker: airco-1 en -3 dicht, airco-2 open,
+  alle drie stabiel met hberntsen. Voorlopige voorkeur: dicht.
+- Lijst met geteste typenummers bijhouden; vóór levering het typenummer vragen.
+- Multi-split: een klant kan in een app de ene unit op verwarmen en de andere op koelen
+  zetten (foutcode op de buitenunit). Minstens een waarschuwing op de installatiepagina;
+  onderzoeken of de firmware het kan voorkomen.
+- Installatiepagina zonder "neem contact op" maken (zie besluit geen support), inclusief
+  de Google-uitleg na fase A1.
+- Risico: Apple/Google kunnen ongecertificeerde apparaten strenger gaan weren; Google
+  schrijft al dat een test-VID niet in consumentenproducten hoort. Vooraf melden aan kopers.
 - CE/RED/GPSR en aansprakelijkheid (bewust later; zie git-historie voor de eerdere notities).
 - CI-build voor de Matter-firmware (de oude ESPHome-workflows zijn weg; nu alleen lokaal).
 - Firmware-updates zonder USB (punt 4 van 2026-12-14): met een test-VID doen Apple en
