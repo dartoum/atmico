@@ -50,8 +50,17 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   "lamellen zwaaien". Gekozen omdat Matter daar geen veld voor heeft en elke app een
   schakelaar toont. Onbekend tot de test: welke naam de apps aan deze schakelaars geven
   (zonder label waarschijnlijk iets generieks; gebruiker kan hernoemen).
-- Lagen: `main/` (Matter) kent alleen `components/mhi_ac/include/ac_driver.h`.
-  Een nieuw merk = een nieuwe component met dezelfde header. `ac_driver.h` is
+- Lagen: `main/` (Matter) kent alleen `components/ac_driver/include/ac_driver.h`.
+  Een nieuw merk = een nieuwe component achter die header. De driver kies je bij het
+  bouwen met `-DAC_DRIVER=mhi|sim` (CMake sluit de andere uit via EXCLUDE_COMPONENTS);
+  bij het tweede echte merk wordt dat een keuze tijdens runtime (zie Koers).
+- Nep-airco (`components/ac_sim`, build `-B build-sim -DAC_DRIVER=sim`): om alle
+  Matter-diensten te testen zonder een airco open te maken. Bevestigt commando's na
+  1 s, negeert ze zonder actieve modus (zoals MHI), zet <18 °C buiten verwarmen op 18,
+  kamertemperatuur kruipt 0,1 °C per 10 s naar het setpoint (uit: naar 20 °C).
+  Reden (maker, 2026-12-14): alle airco's hebben al een ESPHome-dongle; die niet via
+  OTA ombouwen naar Matter, want de partitietabel verschilt en een mislukte update
+  kan alleen via USB hersteld worden (airco open). `ac_driver.h` is
   C++17; de MHI-core van hberntsen is C++20 en blijft achter die header.
 - MHI-core: vier bestanden ongewijzigd uit hberntsen/mhi-ac-ctrl-esp32, commit
   1e33554041 (MIT, LICENSE in de map). Pins: SCK 21, MOSI 48, MISO 34,
@@ -78,9 +87,14 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   Fabrieksreset kan nu alleen door de flash te wissen.
 - Gemeten 2026-12-14 (met auto en de twee schakelaars): binary 1,43 MB in een
   OTA-slot van 1,875 MB (24% vrij), DIRAM ~51%. Partities = esp-matter light-voorbeeld (4 MB, twee OTA-slots).
-- NIET getest: niets op hardware. Volgende stap: flashen op een los bordje, koppelen
-  met Apple Home en Google Home (testcode/QR van esp-matter, test-VID 0xFFF1), dan aan
-  de airco: lezen, setpoint, modus, ventilator, en frame-fouten.
+- NIET getest: niets op hardware. Volgende stap (bordjes besteld 2026-12-14):
+  1. Sim-build op een los bordje via USB; koppelen met Apple Home, Google Home, Alexa,
+     HA en SmartThings (testcode/QR van esp-matter staat in de log, test-VID 0xFFF1).
+     Noteren hoe elke app modi, auto, ventilator en de twee schakelaars toont.
+     HA draait als Container (geen add-ons): voor de Matter-integratie is een aparte
+     python-matter-server-container nodig.
+  2. Pas daarna één airco openmaken en de dongle wisselen voor de MHI-build: lezen,
+     setpoint, modus, ventilator, stil, swing en frame-fouten.
 - Twee bekende gaten in hberntsen blijven: (1) een commando geldt als verstuurd zodra er
   een geldig frame van de airco binnenkomt, zonder controle dat het is toegepast;
   (2) valt SPI weg, dan blijft de laatste stand staan (+1 frame-fout per 10 s,

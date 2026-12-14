@@ -33,6 +33,19 @@ set(EXTRA_COMPONENT_DIRS
     "${ESP_MATTER_PATH}/device_hal/device"
     ${extra_components_dirs_append})
 
+# Welke airco-driver: mhi (standaard) of sim (nep-airco, testen zonder airco).
+# Bijv.: idf.py -B build-sim -DAC_DRIVER=sim build
+set(AC_DRIVER "mhi" CACHE STRING "Airco-driver: mhi of sim")
+set_property(CACHE AC_DRIVER PROPERTY STRINGS mhi sim)
+if(AC_DRIVER STREQUAL "sim")
+    set(EXCLUDE_COMPONENTS mhi_ac)
+elseif(AC_DRIVER STREQUAL "mhi")
+    set(EXCLUDE_COMPONENTS ac_sim)
+else()
+    message(FATAL_ERROR "Onbekende AC_DRIVER '${AC_DRIVER}' (kies mhi of sim)")
+endif()
+message(STATUS "open-airco: airco-driver = ${AC_DRIVER}")
+
 project(open-airco)
 
 idf_build_set_property(CXX_COMPILE_OPTIONS "-std=gnu++17;-Os;-DCHIP_HAVE_CONFIG_H;-Wno-overloaded-virtual" APPEND)

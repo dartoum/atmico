@@ -5,9 +5,11 @@ ESP-IDF-project voor de TinyTronics Universal Air Conditioning Controller (ESP32
 modus, setpoint, kamertemperatuur, ventilatorstand).
 
 - `main/` — de Matter-kant (esp-matter). Kent alleen `ac_driver.h`.
+- `components/ac_driver/` — `ac_driver.h`, de grens tussen Matter en een merk.
+- `components/ac_sim/` — nep-airco voor testen zonder airco (zie onder).
 - `components/mhi_ac/` — MHI-driver: de core van
   [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) (MIT,
-  ongewijzigd) plus `ac_driver_mhi.cpp`. Een ander merk wordt een eigen component met
+  ongewijzigd) plus `ac_driver_mhi.cpp`. Een ander merk wordt een eigen component achter
   dezelfde `ac_driver.h`.
 
 ## Bouwen
@@ -26,3 +28,18 @@ idf.py size
 ```
 
 Flashen en logs via USB: `idf.py -p /dev/cu.usbmodem101 flash monitor`.
+
+## Testen zonder airco (nep-airco)
+
+Een testbuild met `components/ac_sim` in plaats van de MHI-driver. Commando's worden na
+~1 s "bevestigd", de kamertemperatuur kruipt naar het setpoint, en zonder koppeling
+(actieve modus uit) worden commando's genegeerd, net als bij de echte airco.
+Alleen USB-voeding nodig; niets aansluiten op de padrijen.
+
+```bash
+idf.py -B build-sim -DAC_DRIVER=sim build
+idf.py -B build-sim -p /dev/cu.usbmodem101 flash monitor
+```
+
+De log begint met `NEP-AIRCO actief`. De koppelcode (QR en handmatige code) staat in
+dezelfde log bij het opstarten; dit zijn de testcodes van esp-matter.
