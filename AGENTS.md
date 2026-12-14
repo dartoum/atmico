@@ -16,8 +16,15 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
 - Eigen firmware in ESP-IDF + esp-matter, niet via de ESPHome-Matter-component
   (DavidvtWout/esphome-matter): die was in 2026-12 experimenteel en de thermostaat
   zat in een niet-gemergde PR.
-- Eén firmware per merk, niet één voor alle merken: zo past alles in de 4 MB flash
-  van het bordje. De wizard laat later het merk kiezen.
+- Eén dongle (hetzelfde bordje) voor alle merken; per merk verschilt alleen de kabel
+  (MHI: JST-XH 2,5 mm op de binnenste padrij; Mitsubishi Electric CN105 en Panasonic
+  CN-CNT: JST-PA 2,0 mm, UART, vermoedelijk de buitenste padrij — nog bevestigen).
+- Eén firmware voor alle merken (besluit 2026-12-14), vanaf het tweede merk: bij de
+  installatie kiest de gebruiker het merk en het bordje onthoudt dat (NVS). Tot dan
+  alleen MHI. Waarom het past: Matter neemt ~1,4 MB, de MHI-driver 11 KB; een
+  UART-driver wordt naar verwachting even klein, binnen het OTA-slot van 1,875 MB.
+  Eerder stond hier "één firmware per merk vanwege 4 MB"; dat bleek na meten niet nodig.
+  Automatisch merk herkennen is mogelijk maar voegt weinig toe (de kabel verschilt toch).
 - Diensten: elke Matter-controller, niet per dienst gebouwd. Testdoel: Apple Home,
   Google Home, Amazon Alexa, Home Assistant (Matter-integratie), Samsung SmartThings.
   Eén bordje kan tegelijk in meerdere zitten (multi-admin, CONFIG_MAX_FABRICS=5).
@@ -30,7 +37,7 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   (gratis) Google Developer Console. Nog na te lopen bij de eerste koppeltest.
 - Verworpen: aparte nieuwe repo naast de installer (maker wilde deze hergebruiken);
   een bordje met 8 MB flash (geen kant-en-klaar bordje met 12V-voeding en 5V-level-
-  shifter; met één firmware per merk is 4 MB genoeg).
+  shifter; 4 MB is genoeg, ook voor meerdere merken in één firmware).
 
 ## Firmware (`firmware/`)
 - Zie `firmware/README.md` voor bouwen. ESP-IDF v6.0.2, esp-matter master van
@@ -94,9 +101,14 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   Standaard open laten; de zelftest moet aangeven wanneer SB1 alsnog nodig is.
 - Testen vóór verzenden (als de maker soldeert): geen kortsluiting tussen naburige pinnen,
   voeden via de header met 12V uit een labvoeding (niet USB), opstarten en wifi.
-- Andere merken (nog niet gekozen of getest): Panasonic via CN-CNT (5V-UART, JST-PA 5-polig,
-  DomiStyle/esphome-panasonic-ac als bron om te porten), Mitsubishi Electric via CN105.
-  Pas oppakken met een testadres voor dat merk.
+- Volgorde (besluit 2026-12-14): eerst MHI volledig op hardware (koppelen, alle
+  diensten, bediening), pas daarna een tweede merk; wie het eerst een testadres heeft.
+  Kandidaten: Mitsubishi Electric via CN105 (5V-UART 2400/9600 8E1; pins 1=12V meestal
+  ongebruikt, 2=GND, 3=5V, 4=TX van de airco, 5=RX naar de airco; testadres: ouders van
+  de maker, typenummer nog opvragen) en Panasonic via CN-CNT (5V-UART; oudere variant
+  CN-CNT, nieuwere CN-WLAN met ander protocol; bron DomiStyle/esphome-panasonic-ac).
+  Licentie nakijken vóór overnemen: ESPHome-C++ is vermoedelijk GPLv3 (botst met
+  Apache-2.0); dan zelf schrijven naar het protocol.
 
 ## Zelftest (nog te bouwen)
 Een MISO-probleem geeft geen frame-fouten, maar genegeerde commando's. Test daarom:
@@ -108,7 +120,7 @@ eventueel SB1 dichtsolderen.
 De pagina en GitHub Pages (`publish-pages.yml`) zijn blijven staan; Pages serveert nog
 de laatste ESPHome-release (26.12.1). Bij Matter verandert de flow: wifi gaat via de
 Home-app tijdens het koppelen (BLE + QR-code), dus `improv_serial` en de HA-stap vallen
-weg, en per merk een eigen firmware. Wat blijft gelden:
+weg, en er komt een merkkeuze bij (één firmware voor alle merken). Wat blijft gelden:
 - Eén stap per scherm, stap in de URL (`#stap-3`), zonder JS alle stappen onder elkaar.
 - Voorwaarden-stap met losse, concrete verklaringen om af te vinken plus link naar de
   volledige tekst; "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel), foutsamenvatting
