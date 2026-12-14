@@ -19,6 +19,8 @@
 #include <common_macros.h>
 
 #include <app/server/CommissioningWindowManager.h>
+
+#include "status.h"
 #include <app/server/Server.h>
 
 #include "ac_driver.h"
@@ -476,5 +478,6 @@ extern "C" void app_main()
 
     ac::init();
     xTaskCreate(poll_task, "ac_poll", 4096, nullptr, 5, nullptr);
+    status::start();
     ESP_LOGI(TAG, "open-airco gestart, endpoint %u", s_ep);
 }

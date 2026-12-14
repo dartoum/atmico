@@ -17,11 +17,12 @@ Een criterium aanpassen mag, maar alleen in een aparte commit met de reden erbij
 ## Fase A1 — nep-airco, netjes (los bordje aan USB)
 Build: `idf.py -B build-sim -DAC_DRIVER=sim build`. Log begint met `NEP-AIRCO actief (netjes)`.
 Per dienst afzonderlijk: Apple Home, Google Home, Alexa, Home Assistant, SmartThings.
-Criterium toegevoegd 2026-12-14 (vóór de eerste test): S5 en R11, na de verbindingsbewaking.
+Criterium toegevoegd 2026-12-14 (vóór de eerste test): S5 en R11, na de verbindingsbewaking;
+K14 t/m K17, na de eigen koppelcode, het lampje, de reset en de installatiepagina.
 
 | # | Test | Geslaagd als |
 |---|---|---|
-| K1 | Koppelen met de testcode uit de log | Het apparaat staat in de app. Een waarschuwing "niet gecertificeerd" mag; noteer welke extra stappen nodig waren (bijv. Google Developer Console). |
+| K1 | Koppelen met de QR-code van de sticker (`tools/nieuw-apparaat.sh`) | Het apparaat staat in de app. Een waarschuwing "niet gecertificeerd" mag; noteer welke extra stappen nodig waren (bijv. Google Developer Console). |
 | K2 | Hoe het apparaat verschijnt | Noteren: type (airco/thermostaat), naam, welke bediening zichtbaar is. Geen slaagcriterium, wel verplicht invullen. |
 | K3 | Aan en uit vanuit de app | Log toont `Airco bevestigt aan/uit` en de app toont de nieuwe stand binnen 3 s. |
 | K4 | Elke modus die de app aanbiedt | Per modus: bevestigd in de log en zichtbaar in de app binnen 3 s. Noteer welke modi de app aanbiedt. |
@@ -34,6 +35,10 @@ Criterium toegevoegd 2026-12-14 (vóór de eerste test): S5 en R11, na de verbin
 | K11 | Meerdere diensten tegelijk | Gekoppeld aan minstens 2 diensten waaronder HA; een wijziging in dienst X staat binnen 5 s in HA. |
 | K12 | Ontkoppelen uit alle diensten | Log `Actieve modus uit`; daarna worden commando's genegeerd (log `genegeerd`). |
 | K13 | Herstart (USB eruit en erin) | Binnen 2 min weer bereikbaar in alle gekoppelde diensten, met de juiste stand. |
+| K14 | Naam in de app | De app toont fabrikant "open-airco" en product "Airco (test)" of "Airco MHI", niet "TEST_VENDOR". Noteer hoe de twee schakelaars heten. |
+| K15 | Lampje | Elk patroon uit `main/status.cpp` gezien op het juiste moment: langzaam vóór koppelen, aan na koppelen (na 5 min uit), snel met de router uit, 2 flitsen in storingsmodus tijdens een onderbreking. Noteer of het lampje omgekeerd werkt (dan polariteit omdraaien). |
+| K16 | Fabrieksreset | BOOT 10 s: dongle verdwijnt uit de apps, lampje weer langzaam, en dezelfde sticker koppelt opnieuw. Korter dan 10 s loslaten: er gebeurt niets. |
+| K17 | Installatiepagina | Stappen 2 t/m 4 van de pagina gevolgd door iemand anders dan de maker, zonder hulp; noteer waar die vastliep. |
 
 ## Fase A2 — nep-airco, storingsmodus (minstens 30 min)
 Build: `idf.py -B build-sim-storing -DAC_DRIVER=sim -DAC_SIM_CHAOS=ON build`. Log begint

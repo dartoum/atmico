@@ -32,9 +32,18 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   HA-automatisering.
 - Lamellen links-rechts, 3D auto, buitentemperatuur en energie: nog niet in Matter;
   pas na de eerste hardwaretest beslissen hoe (zie wat de apps tonen).
-- Certificering (CSA) en juridische zaken bewust later. Gevolg nu: Apple toont een
-  waarschuwing "niet-gecertificeerd"; Google wil een testapparaat eenmalig in de
-  (gratis) Google Developer Console. Nog na te lopen bij de eerste koppeltest.
+- Geen certificering (besluit maker, 2026-12-14): CSA-lidmaatschap ($7.500/jaar) plus
+  $3.000 per product plus testlab is te duur voor verkoop via via. Dongles worden door de
+  maker gesoldeerd, in een eigen behuizing gezet en kant-en-klaar geleverd; de klant
+  steekt alleen de stekker in CNS en koppelt. Gevolgen: test-VID 0xFFF1 / PID 0x8000 en
+  het test-DAC van esp-matter; Apple toont "niet-gecertificeerd" (wegklikken mag); Google
+  Home wil een project in de Google Home Developer Console (kosten niet bevestigd; de $5
+  van Device Access is iets anders). Niet "Matter" of het Matter-logo gebruiken in de
+  communicatie. Later kan: samenwerken met een bedrijf met eigen VID, of zelf
+  certificeren bij een paar honderd stuks per jaar; de firmware hoeft daarvoor niet om.
+- Google-route nog uitzoeken in fase A1: (1) de maker zet het Gmail-adres van de klant
+  als lid in zijn eigen developer-project, of (2) de klant maakt zelf een project aan.
+  Tot dan verwijst de installatiepagina voor Google naar de maker.
 - Verworpen: aparte nieuwe repo naast de installer (maker wilde deze hergebruiken);
   een bordje met 8 MB flash (geen kant-en-klaar bordje met 12V-voeding en 5V-level-
   shifter; 4 MB is genoeg, ook voor meerdere merken in één firmware).
@@ -102,13 +111,24 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   uit na 15 min zonder HA". Open vraag: willen we die terugval (airco uit als niemand
   meer verbonden is) bij Matter ook? Nu niet.
 - Geen devkit-HAL (`device_hal/device/hollow`): de S3-devkit-HAL zet een LED op GPIO48,
-  dat is MOSI. Daardoor ook (nog) geen fabrieksreset-knop en geen status-LED (IO14).
-  Fabrieksreset kan nu alleen door de flash te wissen.
+  dat is MOSI. Lampje en knop zitten daarom in `main/status.cpp`: lampje GPIO14 (dezelfde
+  pin als ESPHome's status_led), BOOT-knop GPIO0 10 s = fabrieksreset (wist koppelingen en
+  wifi, niet de fctry-partitie). Patronen: langzaam = niet gekoppeld, snel = geen wifi,
+  2 flitsen = geen airco, 3 flitsen = geen fabrieksgegevens, aan = goed (na 5 min uit,
+  want het zit in de airco). Polariteit (actief hoog) nog niet op het bordje bevestigd.
+- Fabrieksgegevens per dongle (fctry-partitie op 0x3E0000): eigen koppelcode
+  (passcode + discriminator), vendor-naam "open-airco", productnaam, serienummer.
+  Maken met `firmware/tools/nieuw-apparaat.sh <serienr> [-p poort]` (esp-matter-mfg-tool);
+  uitvoer in `firmware/apparaten/` (gitignored: koppelcodes) met QR, sticker.html en
+  register.csv. Het register is de enige plek om een verloren sticker terug te vinden:
+  back-up maken, nooit committen. Zonder fctry start de firmware wel, maar meldt dat en
+  knippert 3 keer. Het koppelvenster (BLE) gaat na 15 min dicht (esp-matter-standaard);
+  stroom eraf en erop opent het weer.
 - Gemeten 2026-12-14 (met auto en de twee schakelaars): binary 1,43 MB in een
   OTA-slot van 1,875 MB (24% vrij), DIRAM ~51%. Partities = esp-matter light-voorbeeld (4 MB, twee OTA-slots).
 - NIET getest: niets op hardware. Volgende stap (bordjes besteld 2026-12-14):
   1. Volg TESTPLAN.md. Sim-build op een los bordje via USB; koppelen met Apple Home, Google Home, Alexa,
-     HA en SmartThings (testcode/QR van esp-matter staat in de log, test-VID 0xFFF1).
+     HA en SmartThings (eerst `tools/nieuw-apparaat.sh` voor een koppelcode, test-VID 0xFFF1).
      Noteren hoe elke app modi, auto, ventilator en de twee schakelaars toont.
      HA draait als Container (geen add-ons): voor de Matter-integratie is een aparte
      python-matter-server-container nodig.
@@ -149,20 +169,23 @@ setpoint +1 °C zonder de airco aan te zetten, wachten tot de airco het terugmel
 (max ~15 s), terugzetten. Lukt dat niet terwijl lezen wel werkt: MISO-spanning meten en
 eventueel SB1 dichtsolderen.
 
-## Wizard-pagina (static/) — nog uit de ESPHome-tijd
-De pagina en GitHub Pages (`publish-pages.yml`) zijn blijven staan; Pages serveert nog
-de laatste ESPHome-release (26.12.1). Bij Matter verandert de flow: wifi gaat via de
-Home-app tijdens het koppelen (BLE + QR-code), dus `improv_serial` en de HA-stap vallen
-weg, en er komt een merkkeuze bij (één firmware voor alle merken). Wat blijft gelden:
+## Installatiepagina (static/, GitHub Pages)
+Sinds 2026-12-14 voor de Matter-dongle: start, voorwaarden, inbouwen, koppelen (per app
+in een uitklapper: Apple, Google, HA, overige), controleren (met lampje en reset). Geen
+software-installatie meer: de dongle komt geflasht. Wifi gaat via de app tijdens het
+koppelen. `publish-pages.yml` haalt geen releases meer op (de oude ESPHome-binaries
+staan dus niet meer op Pages; de GitHub-releases 26.12.x zelf bestaan nog).
+Knopteksten per app zijn nog niet gecontroleerd (fase A1). Een merkkeuze komt erbij bij
+het tweede merk. Wat uit de ESPHome-tijd blijft gelden:
 - Eén stap per scherm, stap in de URL (`#stap-3`), zonder JS alle stappen onder elkaar.
 - Voorwaarden-stap met losse, concrete verklaringen om af te vinken plus link naar de
   volledige tekst; "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel), foutsamenvatting
-  met focus. Akkoord in localStorage (`mhi-ac-voorwaarden`, versie 1).
+  met focus. Akkoord in localStorage (`open-airco-voorwaarden`, versie 2).
 - Illustraties in IKEA-stijl: lijntekeningen, één handeling per kader, "niet zo"-kader
   (`.frame.is-wrong`), gebaseerd op eigen foto's van de maker.
 - Tokens als CSS-variabelen bovenin `wizard.css`, licht/donker via `prefers-color-scheme`,
   systeemletter (geen webfont).
-- Privacyregel op het startscherm. ESP Web Tools via unpkg.
+- Privacyregel op het startscherm. Geen externe scripts meer (ESP Web Tools is weg).
 - Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
 
 ## Licentie en naam
@@ -173,4 +196,5 @@ weg, en er komt een merkkeuze bij (één firmware voor alle merken). Wat blijft 
 ## Open punten
 - CE/RED/GPSR en aansprakelijkheid (bewust later; zie git-historie voor de eerdere notities).
 - CI-build voor de Matter-firmware (de oude ESPHome-workflows zijn weg; nu alleen lokaal).
-- Eigen Matter-onboarding (QR/setupcode per bordje) in plaats van de testcode.
+- Firmware-updates zonder USB (punt 4 van 2026-12-14): met een test-VID doen Apple en
+  Google geen updates; de dongle moet ze zelf ophalen (bijv. van GitHub-releases).

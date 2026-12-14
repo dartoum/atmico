@@ -21,6 +21,7 @@
 // Er is geen hardware nodig; alleen USB-voeding.
 #include "ac_driver.h"
 
+#include <atomic>
 #include <cmath>
 
 #include <esp_log.h>
@@ -66,7 +67,7 @@ static uint32_t s_frame_errors = 0;
 static int64_t s_next_frame_error = 0;
 static int64_t s_next_outage = 0;   // begin van de volgende onderbreking
 static int64_t s_outage_end = 0;    // 0 = geen onderbreking bezig
-static int64_t s_last_frame = 0;    // laatste "geldige frame"
+static std::atomic<int64_t> s_last_frame{0}; // laatste "geldige frame" (ook gelezen door status)
 static constexpr int64_t kOutageUs = 60 * kSecond;
 
 static uint32_t rnd(uint32_t lo, uint32_t hi) // inclusief
@@ -177,7 +178,8 @@ uint32_t frame_errors()
 
 bool connected()
 {
-    return s_last_frame != 0 && esp_timer_get_time() - s_last_frame < 30 * kSecond;
+    const int64_t last = s_last_frame.load();
+    return last != 0 && esp_timer_get_time() - last < 30 * kSecond;
 }
 
 static const char *mode_name(Mode m)

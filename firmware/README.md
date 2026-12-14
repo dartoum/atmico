@@ -29,6 +29,25 @@ idf.py size
 
 Flashen en logs via USB: `idf.py -p /dev/cu.usbmodem101 flash monitor`.
 
+## Een dongle klaarmaken (koppelcode en sticker)
+
+Elke dongle krijgt een eigen koppelcode, naam en serienummer in de fabriekspartitie.
+Zonder die partitie start de firmware wel, maar is hij niet te koppelen (lampje: drie
+flitsen). Eenmalig: `python -m pip install esp-matter-mfg-tool` (in de ESP-IDF-omgeving).
+
+```bash
+tools/nieuw-apparaat.sh OA-0001 -p /dev/cu.usbmodem101
+```
+
+Uitvoer in `apparaten/OA-0001/`: `fctry.bin`, `qr.png` en `sticker.html` (print op
+50 x 30 mm). Elke dongle komt in `apparaten/register.csv`. Die map staat in .gitignore:
+koppelcodes zijn geheim. Maak er wel een back-up van; een verloren sticker vind je
+alleen daar terug. `idf.py erase-flash` wist ook de fabriekspartitie; flash die daarna
+opnieuw met de regel die het script toont. Een nep-airco krijgt een eigen nummer en
+naam, bijvoorbeeld `tools/nieuw-apparaat.sh TEST-0001 -n "Airco (test)"`.
+
+Fabrieksreset (koppelingen en wifi wissen, koppelcode blijft): BOOT-knop 10 s indrukken.
+
 ## Testen zonder airco (nep-airco)
 
 Een testbuild met `components/ac_sim` in plaats van de MHI-driver. Commando's worden na
@@ -41,8 +60,8 @@ idf.py -B build-sim -DAC_DRIVER=sim build
 idf.py -B build-sim -p /dev/cu.usbmodem101 flash monitor
 ```
 
-De log begint met `NEP-AIRCO actief (netjes)`. De koppelcode (QR en handmatige code)
-staat in dezelfde log bij het opstarten; dit zijn de testcodes van esp-matter.
+De log begint met `NEP-AIRCO actief (netjes)`. Koppelen gaat met de sticker van
+`tools/nieuw-apparaat.sh` (zie hierboven); de log toont dezelfde code bij het opstarten.
 
 Storingsmodus, zoals het echt gaat: vertraging 0,3-10 s, 1 op de 10 commando's komt nooit
 aan, af en toe een frame-fout, en elke 2-5 min een "afstandsbediening" die iets verandert.
