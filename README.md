@@ -1,13 +1,13 @@
-# ESPHome Project Template
+# open-airco
 
-This repo serves as a template for creating a new ESPHome project.
+Open firmware die een bestaande airco lokaal bedienbaar maakt in Apple Home, Google Home
+en Alexa, via Matter. Werkt op de TinyTronics Universal Air Conditioning Controller
+(ESP32-S3) aan de wifi-poort van de airco.
 
-It includes a GitHub workflow that will automatically build the configuration(s) and then deploys a simple 
-website via GitHub pages that utilises [ESP Web Tools](https://esphome.github.io/esp-web-tools/) for users to 
-easily install your project onto their device.
+**Status:** vroege ontwikkeling. Eerste merk is MHI (Mitsubishi Heavy Industries, CNS-poort).
+De firmware bouwt, maar is nog niet op hardware getest. Niet gecertificeerd.
 
-## Instructions
+- `firmware/` — ESP-IDF + esp-matter. Bouwinstructies in [firmware/README.md](firmware/README.md).
+- `static/` — installatiepagina (nog uit de ESPHome-versie, wordt omgebouwd).
 
-1. Use this repo template to [generate](https://github.com/esphome/esphome-project-template/generate) your own repository.
-2. Clone your new repository.
-3. Follow the checklist created as an issue in your new repository.
+Het MHI-protocol komt van [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) (MIT).

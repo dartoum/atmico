@@ -1,39 +1,74 @@
-# mhi-ac-installer
+# open-airco
 
-Browser-installatie en stap-voor-stap-wizard voor ESPHome op MHI-airco's
-(Mitsubishi Heavy Industries), met de TinyTronics Universal Airco Controller V1.4.
-Aangemaakt op 2026-12-11 vanuit `esphome/esphome-project-template`.
+Goedkope wifi-module die bestaande airco's lokaal bedienbaar maakt in Apple Home,
+Google Home en Alexa, via Matter. Eerste merk: MHI (Mitsubishi Heavy Industries), met
+de TinyTronics Universal Air Conditioning Controller V1.4 (ESP32-S3).
+Tot 2026-12-14 heette deze repo `mhi-ac-installer` (ESPHome voor HA-gebruikers); die
+versie staat in de git-historie (laatste commit 8f9dd07) en als release 26.12.1.
 
 Deze repo is OPENBAAR. Geen secrets, IP-adressen, domeinen, namen van HA-diensten of
 andere persoonlijke gegevens committen. De eigen installatie van de maker staat in een
-aparte privé-repo; die is de bron van de geteste config, maar wordt hier niet gekopieerd
-met persoonlijke extra's (zoals regelen op een externe thermostaat).
+aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonlijks.
 
-## Doel
-Iemand met Home Assistant krijgt een bordje (met behuizing en kabel), steekt het met
-USB in een laptop en doorloopt in de browser een simpele wizard:
-1. Installeren: ESP Web Tools flasht de firmware (alleen Chrome/Edge op desktop; Safari
-   en iPhone hebben geen Web Serial).
-2. Wifi: `improv_serial` vraagt in dezelfde stap om netwerk en wachtwoord.
-3. Inbouwen: stroom eraf via de groep, CNS-poort vinden, stekker erin (foto's per stap).
-4. Koppelen: HA vindt het apparaat; de api-sleutel stelt HA in bij het koppelen.
-5. Zelftest: verbinding met de airco OK, en bediening werkt (setpoint-test, zie onder).
+## Koers (besluit maker, 2026-12-14)
+- Matter in plaats van ESPHome: werkt zonder Home Assistant met Apple, Google en Alexa.
+  ESPHome-firmware en zijn release-workflows zijn verwijderd, niet naast Matter gehouden.
+- Eigen firmware in ESP-IDF + esp-matter, niet via de ESPHome-Matter-component
+  (DavidvtWout/esphome-matter): die was in 2026-12 experimenteel en de thermostaat
+  zat in een niet-gemergde PR.
+- Eén firmware per merk, niet één voor alle merken: zo past alles in de 4 MB flash
+  van het bordje. De wizard laat later het merk kiezen.
+- Certificering (CSA) en juridische zaken bewust later. Gevolg nu: Apple toont een
+  waarschuwing "niet-gecertificeerd"; Google wil een testapparaat eenmalig in de
+  (gratis) Google Developer Console. Nog na te lopen bij de eerste koppeltest.
+- Verworpen: aparte nieuwe repo naast de installer (maker wilde deze hergebruiken);
+  een bordje met 8 MB flash (geen kant-en-klaar bordje met 12V-voeding en 5V-level-
+  shifter; met één firmware per merk is 4 MB genoeg).
 
-Eerste stap is een pilot van 2-3 sets voor bekenden met een MHI, niet te koop.
-Doel van de pilot: de wizard testen met echte gebruikers.
-
-## Gekozen aanpak
-- Hosting: GitHub Pages uit deze repo (de workflows van het template bouwen de firmware
-  en publiceren de pagina). HTTPS is verplicht voor Web Serial; Pages geeft dat.
-  Later eventueel een eigen subdomein via een CNAME, zonder verder iets te veranderen.
-- Eén firmware voor alle bordjes: `name_add_mac_suffix: true`, geen secrets in de
-  firmware, `project` + `dashboard_import` voor adoptie in HA/ESPHome Device Builder.
-- Licentie: Apache-2.0 (uit het template). hberntsens component is MIT; dat past.
-- Naam en teksten: geen "TinyTronics" of Mitsubishi-logo's gebruiken op een manier die
-  suggereert dat het hun product is.
+## Firmware (`firmware/`)
+- Zie `firmware/README.md` voor bouwen. ESP-IDF v6.0.2, esp-matter master van
+  2026-12-10 (6b625c6c), beide in `~/esp` bij de maker.
+- Matter-apparaattype Room Air Conditioner (0x0072), endpoint 1: On/Off,
+  Thermostat (features Heating + Cooling, ControlSequence 4) en Fan Control
+  (Off/Low/Med/High/Auto, MultiSpeed met 4 standen, Auto).
+- Lagen: `main/` (Matter) kent alleen `components/mhi_ac/include/ac_driver.h`.
+  Een nieuw merk = een nieuwe component met dezelfde header. `ac_driver.h` is
+  C++17; de MHI-core van hberntsen is C++20 en blijft achter die header.
+- MHI-core: vier bestanden ongewijzigd uit hberntsen/mhi-ac-ctrl-esp32, commit
+  1e33554041 (MIT, LICENSE in de map). Pins: SCK 21, MOSI 48, MISO 34,
+  `use_long_frame: true`.
+- Naar Matter gaat alleen wat de airco terugmeldt (`ac::poll`, elke 100 ms),
+  via `attribute::report` (roept geen schrijf-callbacks aan, dus geen echo).
+  Schrijven vanuit Matter gaat via PRE_UPDATE naar `ac::set_*`.
+- Keuzes in de vertaling:
+  - Eén setpoint op de airco; Matter's verwarm- en koelsetpoint tonen dezelfde waarde.
+    Grenzen 18-30 °C. Buiten verwarmen zet de driver een setpoint onder 18 op 18
+    (zoals hberntsens ESPHome-component).
+  - Matter-Auto kan niet (vraagt twee setpoints met dode band). Staat de airco via de
+    afstandsbediening op auto, dan meldt de firmware Heat of Cool naar wat de
+    buitenunit doet. Kiezen vanuit de app kan alleen Cool/Heat/Dry/FanOnly/Off.
+  - Ventilator: Low=stand 1, Medium=2, High=4, Auto=auto; stand 3 via SpeedSetting.
+    FanMode Off wordt genegeerd (uit gaat via aan/uit).
+- Actieve modus: aan zodra het bordje minstens één fabric heeft (gekoppeld), anders
+  luistert het alleen mee. Dit vervangt de ESPHome-regel "aan zolang HA verbonden is,
+  uit na 15 min zonder HA". Open vraag: willen we die terugval (airco uit als niemand
+  meer verbonden is) bij Matter ook? Nu niet.
+- Geen devkit-HAL (`device_hal/device/hollow`): de S3-devkit-HAL zet een LED op GPIO48,
+  dat is MOSI. Daardoor ook (nog) geen fabrieksreset-knop en geen status-LED (IO14).
+  Fabrieksreset kan nu alleen door de flash te wissen.
+- Gemeten 2026-12-14: binary 1,41 MB in een OTA-slot van 1,875 MB (25% vrij),
+  DIRAM 51%. Partities = esp-matter light-voorbeeld (4 MB, twee OTA-slots).
+- NIET getest: niets op hardware. Volgende stap: flashen op een los bordje, koppelen
+  met Apple Home en Google Home (testcode/QR van esp-matter, test-VID 0xFFF1), dan aan
+  de airco: lezen, setpoint, modus, ventilator, en frame-fouten.
+- Twee bekende gaten in hberntsen blijven: (1) een commando geldt als verstuurd zodra er
+  een geldig frame van de airco binnenkomt, zonder controle dat het is toegepast;
+  (2) valt SPI weg, dan blijft de laatste stand staan (+1 frame-fout per 10 s,
+  "No SPI clock"). Matter heeft nog geen bewaking op frame-fouten.
 
 ## Hardware (getest bij de maker, SRK35ZS-W)
-- Bordje: TinyTronics Universal Airco Controller V1.4, ESP32-S3.
+- Bordje: TinyTronics Universal Air Conditioning Controller V1.4 (SKU UNIAIRCON,
+  ESP32-S3, 4 MB flash, 5-24 V in, 5V-level-shifter).
 - Binnenste rij van 5 pads: `VIN (5-24V DC)`, `21`, `48`, `34`, `GND`
   = VIN, SCK, MOSI, MISO, GND. De buitenste rij van 4 is voor een ander merk.
 - CNS-poort op de MHI-print (5-polig, JST-XH): pin 1 = +12V, dan SCL, MOSI, MISO, GND.
@@ -46,98 +81,38 @@ Doel van de pilot: de wizard testen met echte gebruikers.
   Standaard open laten; de zelftest moet aangeven wanneer SB1 alsnog nodig is.
 - Testen vóór verzenden (als de maker soldeert): geen kortsluiting tussen naburige pinnen,
   voeden via de header met 12V uit een labvoeding (niet USB), opstarten en wifi.
-
-## Firmware (overnemen uit de geteste privé-config)
-- Component: `github://hberntsen/mhi-ac-ctrl-esp32@1e33554041391d5c63a1c46a5d4537e2c83da2e5`
-  (master van 2026-11-02, bewust vastgezet). Vereist `framework: esp-idf`.
-- `MhiAcCtrl`: mosi GPIO48, miso GPIO34, sclk GPIO21, `use_long_frame: true`.
-- `status_led` op GPIO14 (uit = alles goed).
-- Actieve modus: aan bij `on_client_connected` zodra een client states subscribet
-  (`api.connected: state_subscription_only: true`, zodat `esphome logs` niet telt);
-  uit via een script na 15 min zonder HA. Zonder actieve modus zet de airco zichzelf
-  ~5 min later uit; de afstandsbediening blijft werken.
-- Entiteiten: climate, lamellen op-neer en links-rechts, actieve modus, stille buitenunit,
-  ontdooien, frame-fouten (throttle 1 min), buitentemperatuur, vermogen, energieverbruik.
-- Geen `web_server`: die gaf iedereen op de wifi bediening zonder wachtwoord.
-- Twee bekende gaten in hberntsen: (1) een commando geldt als verstuurd zodra er een
-  geldig frame van de airco binnenkomt, zonder controle dat het is toegepast; (2) valt
-  SPI weg, dan blijft de laatste stand staan (wel +1 frame-fout per 10 s, "No SPI clock").
-  Zonder airco aangesloten is "No SPI clock detected" elke 10 s normaal.
-- Meetlat: frame-fouten onder ~10 per dag.
+- Andere merken (nog niet gekozen of getest): Panasonic via CN-CNT (5V-UART, JST-PA 5-polig,
+  DomiStyle/esphome-panasonic-ac als bron om te porten), Mitsubishi Electric via CN105.
+  Pas oppakken met een testadres voor dat merk.
 
 ## Zelftest (nog te bouwen)
 Een MISO-probleem geeft geen frame-fouten, maar genegeerde commando's. Test daarom:
 setpoint +1 °C zonder de airco aan te zetten, wachten tot de airco het terugmeldt
 (max ~15 s), terugzetten. Lukt dat niet terwijl lezen wel werkt: MISO-spanning meten en
-eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome past.
+eventueel SB1 dichtsolderen.
+
+## Wizard-pagina (static/) — nog uit de ESPHome-tijd
+De pagina en GitHub Pages (`publish-pages.yml`) zijn blijven staan; Pages serveert nog
+de laatste ESPHome-release (26.12.1). Bij Matter verandert de flow: wifi gaat via de
+Home-app tijdens het koppelen (BLE + QR-code), dus `improv_serial` en de HA-stap vallen
+weg, en per merk een eigen firmware. Wat blijft gelden:
+- Eén stap per scherm, stap in de URL (`#stap-3`), zonder JS alle stappen onder elkaar.
+- Voorwaarden-stap met losse, concrete verklaringen om af te vinken plus link naar de
+  volledige tekst; "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel), foutsamenvatting
+  met focus. Akkoord in localStorage (`mhi-ac-voorwaarden`, versie 1).
+- Illustraties in IKEA-stijl: lijntekeningen, één handeling per kader, "niet zo"-kader
+  (`.frame.is-wrong`), gebaseerd op eigen foto's van de maker.
+- Tokens als CSS-variabelen bovenin `wizard.css`, licht/donker via `prefers-color-scheme`,
+  systeemletter (geen webfont).
+- Privacyregel op het startscherm. ESP Web Tools via unpkg.
+- Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
+
+## Licentie en naam
+- Apache-2.0 (uit het template). hberntsens core is MIT; dat past.
+- Geen "TinyTronics"- of Mitsubishi-logo's gebruiken op een manier die suggereert dat het
+  hun product is.
 
 ## Open punten
-- Is het TinyTronics-bordje zelf CE-gemarkeerd? Bepaalt of verkoop van gesoldeerde
-  bordjes haalbaar is (RED/GPSR). Navragen bij TinyTronics, daarna KvK-adviseur.
-- Mogelijk later: TinyTronics benaderen met behuizing + installatiepagina als pakket.
-- Andere merken (bijv. Mitsubishi Electric via CN105, ESPHome-component
-  `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
-
-## Firmware in deze repo
-- `mhi-ac.yaml` = kern die HA/Device Builder adopteert; `mhi-ac.factory.yaml` = wat de
-  pagina flasht (improv_serial, project, dashboard_import, update via http_request).
-  Manifest: `firmware/mhi-ac.manifest.json` (geen combined-name, één chip).
-- `api: encryption:` zonder sleutel: HA stelt hem in bij het koppelen. OTA-encryptie
-  is daarom niet verplicht gemaakt in de firmware (er is bij het bouwen geen sleutel).
-- Bewust weggelaten t.o.v. het template: `esp32_improv` (BLE, `authorizer: none`) — wifi
-  gaat via improv_serial; scheelt een open provisioning-kanaal.
-- Fallback-hotspot (`wifi: ap:`) staat open, zoals in het template. Afweging voor later:
-  herstelroute voor leken tegen een open AP zodra wifi een minuut wegvalt.
-
-## Eisen voor de wizard (maker, 2026-12-11)
-- Vóór het flashen een verplichte stap "voorwaarden en eigen risico" die de gebruiker
-  actief accepteert: zelf verantwoordelijk, Home Assistant moet al draaien, enz.
-  Uitwerking: geen lap tekst met één vinkje, maar losse, concrete verklaringen om af te
-  vinken (ik heb HA; ik kan de groep van de airco uitschakelen; ik begrijp dat de
-  fabrieksgarantie kan vervallen; eigen risico), plus een link naar de volledige tekst.
-  Installeren kan pas na accepteren (zie Wizard-pagina voor de uitvoering).
-- Juridisch nog te toetsen (KvK-adviseur, samen met de CE-vraag): een disclaimer beperkt
-  aansprakelijkheid niet onbeperkt (bijv. niet bij opzet of grove schuld, en
-  productaansprakelijkheid is niet uit te sluiten). Niet presenteren als "volledig gedekt".
-- Illustraties in IKEA-stijl: eenvoudige lijntekeningen, één handeling per plaatje,
-  weinig of geen tekst erin, waarschuwingen met een duidelijk "niet zo"-plaatje (bijv.
-  stekker verkeerd om). Gebaseerd op eigen foto's van de maker zodat ze kloppen met
-  de echte print en het echte bordje.
-
-## Wizard-pagina (static/)
-- `index.html` + `wizard.css` + `wizard.js`, gewone HTML (Jekyll kopieert die ongewijzigd).
-  Geen designsysteem: één pagina rechtvaardigt er geen. Alle stijlwaarden staan als tokens
-  (CSS-variabelen) bovenin `wizard.css`, met licht en donker via `prefers-color-scheme`.
-- Richting "bouwplaat": inkt op koel wit, lijntekeningen, één signaalkleur voor "hier".
-  Systeemletter bewust (geen webfont: privacy, snel, ook op slechte wifi bij de airco).
-- Eén stap per scherm; de stap staat in de URL (`#stap-3`), zodat je op de telefoon verder
-  kunt en de terugknop werkt. JS haalt de sectie-id's weg (anders springt de browser naar
-  het anker, voorbij de voortgang); zonder JS staan alle stappen onder elkaar.
-- Per stap een contextregel (geen kaart: een omlijnd vlak las als knop of status): stap 2 op de laptop (Web Serial), stap 3 bij de airco (eerst
-  doorlezen; apparaat vrij te kiezen, telefoon is een optie, geen eis). Stap 2 noemt het
-  adres van stap 3 voor wie op de telefoon verder wil.
-- Voorwaarden: "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel: geen vooraf
-  uitgeschakelde knop). Ontbreekt een vinkje: foutsamenvatting met focus, en per vinkje
-  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 1);
-  `#stap-2` zonder akkoord stuurt terug naar stap 1. Bij een inhoudelijke wijziging van de
-  voorwaarden de versie ophogen.
-- Tekeningen: inline SVG met klassen `.d-*` (kleur via tokens), één handeling per kader,
-  `.frame.is-wrong` voor "niet zo". Nu schematisch getekend; bijwerken naar de echte
-  print en stekker zodra er foto's zijn. Elke stap heeft "Lukt het niet?" met hulp per stap.
-- Privacy: korte regel op het startscherm (wachtwoord via de kabel, alleen eigen HA, maker
-  ontvangt niets). De volledige voorwaarden noemen ook GitHub en unpkg (IP-adres); bewust niet
-  op het startscherm (vanzelfsprekend). ESP Web Tools blijft via unpkg: niets zelf bijhouden.
-- Projectnaam `MHI-airco.module` (staat in het ESP Web Tools-venster: "Install MHI-airco.module";
-  ESPHome eist een punt). Niet meer wijzigen zodra er bordjes in gebruik zijn.
-- Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
-- Nog te controleren bij de pilot: teksten in HA bij het koppelen, en of HA de api-sleutel
-  instelt zonder handeling van de gebruiker. Mogelijk later: QR-code naar stap 3.
-
-## Volgende stappen
-1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Pages staat op
-   "GitHub Actions"; eerste release 26.12.1 gepubliceerd, wizard live op
-   https://dartoum.github.io/mhi-ac-installer/. Nieuwe release: concept nakijken (notes
-   komen in het manifest), dan Actions → Release.
-2. ~~Wizard-pagina~~ (eerste versie 2026-12-11). Open: tekeningen op foto's baseren,
-   zelftest (stap 5) bouwen.
-3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.
+- CE/RED/GPSR en aansprakelijkheid (bewust later; zie git-historie voor de eerdere notities).
+- CI-build voor de Matter-firmware (de oude ESPHome-workflows zijn weg; nu alleen lokaal).
+- Eigen Matter-onboarding (QR/setupcode per bordje) in plaats van de testcode.
