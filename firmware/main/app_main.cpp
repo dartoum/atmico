@@ -28,11 +28,13 @@ using namespace esp_matter::attribute;
 using namespace esp_matter::endpoint;
 using namespace chip::app::Clusters;
 
-static uint16_t s_ep = 0;
+static uint16_t s_ep = 0;        // de airco
+static uint16_t s_ep_silent = 0; // schakelaar stille buitenunit
+static uint16_t s_ep_swing = 0;  // schakelaar lamellen zwaaien
 
 // Matter-waarden (Thermostat-cluster, spec 4.3).
 namespace sysmode {
-constexpr uint8_t kOff = 0, kCool = 3, kHeat = 4, kFanOnly = 7, kDry = 8;
+constexpr uint8_t kOff = 0, kAuto = 1, kCool = 3, kHeat = 4, kFanOnly = 7, kDry = 8;
 }
 namespace running {
 constexpr uint16_t kHeat = 0x0001, kCool = 0x0002, kFan = 0x0004;
@@ -59,9 +61,7 @@ static uint8_t to_system_mode(const ac::State &s)
     case ac::Mode::Heat: return sysmode::kHeat;
     case ac::Mode::Dry:  return sysmode::kDry;
     case ac::Mode::Fan:  return sysmode::kFanOnly;
-    // Matter-Auto vraagt twee setpoints met een dode band; de airco heeft er één.
-    // Daarom tonen we auto als wat de buitenunit op dat moment doet.
-    case ac::Mode::Auto: return s.heating ? sysmode::kHeat : sysmode::kCool;
+    case ac::Mode::Auto: return sysmode::kAuto;
     default:             return sysmode::kOff;
     }
 }
@@ -121,6 +121,15 @@ static void report_state(const ac::State s)
     rep(Thermostat::Id, Thermostat::Attributes::OccupiedHeatingSetpoint::Id, esp_matter_int16(target));
     rep(Thermostat::Id, Thermostat::Attributes::OccupiedCoolingSetpoint::Id, esp_matter_int16(target));
 
+    if (s.silent != ac::Tri::Unknown) {
+        esp_matter_attr_val_t v = esp_matter_bool(s.silent == ac::Tri::On);
+        attribute::report(s_ep_silent, OnOff::Id, OnOff::Attributes::OnOff::Id, &v);
+    }
+    if (s.swing != ac::Tri::Unknown) {
+        esp_matter_attr_val_t v = esp_matter_bool(s.swing == ac::Tri::On);
+        attribute::report(s_ep_swing, OnOff::Id, OnOff::Attributes::OnOff::Id, &v);
+    }
+
     rep(FanControl::Id, FanControl::Attributes::FanMode::Id, esp_matter_enum8(to_fan_mode(s.fan)));
     if (speed > 0) {
         const uint8_t percent = speed * 100 / kSpeedMax;
@@ -175,6 +184,7 @@ static esp_err_t handle_write(uint32_t cluster, uint32_t attr, const esp_matter_
         case Thermostat::Attributes::SystemMode::Id:
             switch (val->val.u8) {
             case sysmode::kOff:     ac::set_power(false); return ESP_OK;
+            case sysmode::kAuto:    ac::set_mode(ac::Mode::Auto); break;
             case sysmode::kCool:    ac::set_mode(ac::Mode::Cool); break;
             case sysmode::kHeat:    ac::set_mode(ac::Mode::Heat); break;
             case sysmode::kDry:     ac::set_mode(ac::Mode::Dry); break;
@@ -225,7 +235,19 @@ static esp_err_t handle_write(uint32_t cluster, uint32_t attr, const esp_matter_
 static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16_t endpoint_id, uint32_t cluster_id,
                                          uint32_t attribute_id, esp_matter_attr_val_t *val, void *priv_data)
 {
-    if (type != PRE_UPDATE || endpoint_id != s_ep) {
+    if (type != PRE_UPDATE) {
+        return ESP_OK;
+    }
+    const bool is_on_off = cluster_id == OnOff::Id && attribute_id == OnOff::Attributes::OnOff::Id;
+    if (endpoint_id == s_ep_silent && is_on_off) {
+        ac::set_silent(val->val.b);
+        return ESP_OK;
+    }
+    if (endpoint_id == s_ep_swing && is_on_off) {
+        ac::set_swing(val->val.b);
+        return ESP_OK;
+    }
+    if (endpoint_id != s_ep) {
         return ESP_OK;
     }
     return handle_write(cluster_id, attribute_id, val);
@@ -287,8 +309,12 @@ static endpoint_t *create_air_conditioner(node_t *node)
     cfg.on_off.on_off = false;
     cfg.thermostat.control_sequence_of_operation = 4; // koelen en verwarmen
     cfg.thermostat.system_mode = sysmode::kOff;
-    cfg.thermostat.feature_flags = cluster::thermostat::feature::heating::get_id() |
+    // Auto met een dode band van 0: verwarm- en koelsetpoint mogen gelijk zijn, zodat
+    // beide het ene setpoint van de airco kunnen spiegelen (spec: MinSetpointDeadBand >= 0).
+    cfg.thermostat.feature_flags = cluster::thermostat::feature::auto_mode::get_id() |
+                                   cluster::thermostat::feature::heating::get_id() |
                                    cluster::thermostat::feature::cooling::get_id();
+    cfg.thermostat.features.auto_mode.min_setpoint_dead_band = 0;
     cfg.thermostat.features.heating.occupied_heating_setpoint = 2100;
     cfg.thermostat.features.cooling.occupied_cooling_setpoint = 2100;
 
@@ -336,6 +362,14 @@ extern "C" void app_main()
     endpoint_t *ep = create_air_conditioner(node);
     ABORT_APP_ON_FAILURE(ep != nullptr, ESP_LOGE(TAG, "Airco-endpoint aanmaken mislukt"));
     s_ep = endpoint::get_id(ep);
+
+    // Extra functies als gewone schakelaars: die toont elke Matter-app.
+    on_off_plug_in_unit::config_t sw_cfg;
+    endpoint_t *silent = on_off_plug_in_unit::create(node, &sw_cfg, ENDPOINT_FLAG_NONE, nullptr);
+    endpoint_t *swing = on_off_plug_in_unit::create(node, &sw_cfg, ENDPOINT_FLAG_NONE, nullptr);
+    ABORT_APP_ON_FAILURE(silent && swing, ESP_LOGE(TAG, "Schakelaar-endpoints aanmaken mislukt"));
+    s_ep_silent = endpoint::get_id(silent);
+    s_ep_swing = endpoint::get_id(swing);
 
     err = esp_matter::start(app_event_cb);
     ABORT_APP_ON_FAILURE(err == ESP_OK, ESP_LOGE(TAG, "Matter starten mislukt: %d", err));

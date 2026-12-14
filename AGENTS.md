@@ -18,6 +18,13 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   zat in een niet-gemergde PR.
 - Eén firmware per merk, niet één voor alle merken: zo past alles in de 4 MB flash
   van het bordje. De wizard laat later het merk kiezen.
+- Diensten: elke Matter-controller, niet per dienst gebouwd. Testdoel: Apple Home,
+  Google Home, Amazon Alexa, Home Assistant (Matter-integratie), Samsung SmartThings.
+  Eén bordje kan tegelijk in meerdere zitten (multi-admin, CONFIG_MAX_FABRICS=5).
+  HA via Matter toont meer dan de andere apps; de afteltimer blijft daar een
+  HA-automatisering.
+- Lamellen links-rechts, 3D auto, buitentemperatuur en energie: nog niet in Matter;
+  pas na de eerste hardwaretest beslissen hoe (zie wat de apps tonen).
 - Certificering (CSA) en juridische zaken bewust later. Gevolg nu: Apple toont een
   waarschuwing "niet-gecertificeerd"; Google wil een testapparaat eenmalig in de
   (gratis) Google Developer Console. Nog na te lopen bij de eerste koppeltest.
@@ -29,8 +36,13 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
 - Zie `firmware/README.md` voor bouwen. ESP-IDF v6.0.2, esp-matter master van
   2026-12-10 (6b625c6c), beide in `~/esp` bij de maker.
 - Matter-apparaattype Room Air Conditioner (0x0072), endpoint 1: On/Off,
-  Thermostat (features Heating + Cooling, ControlSequence 4) en Fan Control
-  (Off/Low/Med/High/Auto, MultiSpeed met 4 standen, Auto).
+  Thermostat (features Auto + Heating + Cooling, ControlSequence 4,
+  MinSetpointDeadBand 0) en Fan Control (Off/Low/Med/High/Auto, MultiSpeed met
+  4 standen, Auto).
+- Endpoint 2 en 3: On/Off Plug-in Unit als schakelaar voor "stille buitenunit" en
+  "lamellen zwaaien". Gekozen omdat Matter daar geen veld voor heeft en elke app een
+  schakelaar toont. Onbekend tot de test: welke naam de apps aan deze schakelaars geven
+  (zonder label waarschijnlijk iets generieks; gebruiker kan hernoemen).
 - Lagen: `main/` (Matter) kent alleen `components/mhi_ac/include/ac_driver.h`.
   Een nieuw merk = een nieuwe component met dezelfde header. `ac_driver.h` is
   C++17; de MHI-core van hberntsen is C++20 en blijft achter die header.
@@ -44,9 +56,10 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   - Eén setpoint op de airco; Matter's verwarm- en koelsetpoint tonen dezelfde waarde.
     Grenzen 18-30 °C. Buiten verwarmen zet de driver een setpoint onder 18 op 18
     (zoals hberntsens ESPHome-component).
-  - Matter-Auto kan niet (vraagt twee setpoints met dode band). Staat de airco via de
-    afstandsbediening op auto, dan meldt de firmware Heat of Cool naar wat de
-    buitenunit doet. Kiezen vanuit de app kan alleen Cool/Heat/Dry/FanOnly/Off.
+  - Auto: Matter vraagt twee setpoints met een dode band; die band staat op 0, zodat
+    beide het ene MHI-setpoint spiegelen. Zet een app in auto een bereik (bijv. 20-24),
+    dan wint de laatst geschreven waarde en meldt de firmware daarna beide gelijk.
+    Hoe de apps dat tonen, is nog niet getest.
   - Ventilator: Low=stand 1, Medium=2, High=4, Auto=auto; stand 3 via SpeedSetting.
     FanMode Off wordt genegeerd (uit gaat via aan/uit).
 - Actieve modus: aan zodra het bordje minstens één fabric heeft (gekoppeld), anders
@@ -56,8 +69,8 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
 - Geen devkit-HAL (`device_hal/device/hollow`): de S3-devkit-HAL zet een LED op GPIO48,
   dat is MOSI. Daardoor ook (nog) geen fabrieksreset-knop en geen status-LED (IO14).
   Fabrieksreset kan nu alleen door de flash te wissen.
-- Gemeten 2026-12-14: binary 1,41 MB in een OTA-slot van 1,875 MB (25% vrij),
-  DIRAM 51%. Partities = esp-matter light-voorbeeld (4 MB, twee OTA-slots).
+- Gemeten 2026-12-14 (met auto en de twee schakelaars): binary 1,43 MB in een
+  OTA-slot van 1,875 MB (24% vrij), DIRAM ~51%. Partities = esp-matter light-voorbeeld (4 MB, twee OTA-slots).
 - NIET getest: niets op hardware. Volgende stap: flashen op een los bordje, koppelen
   met Apple Home en Google Home (testcode/QR van esp-matter, test-VID 0xFFF1), dan aan
   de airco: lezen, setpoint, modus, ventilator, en frame-fouten.

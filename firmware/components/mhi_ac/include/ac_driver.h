@@ -8,6 +8,8 @@ namespace ac {
 
 enum class Mode : uint8_t { Auto, Cool, Heat, Dry, Fan, Unknown };
 enum class FanSpeed : uint8_t { S1, S2, S3, S4, Auto, Unknown };
+// Voor standen die niet altijd bekend zijn (bijv. lamellen, gezet met de afstandsbediening).
+enum class Tri : uint8_t { Off, On, Unknown };
 
 struct State {
     bool power = false;
@@ -17,6 +19,8 @@ struct State {
     FanSpeed fan = FanSpeed::Unknown;
     bool compressor = false; // compressor draait
     bool heating = false;    // buitenunit verwarmt (anders koelt hij)
+    Tri silent = Tri::Unknown; // stille buitenunit
+    Tri swing = Tri::Unknown;  // lamellen op-neer zwaaien; Unknown als de afstandsbediening ze zette
 };
 
 // Start de communicatie met de airco.
@@ -37,6 +41,9 @@ void set_power(bool on);
 void set_mode(Mode mode);
 void set_target(float celsius);
 void set_fan(FanSpeed speed);
+void set_silent(bool on);
+// Aan: lamellen op-neer zwaaien. Uit: terug naar de laatst bekende vaste stand.
+void set_swing(bool on);
 
 uint32_t frame_errors();
 

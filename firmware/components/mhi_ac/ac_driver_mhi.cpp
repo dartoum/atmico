@@ -16,10 +16,42 @@ static constexpr mhi_ac::Config kConfig = {
 };
 
 static bool s_first = true;
+static Tri s_silent = Tri::Unknown;
+// Vaste lamelstand om naar terug te gaan als swing uit gaat.
+static mhi_ac::ACVanesUD s_last_fixed_vanes = mhi_ac::ACVanesUD::UpCenter;
 
 void init()
 {
     mhi_ac::init(kConfig);
+    // Stille buitenunit komt via operation data (een vraag-antwoord met de airco),
+    // niet uit het normale frame. Alleen opvragen wat we gebruiken.
+    mhi_ac::operation_data_state.silent_operation_.enabled = true;
+}
+
+static Tri to_swing(mhi_ac::ACVanesUD v)
+{
+    switch (v) {
+    case mhi_ac::ACVanesUD::Swing:       return Tri::On;
+    case mhi_ac::ACVanesUD::SeeIRRemote: return Tri::Unknown;
+    default:                             return Tri::Off;
+    }
+}
+
+// Leest de stille-buitenunit-stand. True als die veranderde.
+static bool poll_silent()
+{
+    auto &od = mhi_ac::operation_data_state;
+    if (!od.value_semaphore_take()) {
+        return false;
+    }
+    bool changed = false;
+    auto &so = od.silent_operation_;
+    if (so.has_value() && so.was_changed()) {
+        s_silent = so.get_reset_changed() ? Tri::On : Tri::Off;
+        changed = true;
+    }
+    od.value_semaphore_give();
+    return changed;
 }
 
 void set_active(bool active) { mhi_ac::active_mode_set(active); }
@@ -62,9 +94,17 @@ bool poll(State &out)
 
     bool changed = s_first || s.target_temperature_changed() || s.power_changed() || s.mode_changed() ||
                    s.compressor_changed() || s.heatcool_changed() || s.fan_changed() ||
-                   s.current_temperature_changed();
+                   s.current_temperature_changed() || s.vanes_updown_changed();
+    changed |= poll_silent();
+
+    const mhi_ac::ACVanesUD vanes = s.vanes_updown_get();
+    if (vanes != mhi_ac::ACVanesUD::Swing && vanes != mhi_ac::ACVanesUD::SeeIRRemote) {
+        s_last_fixed_vanes = vanes;
+    }
 
     if (changed) {
+        out.swing = to_swing(vanes);
+        out.silent = s_silent;
         out.power = s.power_get() == mhi_ac::ACPower::power_on;
         out.mode = to_mode(s.mode_get());
         out.target_c = s.target_temperature_get();
@@ -117,6 +157,16 @@ void set_fan(FanSpeed speed)
     case FanSpeed::Auto: mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_auto); break;
     default: break;
     }
+}
+
+void set_silent(bool on)
+{
+    mhi_ac::spi_state.silent_operation_set(on);
+}
+
+void set_swing(bool on)
+{
+    mhi_ac::spi_state.vanes_updown_set(on ? mhi_ac::ACVanesUD::Swing : s_last_fixed_vanes);
 }
 
 } // namespace ac
