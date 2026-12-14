@@ -54,7 +54,17 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   Een nieuw merk = een nieuwe component achter die header. De driver kies je bij het
   bouwen met `-DAC_DRIVER=mhi|sim` (CMake sluit de andere uit via EXCLUDE_COMPONENTS);
   bij het tweede echte merk wordt dat een keuze tijdens runtime (zie Koers).
-- Nep-airco (`components/ac_sim`, build `-B build-sim -DAC_DRIVER=sim`): om alle
+- Herstel na een verloren commando: een schrijfactie zet de Matter-waarde meteen. Komt
+  het commando nooit aan, dan zou de app de verkeerde stand houden (het ginkage-probleem).
+  Daarom zet de firmware alles opnieuw op de stand van de airco als er 15 s niets is
+  geschreven (`report` verstuurt alleen wat verschilt). Gevonden bij het ontwerpen van
+  de storingsmodus, 2026-12-14.
+- Testplan met vooraf vastgelegde slaagcriteria: `TESTPLAN.md` (fase A1 nep-airco netjes,
+  A2 storingsmodus, B echte MHI). Oordeel via de app of een neutraal hulpmiddel (HA
+  Matter-integratie, chip-tool), niet alleen onze log. Criteria alleen aanpassen in een
+  aparte commit met reden.
+- Nep-airco (`components/ac_sim`, build `-B build-sim -DAC_DRIVER=sim`, storingsmodus
+  met `-DAC_SIM_CHAOS=ON` in `build-sim-storing`): om alle
   Matter-diensten te testen zonder een airco open te maken. Bevestigt commando's na
   1 s, negeert ze zonder actieve modus (zoals MHI), zet <18 °C buiten verwarmen op 18,
   kamertemperatuur kruipt 0,1 °C per 10 s naar het setpoint (uit: naar 20 °C).
@@ -88,7 +98,7 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
 - Gemeten 2026-12-14 (met auto en de twee schakelaars): binary 1,43 MB in een
   OTA-slot van 1,875 MB (24% vrij), DIRAM ~51%. Partities = esp-matter light-voorbeeld (4 MB, twee OTA-slots).
 - NIET getest: niets op hardware. Volgende stap (bordjes besteld 2026-12-14):
-  1. Sim-build op een los bordje via USB; koppelen met Apple Home, Google Home, Alexa,
+  1. Volg TESTPLAN.md. Sim-build op een los bordje via USB; koppelen met Apple Home, Google Home, Alexa,
      HA en SmartThings (testcode/QR van esp-matter staat in de log, test-VID 0xFFF1).
      Noteren hoe elke app modi, auto, ventilator en de twee schakelaars toont.
      HA draait als Container (geen add-ons): voor de Matter-integratie is een aparte

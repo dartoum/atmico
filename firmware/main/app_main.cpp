@@ -5,10 +5,12 @@
 // (ac::poll), niet uit een aanname na een commando. Een commando dat niet aankomt,
 // blijft dus zichtbaar als "niet gelukt" in de Home-app.
 
+#include <atomic>
 #include <cmath>
 
 #include <esp_err.h>
 #include <esp_log.h>
+#include <esp_timer.h>
 #include <nvs_flash.h>
 
 #include <esp_matter.h>
@@ -140,14 +142,30 @@ static void report_state(const ac::State s)
     }
 }
 
+// Een schrijfactie uit een app zet de Matter-waarde meteen, nog vóór de airco hem
+// bevestigt. Komt het commando nooit aan, dan zou de app de verkeerde stand blijven
+// tonen (het oude ginkage-probleem). Daarom: is er 15 s niets geschreven, dan zetten
+// we alles opnieuw op wat de airco meldt. Gelijke waarden worden niet opnieuw verstuurd.
+static constexpr int64_t kResyncUs = 15 * 1000 * 1000;
+static std::atomic<int64_t> s_last_write_us{0};
+
 static void poll_task(void *)
 {
     ac::State state;
+    bool have_state = false;
+    int64_t last_resync = 0;
     uint32_t last_errors = 0;
     for (;;) {
+        const int64_t now = esp_timer_get_time();
         if (ac::poll(state)) {
+            have_state = true;
+            last_resync = now;
             ESP_LOGI(TAG, "Airco: power=%d mode=%d setpoint=%.1f kamer=%.2f fan=%d compressor=%d",
                      state.power, (int)state.mode, state.target_c, state.room_c, (int)state.fan, state.compressor);
+            const ac::State copy = state;
+            chip::DeviceLayer::SystemLayer().ScheduleLambda([copy]() { report_state(copy); });
+        } else if (have_state && now - last_resync > kResyncUs && now - s_last_write_us.load() > kResyncUs) {
+            last_resync = now;
             const ac::State copy = state;
             chip::DeviceLayer::SystemLayer().ScheduleLambda([copy]() { report_state(copy); });
         }
@@ -237,6 +255,9 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
 {
     if (type != PRE_UPDATE) {
         return ESP_OK;
+    }
+    if (endpoint_id == s_ep || endpoint_id == s_ep_silent || endpoint_id == s_ep_swing) {
+        s_last_write_us.store(esp_timer_get_time());
     }
     const bool is_on_off = cluster_id == OnOff::Id && attribute_id == OnOff::Attributes::OnOff::Id;
     if (endpoint_id == s_ep_silent && is_on_off) {

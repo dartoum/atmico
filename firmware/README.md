@@ -41,5 +41,15 @@ idf.py -B build-sim -DAC_DRIVER=sim build
 idf.py -B build-sim -p /dev/cu.usbmodem101 flash monitor
 ```
 
-De log begint met `NEP-AIRCO actief`. De koppelcode (QR en handmatige code) staat in
-dezelfde log bij het opstarten; dit zijn de testcodes van esp-matter.
+De log begint met `NEP-AIRCO actief (netjes)`. De koppelcode (QR en handmatige code)
+staat in dezelfde log bij het opstarten; dit zijn de testcodes van esp-matter.
+
+Storingsmodus, zoals het echt gaat: vertraging 0,3-10 s, 1 op de 10 commando's komt nooit
+aan, af en toe een frame-fout, en elke 2-5 min een "afstandsbediening" die iets verandert.
+Alles wat misgaat staat in de log (`STORING`, `AFSTANDSBEDIENING`).
+
+```bash
+idf.py -B build-sim-storing -DAC_DRIVER=sim -DAC_SIM_CHAOS=ON build
+```
+
+Wat geslaagd is, staat in [TESTPLAN.md](../TESTPLAN.md).
