@@ -103,72 +103,146 @@ static uint8_t to_fan_mode(ac::FanSpeed f)
     }
 }
 
-// Draait op de Matter-thread. report() roept geen callbacks aan, dus dit gaat niet
-// terug naar de airco.
-static void report_state(const ac::State s)
+// Wat we het laatst naar Matter stuurden, in Matter-waarden. Alleen op de Matter-thread.
+struct Reported {
+    bool valid = false;
+    bool power;
+    uint8_t system_mode;
+    uint16_t running;
+    bool room_known;
+    int16_t room;
+    int16_t target;
+    uint8_t fan_mode;
+    uint8_t speed;
+    ac::Tri silent;
+    ac::Tri swing;
+};
+static Reported s_reported;
+
+// Draait op de Matter-thread. report() roept geen schrijf-callbacks aan, dus dit gaat
+// niet terug naar de airco. Alleen wat veranderde wordt verstuurd, tenzij `force`:
+// dan alles, omdat een app intussen een eigen waarde in Matter kan hebben gezet.
+// `connected` false: de stand is oud, de kamertemperatuur wordt "onbekend".
+static void report_state(const ac::State s, bool force, bool connected)
 {
-    auto rep = [](uint32_t cluster, uint32_t attr, esp_matter_attr_val_t v) {
-        attribute::report(s_ep, cluster, attr, &v);
+    Reported n;
+    n.valid = true;
+    n.power = s.power;
+    n.system_mode = to_system_mode(s);
+    n.running = to_running_state(s);
+    n.room_known = connected;
+    n.room = static_cast<int16_t>(lroundf(s.room_c * 100));
+    n.target = static_cast<int16_t>(lroundf(s.target_c * 100));
+    n.fan_mode = to_fan_mode(s.fan);
+    n.speed = to_speed(s.fan);
+    n.silent = s.silent;
+    n.swing = s.swing;
+
+    const Reported &o = s_reported;
+    const bool all = force || !o.valid;
+    auto rep = [](uint16_t ep, uint32_t cluster, uint32_t attr, esp_matter_attr_val_t v) {
+        attribute::report(ep, cluster, attr, &v);
     };
 
-    const int16_t target = static_cast<int16_t>(lroundf(s.target_c * 100));
-    const int16_t room = static_cast<int16_t>(lroundf(s.room_c * 100));
-    const uint8_t speed = to_speed(s.fan);
-
-    rep(OnOff::Id, OnOff::Attributes::OnOff::Id, esp_matter_bool(s.power));
-    rep(Thermostat::Id, Thermostat::Attributes::SystemMode::Id, esp_matter_enum8(to_system_mode(s)));
-    rep(Thermostat::Id, Thermostat::Attributes::ThermostatRunningState::Id, esp_matter_bitmap16(to_running_state(s)));
-    rep(Thermostat::Id, Thermostat::Attributes::LocalTemperature::Id, esp_matter_nullable_int16(room));
-    // Eén setpoint op de airco: beide Matter-setpoints tonen dezelfde waarde.
-    rep(Thermostat::Id, Thermostat::Attributes::OccupiedHeatingSetpoint::Id, esp_matter_int16(target));
-    rep(Thermostat::Id, Thermostat::Attributes::OccupiedCoolingSetpoint::Id, esp_matter_int16(target));
-
-    if (s.silent != ac::Tri::Unknown) {
-        esp_matter_attr_val_t v = esp_matter_bool(s.silent == ac::Tri::On);
-        attribute::report(s_ep_silent, OnOff::Id, OnOff::Attributes::OnOff::Id, &v);
+    if (all || n.power != o.power) {
+        rep(s_ep, OnOff::Id, OnOff::Attributes::OnOff::Id, esp_matter_bool(n.power));
     }
-    if (s.swing != ac::Tri::Unknown) {
-        esp_matter_attr_val_t v = esp_matter_bool(s.swing == ac::Tri::On);
-        attribute::report(s_ep_swing, OnOff::Id, OnOff::Attributes::OnOff::Id, &v);
+    if (all || n.system_mode != o.system_mode) {
+        rep(s_ep, Thermostat::Id, Thermostat::Attributes::SystemMode::Id, esp_matter_enum8(n.system_mode));
+    }
+    if (all || n.running != o.running) {
+        rep(s_ep, Thermostat::Id, Thermostat::Attributes::ThermostatRunningState::Id, esp_matter_bitmap16(n.running));
+    }
+    if (all || n.room_known != o.room_known || (n.room_known && n.room != o.room)) {
+        const nullable<int16_t> room = n.room_known ? nullable<int16_t>(n.room) : nullable<int16_t>();
+        rep(s_ep, Thermostat::Id, Thermostat::Attributes::LocalTemperature::Id, esp_matter_nullable_int16(room));
+    }
+    if (all || n.target != o.target) {
+        // Eén setpoint op de airco: beide Matter-setpoints tonen dezelfde waarde.
+        rep(s_ep, Thermostat::Id, Thermostat::Attributes::OccupiedHeatingSetpoint::Id, esp_matter_int16(n.target));
+        rep(s_ep, Thermostat::Id, Thermostat::Attributes::OccupiedCoolingSetpoint::Id, esp_matter_int16(n.target));
+    }
+    if (n.silent != ac::Tri::Unknown && (all || n.silent != o.silent)) {
+        rep(s_ep_silent, OnOff::Id, OnOff::Attributes::OnOff::Id, esp_matter_bool(n.silent == ac::Tri::On));
+    }
+    if (n.swing != ac::Tri::Unknown && (all || n.swing != o.swing)) {
+        rep(s_ep_swing, OnOff::Id, OnOff::Attributes::OnOff::Id, esp_matter_bool(n.swing == ac::Tri::On));
+    }
+    if (all || n.fan_mode != o.fan_mode) {
+        rep(s_ep, FanControl::Id, FanControl::Attributes::FanMode::Id, esp_matter_enum8(n.fan_mode));
+    }
+    if (n.speed > 0 && (all || n.speed != o.speed)) {
+        const uint8_t percent = n.speed * 100 / kSpeedMax;
+        rep(s_ep, FanControl::Id, FanControl::Attributes::SpeedSetting::Id, esp_matter_nullable_uint8(n.speed));
+        rep(s_ep, FanControl::Id, FanControl::Attributes::SpeedCurrent::Id, esp_matter_uint8(n.speed));
+        rep(s_ep, FanControl::Id, FanControl::Attributes::PercentSetting::Id, esp_matter_nullable_uint8(percent));
+        rep(s_ep, FanControl::Id, FanControl::Attributes::PercentCurrent::Id, esp_matter_uint8(percent));
     }
 
-    rep(FanControl::Id, FanControl::Attributes::FanMode::Id, esp_matter_enum8(to_fan_mode(s.fan)));
-    if (speed > 0) {
-        const uint8_t percent = speed * 100 / kSpeedMax;
-        rep(FanControl::Id, FanControl::Attributes::SpeedSetting::Id, esp_matter_nullable_uint8(speed));
-        rep(FanControl::Id, FanControl::Attributes::SpeedCurrent::Id, esp_matter_uint8(speed));
-        rep(FanControl::Id, FanControl::Attributes::PercentSetting::Id, esp_matter_nullable_uint8(percent));
-        rep(FanControl::Id, FanControl::Attributes::PercentCurrent::Id, esp_matter_uint8(percent));
+    // Onbekende schakelstanden houden hun laatst verstuurde waarde.
+    if (n.silent == ac::Tri::Unknown) {
+        n.silent = o.silent;
     }
+    if (n.swing == ac::Tri::Unknown) {
+        n.swing = o.swing;
+    }
+    s_reported = n;
 }
 
 // Een schrijfactie uit een app zet de Matter-waarde meteen, nog vóór de airco hem
 // bevestigt. Komt het commando nooit aan, dan zou de app de verkeerde stand blijven
-// tonen (het oude ginkage-probleem). Daarom: is er 15 s niets geschreven, dan zetten
-// we alles opnieuw op wat de airco meldt. Gelijke waarden worden niet opnieuw verstuurd.
+// tonen (het oude ginkage-probleem). Daarom: 15 s na de laatste schrijfactie zetten
+// we eenmalig alles terug op wat de airco meldt.
 static constexpr int64_t kResyncUs = 15 * 1000 * 1000;
 static std::atomic<int64_t> s_last_write_us{0};
+// Pas commando's doorgeven als de airco zich gemeld heeft en bereikbaar is.
+static std::atomic<bool> s_have_state{false};
+
+static void schedule_report(const ac::State &state, bool force, bool connected)
+{
+    const ac::State copy = state;
+    chip::DeviceLayer::SystemLayer().ScheduleLambda(
+        [copy, force, connected]() { report_state(copy, force, connected); });
+}
 
 static void poll_task(void *)
 {
     ac::State state;
     bool have_state = false;
-    int64_t last_resync = 0;
+    bool was_connected = false;
+    bool ever_connected = false;
+    int64_t handled_write = 0;
     uint32_t last_errors = 0;
     for (;;) {
         const int64_t now = esp_timer_get_time();
+        const bool connected = ac::connected();
+
         if (ac::poll(state)) {
-            have_state = true;
-            last_resync = now;
             ESP_LOGI(TAG, "Airco: power=%d mode=%d setpoint=%.1f kamer=%.2f fan=%d compressor=%d",
                      state.power, (int)state.mode, state.target_c, state.room_c, (int)state.fan, state.compressor);
-            const ac::State copy = state;
-            chip::DeviceLayer::SystemLayer().ScheduleLambda([copy]() { report_state(copy); });
-        } else if (have_state && now - last_resync > kResyncUs && now - s_last_write_us.load() > kResyncUs) {
-            last_resync = now;
-            const ac::State copy = state;
-            chip::DeviceLayer::SystemLayer().ScheduleLambda([copy]() { report_state(copy); });
+            // Eerste stand, of terug na een onderbreking: alles opnieuw versturen.
+            schedule_report(state, !have_state || (connected && !was_connected), connected);
+            have_state = true;
+            s_have_state.store(true);
+        } else if (have_state && connected != was_connected) {
+            if (!connected) {
+                ESP_LOGE(TAG, "Geen verbinding met de airco (30 s geen geldig frame); kamertemperatuur onbekend");
+            }
+            schedule_report(state, connected, connected);
         }
+        if (connected && !was_connected) {
+            ESP_LOGI(TAG, "%s", have_state && ever_connected ? "Verbinding met de airco hersteld"
+                                                              : "Airco gevonden");
+            ever_connected = true;
+        }
+        was_connected = connected;
+
+        const int64_t last_write = s_last_write_us.load();
+        if (have_state && last_write != handled_write && now - last_write > kResyncUs) {
+            handled_write = last_write;
+            schedule_report(state, true, connected);
+        }
+
         const uint32_t errors = ac::frame_errors();
         if (errors != last_errors) {
             ESP_LOGW(TAG, "Frame-fouten: %" PRIu32, errors);
@@ -257,6 +331,11 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
         return ESP_OK;
     }
     if (endpoint_id == s_ep || endpoint_id == s_ep_silent || endpoint_id == s_ep_swing) {
+        if (!s_have_state.load() || !ac::connected()) {
+            // Weigeren in plaats van doen alsof: de app toont dan dat het niet lukte.
+            ESP_LOGW(TAG, "Schrijfactie geweigerd: airco nog niet gemeld of niet bereikbaar");
+            return ESP_ERR_INVALID_STATE;
+        }
         s_last_write_us.store(esp_timer_get_time());
     }
     const bool is_on_off = cluster_id == OnOff::Id && attribute_id == OnOff::Attributes::OnOff::Id;

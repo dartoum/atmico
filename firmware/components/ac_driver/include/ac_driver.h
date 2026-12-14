@@ -47,4 +47,9 @@ void set_swing(bool on);
 
 uint32_t frame_errors();
 
+// True als de airco de afgelopen 30 s een geldig frame stuurde. Valt de verbinding weg
+// (kabel los, stroom eraf), dan blijft poll() de laatste stand geven; dit zegt of die
+// stand nog klopt.
+bool connected();
+
 } // namespace ac

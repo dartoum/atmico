@@ -56,9 +56,18 @@ aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonl
   bij het tweede echte merk wordt dat een keuze tijdens runtime (zie Koers).
 - Herstel na een verloren commando: een schrijfactie zet de Matter-waarde meteen. Komt
   het commando nooit aan, dan zou de app de verkeerde stand houden (het ginkage-probleem).
-  Daarom zet de firmware alles opnieuw op de stand van de airco als er 15 s niets is
-  geschreven (`report` verstuurt alleen wat verschilt). Gevonden bij het ontwerpen van
-  de storingsmodus, 2026-12-14.
+  Daarom zet de firmware 15 s na de laatste schrijfactie eenmalig alles terug op de stand
+  van de airco. Gevonden bij het ontwerpen van de storingsmodus, 2026-12-14.
+- Naar Matter gaat alleen wat veranderde (bijgehouden in `s_reported`); bij de eerste
+  stand, na een herstelronde en na een onderbreking gaat alles opnieuw.
+- Verbindingsbewaking (`ac::connected()`: geldig frame in de laatste 30 s). Weg: kamer-
+  temperatuur wordt null ("onbekend") en schrijfacties worden geweigerd, ook vóór de eerste
+  stand van de airco. Lost gat 2 van hberntsen op voor alle apps, niet alleen HA.
+  Daarvoor één toevoeging in de vendored core (`last_valid_frame_get()`, gemarkeerd
+  `open-airco:`); bij een update van hberntsen opnieuw toevoegen.
+- Upstream-check 2026-12-14: geen nieuwe commits sinds 1e33554041; de bugs uit hberntsen
+  #32 (swing links-rechts, lamelbits) en #33 (glitchfilter niet aan) zitten in deze versie
+  al opgelost.
 - Testplan met vooraf vastgelegde slaagcriteria: `TESTPLAN.md` (fase A1 nep-airco netjes,
   A2 storingsmodus, B echte MHI). Oordeel via de app of een neutraal hulpmiddel (HA
   Matter-integratie, chip-tool), niet alleen onze log. Criteria alleen aanpassen in een

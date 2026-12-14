@@ -5,6 +5,8 @@
 
 #include <cmath>
 
+#include <esp_timer.h>
+
 namespace ac {
 
 // TinyTronics Universal Airco Controller V1.4: SCK 21, MOSI 48, MISO 34.
@@ -57,6 +59,12 @@ static bool poll_silent()
 void set_active(bool active) { mhi_ac::active_mode_set(active); }
 bool is_active() { return mhi_ac::active_mode_get(); }
 uint32_t frame_errors() { return mhi_ac::frame_errors_get(); }
+
+bool connected()
+{
+    const int64_t last = mhi_ac::last_valid_frame_get();
+    return last != 0 && esp_timer_get_time() - last < 30LL * 1000 * 1000;
+}
 
 static Mode to_mode(mhi_ac::ACMode m)
 {

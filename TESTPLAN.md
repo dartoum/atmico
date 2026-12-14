@@ -17,6 +17,7 @@ Een criterium aanpassen mag, maar alleen in een aparte commit met de reden erbij
 ## Fase A1 — nep-airco, netjes (los bordje aan USB)
 Build: `idf.py -B build-sim -DAC_DRIVER=sim build`. Log begint met `NEP-AIRCO actief (netjes)`.
 Per dienst afzonderlijk: Apple Home, Google Home, Alexa, Home Assistant, SmartThings.
+Criterium toegevoegd 2026-12-14 (vóór de eerste test): S5 en R11, na de verbindingsbewaking.
 
 | # | Test | Geslaagd als |
 |---|---|---|
@@ -45,7 +46,8 @@ HA's geschiedenis is het neutrale bewijs. Tijdens de 30 min regelmatig iets bedi
 | S2 | Trage bevestiging (tot 10 s) | De app eindigt op de juiste waarde. Noteer of de app tussendoor terugspringt of knippert. |
 | S3 | Afstandsbediening (log `AFSTANDSBEDIENING`) | De nieuwe stand staat binnen 5 s in elke gekoppelde app. |
 | S4 | Lamelstand onbekend | De swing-schakelaar houdt zijn laatste stand; geen foutmelding in de app. |
-| S5 | Stabiliteit | Geen herstart in 30 min (log: geen opstartregels; in HA geen "niet beschikbaar"). |
+| S5 | Verbinding weg (log `STORING: verbinding met de airco 60 s weg`) | Na hooguit 45 s toont HA de kamertemperatuur als onbekend; een bediening in die tijd geeft een foutmelding in de app in plaats van een stand die niet klopt. Na `weer terug` staat de juiste stand binnen 5 s in de apps. |
+| S6 | Stabiliteit | Geen herstart in 30 min (log: geen opstartregels; in HA geen "niet beschikbaar"). |
 
 ## Fase B — echte MHI-airco (één binnenunit, dongle gewisseld)
 Build: `idf.py build` (MHI). Referentie is het gedrag van de ESPHome-dongle die er eerder
@@ -63,6 +65,7 @@ in zat (HA-geschiedenis van die airco).
 | R8 | Frame-fouten | Minder dan 10 per dag over 24 uur (zelfde meetlat als bij ESPHome). |
 | R9 | Niet gekoppeld | Vers bordje, nog niet gekoppeld: commando's worden genegeerd (actieve modus uit) en de afstandsbediening werkt gewoon. Let ook op: volgens de oude ESPHome-notities zet de airco zichzelf ~5 min uit als het bordje uit actieve modus gaat. Noteer of dat hier gebeurt (bij koppelen en ontkoppelen). |
 | R10 | Stroom eraf via de groep en terug | Bordje binnen 2 min terug in de apps, met de juiste stand. |
+| R11 | Kabel naar de airco los terwijl het bordje via USB stroom houdt | Binnen 45 s kamertemperatuur onbekend in HA en log `Geen verbinding met de airco`; bediening geeft een foutmelding. Kabel terug: juiste stand binnen 15 s. |
 
 ## Resultaten
 Per test een regel: datum, build (commit), dienst, geslaagd / niet geslaagd / niet getest,

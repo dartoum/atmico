@@ -14,6 +14,8 @@
 // - Storing (-DAC_SIM_CHAOS=ON): zoals het echt gaat. Vertraging 0,3-10 s, 1 op de 10
 //   commando's komt nooit aan, af en toe een frame-fout, en elke 2-5 min verandert
 //   "de afstandsbediening" iets (waarna de lamelstand onbekend kan zijn, zoals bij MHI).
+//   Elke 20-40 min valt de verbinding 60 s weg (geen frames, +1 frame-fout per 10 s,
+//   zoals "No SPI clock" bij MHI); commando's komen dan niet aan.
 //   Alles wat misgaat staat in de log, zodat je kunt nagaan of de app het goed toonde.
 //
 // Er is geen hardware nodig; alleen USB-voeding.
@@ -62,6 +64,10 @@ static int64_t s_next_climate_step = 0;
 static int64_t s_next_remote = 0;
 static uint32_t s_frame_errors = 0;
 static int64_t s_next_frame_error = 0;
+static int64_t s_next_outage = 0;   // begin van de volgende onderbreking
+static int64_t s_outage_end = 0;    // 0 = geen onderbreking bezig
+static int64_t s_last_frame = 0;    // laatste "geldige frame"
+static constexpr int64_t kOutageUs = 60 * kSecond;
 
 static uint32_t rnd(uint32_t lo, uint32_t hi) // inclusief
 {
@@ -146,6 +152,8 @@ void init()
     s_next_climate_step = now + kClimateStepUs;
     s_next_remote = now + static_cast<int64_t>(rnd(120, 300)) * kSecond;
     s_next_frame_error = now + static_cast<int64_t>(rnd(60, 600)) * kSecond;
+    s_next_outage = now + static_cast<int64_t>(rnd(20 * 60, 40 * 60)) * kSecond;
+    s_last_frame = now;
     ESP_LOGW(TAG, "NEP-AIRCO actief (%s): dit is een testbuild zonder echte airco",
              kChaos ? "storingsmodus" : "netjes");
 }
@@ -165,6 +173,11 @@ bool is_active()
 uint32_t frame_errors()
 {
     return s_frame_errors;
+}
+
+bool connected()
+{
+    return s_last_frame != 0 && esp_timer_get_time() - s_last_frame < 30 * kSecond;
 }
 
 static const char *mode_name(Mode m)
@@ -238,6 +251,26 @@ bool poll(State &out)
 {
     const int64_t now = esp_timer_get_time();
     const State before = s_ac;
+
+    // Onderbreking: geen frames, dus ook geen bevestigingen of nieuwe stand.
+    if (kChaos && s_outage_end == 0 && now >= s_next_outage) {
+        s_outage_end = now + kOutageUs;
+        ESP_LOGW(TAG, "STORING: verbinding met de airco 60 s weg; na 30 s moet de app de "
+                      "kamertemperatuur als onbekend tonen");
+    }
+    if (s_outage_end != 0) {
+        if (now < s_outage_end) {
+            if (now >= s_next_frame_error) {
+                s_next_frame_error = now + 10 * kSecond;
+                s_frame_errors++;
+            }
+            return false;
+        }
+        s_outage_end = 0;
+        s_next_outage = now + static_cast<int64_t>(rnd(20 * 60, 40 * 60)) * kSecond;
+        ESP_LOGW(TAG, "Verbinding met de airco weer terug; de app moet de stand binnen 5 s tonen");
+    }
+    s_last_frame = now;
 
     // Bevestigde commando's toepassen, in volgorde van binnenkomst per vak.
     Cmd due[kQueueSize];

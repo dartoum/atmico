@@ -47,6 +47,12 @@ static rmt_receive_config_t rmt_recv_cfg = {};
 static rmt_symbol_word_t rmt_buf[SOC_RMT_MEM_WORDS_PER_CHANNEL];
 
 static uint32_t frame_errors = 0;
+// open-airco: tijdstip van het laatste geldige frame, om een weggevallen verbinding te zien.
+static std::atomic<int64_t> last_valid_frame_us{0};
+
+int64_t last_valid_frame_get() {
+  return last_valid_frame_us.load();
+}
 
 Energy energy(230);
 SpiState spi_state;
@@ -492,6 +498,7 @@ static void mhi_comm_task(void *arg)
           frame_errors++;
           continue;
         }
+        last_valid_frame_us = esp_timer_get_time(); // open-airco: zie last_valid_frame_get()
 
         if (double_frame && xSemaphoreTake(spi_state.miso_semaphore_handle_, 0) == pdTRUE) {
           // Successful SPI transaction. reset changes

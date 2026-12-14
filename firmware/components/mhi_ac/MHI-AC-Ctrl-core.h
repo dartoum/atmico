@@ -78,6 +78,9 @@ bool active_mode_get();
 
 uint32_t frame_errors_get();
 
+// open-airco: esp_timer-tijd (us) van het laatste geldige frame van de airco, 0 = nog geen.
+int64_t last_valid_frame_get();
+
 class SpiState {
 public:
 //                           sb0   sb1   sb2   db0   db1   db2   db3   db4   db5   db6   db7   db8   db9   db10  db11  
