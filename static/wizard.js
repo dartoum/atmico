@@ -4,7 +4,7 @@
 (function () {
   const TOTAL = 4;
   const STORAGE_KEY = 'open-airco-voorwaarden';
-  const AGREEMENT_VERSION = '2'; // 2: Matter-dongle, nieuwe tekst
+  const AGREEMENT_VERSION = '3'; // 3: geen ondersteuning toegevoegd
 
   const steps = Array.from(document.querySelectorAll('.step'));
   // Ankers weghalen: anders springt de browser bij #stap-3 voorbij de voortgang.

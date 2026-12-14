@@ -186,7 +186,7 @@ het tweede merk. Wat uit de ESPHome-tijd blijft gelden:
 - Eén stap per scherm, stap in de URL (`#stap-3`), zonder JS alle stappen onder elkaar.
 - Voorwaarden-stap met losse, concrete verklaringen om af te vinken plus link naar de
   volledige tekst; "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel), foutsamenvatting
-  met focus. Akkoord in localStorage (`open-airco-voorwaarden`, versie 2).
+  met focus. Akkoord in localStorage (`open-airco-voorwaarden`, versie 3).
 - Illustraties in IKEA-stijl: lijntekeningen, één handeling per kader, "niet zo"-kader
   (`.frame.is-wrong`), gebaseerd op eigen foto's van de maker.
 - Tokens als CSS-variabelen bovenin `wizard.css`, licht/donker via `prefers-color-scheme`,
@@ -207,10 +207,11 @@ het tweede merk. Wat uit de ESPHome-tijd blijft gelden:
   alle drie stabiel met hberntsen. Voorlopige voorkeur: dicht.
 - Lijst met geteste typenummers bijhouden; vóór levering het typenummer vragen.
 - Multi-split: een klant kan in een app de ene unit op verwarmen en de andere op koelen
-  zetten (foutcode op de buitenunit). Minstens een waarschuwing op de installatiepagina;
+  zetten (foutcode op de buitenunit). De installatiepagina waarschuwt (stap 4); nog
   onderzoeken of de firmware het kan voorkomen.
-- Installatiepagina zonder "neem contact op" maken (zie besluit geen support), inclusief
-  de Google-uitleg na fase A1.
+- Google-uitleg op de installatiepagina na fase A1 (nu: "nog niet beschikbaar").
+  De pagina verwijst verder nergens meer naar de maker, behalve bij een dongle zonder
+  fabrieksgegevens (3 flitsen): dat is een productiefout, dus terugleveren.
 - Risico: Apple/Google kunnen ongecertificeerde apparaten strenger gaan weren; Google
   schrijft al dat een test-VID niet in consumentenproducten hoort. Vooraf melden aan kopers.
 - CE/RED/GPSR en aansprakelijkheid (bewust later; zie git-historie voor de eerdere notities).
