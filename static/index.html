@@ -3,19 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MHI airco koppelen aan Home Assistant</title>
-  <meta name="description" content="Installeer de airco-module in vijf stappen: voorwaarden, software, inbouwen, koppelen en controleren.">
+  <title>Airco-dongle installeren</title>
+  <meta name="description" content="Bouw de airco-dongle in en koppel hem met Apple Home, Google Home of Home Assistant, in vier stappen.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="wizard.css">
-  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   <script src="wizard.js" defer></script>
 </head>
 <body>
   <!-- Herbruikbare pictogrammen (decoratief: de tekst ernaast zegt het al) -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="icon-laptop" viewBox="0 0 40 40">
-      <rect class="d-body" x="8" y="9" width="24" height="16" rx="2"/>
-      <path class="d-line" d="M4 29h32l-2 3H6z"/>
+    <symbol id="icon-phone" viewBox="0 0 40 40">
+      <rect class="d-body" x="12" y="5" width="16" height="30" rx="3"/>
+      <path class="d-line" d="M18 30h4"/>
     </symbol>
     <symbol id="icon-module" viewBox="0 0 40 40">
       <rect class="d-body" x="8" y="10" width="24" height="20" rx="3"/>
@@ -37,11 +36,11 @@
 
   <header class="topbar">
     <div class="wrap">
-      <p class="product">MHI airco koppelen aan Home Assistant</p>
+      <p class="product">Airco-dongle installeren</p>
       <div class="progress" id="progress" hidden>
-        <p class="progress-label" id="progress-label">Stap 1 van 5</p>
+        <p class="progress-label" id="progress-label">Stap 1 van 4</p>
         <ol class="progress-track" aria-hidden="true">
-          <li></li><li></li><li></li><li></li><li></li>
+          <li></li><li></li><li></li><li></li>
         </ol>
       </div>
     </div>
@@ -51,33 +50,32 @@
 
     <!-- Start -->
     <section class="step" id="start" data-step="0" aria-labelledby="start-titel">
-      <h1 class="step-title" id="start-titel" tabindex="-1">Zo bedien je je airco vanuit Home Assistant</h1>
-      <p class="step-intro">Je doorloopt vijf stappen. Reken op een half uur. De afstandsbediening
-        van je airco blijft daarna gewoon werken.</p>
+      <h1 class="step-title" id="start-titel" tabindex="-1">Zo bedien je je airco met je telefoon</h1>
+      <p class="step-intro">Je bouwt de dongle in en koppelt hem met de app die je al gebruikt.
+        Reken op een half uur. De afstandsbediening van je airco blijft gewoon werken.</p>
 
       <h2>Wat je nodig hebt</h2>
       <ul class="needs">
-        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De module en de kabel</li>
-        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> Een laptop met Chrome of Edge</li>
-        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> De naam en het wachtwoord van je wifi</li>
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De dongle, met de sticker met de QR-code</li>
+        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> Je telefoon met Apple Home, Google Home of de Home Assistant-app</li>
+        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> Wifi op 2,4 GHz bij de airco (de meeste routers doen dat vanzelf)</li>
         <li><svg aria-hidden="true"><use href="#icon-ladder"/></svg> Een trap, als de airco hoog hangt</li>
       </ul>
 
       <h2>De stappen</h2>
       <ol class="route">
         <li>Voorwaarden lezen</li>
-        <li>Software installeren, op je laptop</li>
         <li>Inbouwen in de airco</li>
-        <li>Koppelen met Home Assistant</li>
+        <li>Koppelen met je app</li>
         <li>Controleren of het werkt</li>
       </ol>
 
       <p class="note">Dit is een testversie voor een kleine groep. Loop je vast, stop dan en neem
-        contact op met degene van wie je de module kreeg.</p>
+        contact op met degene van wie je de dongle kreeg.</p>
 
-      <p class="note"><strong>Privacy.</strong> Je wifi-wachtwoord gaat via de kabel rechtstreeks
-        naar de module. De module praat alleen met je eigen Home Assistant. De maker ontvangt niets
-        van je.</p>
+      <p class="note"><strong>Privacy.</strong> De dongle werkt alleen op je eigen netwerk, met de
+        app die jij kiest. Er is geen account bij de maker en geen cloud van de maker; de maker
+        ontvangt niets van je.</p>
 
       <nav class="step-nav" aria-label="Stappen">
         <a class="button button-primary" href="#stap-1">Beginnen</a>
@@ -94,14 +92,6 @@
 
       <fieldset class="agreements" id="agreements">
         <legend>Vink aan wat voor jou klopt</legend>
-        <div class="agreement">
-          <input type="checkbox" id="akkoord-ha" aria-describedby="akkoord-ha-fout">
-          <div>
-            <label for="akkoord-ha">Ik gebruik Home Assistant al op mijn thuisnetwerk. Zonder werkt
-              de module niet.</label>
-            <p class="agreement-error" id="akkoord-ha-fout">Nog niet aangevinkt.</p>
-          </div>
-        </div>
         <div class="agreement">
           <input type="checkbox" id="akkoord-stroom" aria-describedby="akkoord-stroom-fout">
           <div>
@@ -121,7 +111,7 @@
         <div class="agreement">
           <input type="checkbox" id="akkoord-risico" aria-describedby="akkoord-risico-fout">
           <div>
-            <label for="akkoord-risico">Ik installeer en gebruik de module op eigen risico. De maker
+            <label for="akkoord-risico">Ik installeer en gebruik de dongle op eigen risico. De maker
               is niet aansprakelijk voor schade aan de airco, de woning of personen, voor zover de
               wet dat toelaat.</label>
             <p class="agreement-error" id="akkoord-risico-fout">Nog niet aangevinkt.</p>
@@ -130,8 +120,9 @@
         <div class="agreement">
           <input type="checkbox" id="akkoord-test" aria-describedby="akkoord-test-fout">
           <div>
-            <label for="akkoord-test">Ik weet dat dit een testversie is en dat de module of deze
-              pagina fouten kan bevatten.</label>
+            <label for="akkoord-test">Ik weet dat dit een testversie zonder officieel keurmerk is.
+              Mijn app kan daarom een waarschuwing tonen, en de dongle of deze pagina kan fouten
+              bevatten.</label>
             <p class="agreement-error" id="akkoord-test-fout">Nog niet aangevinkt.</p>
           </div>
         </div>
@@ -141,26 +132,28 @@
         <summary>Volledige voorwaarden lezen</summary>
         <div class="details-body">
         <!-- Concepttekst. Juridisch nog te toetsen (zie AGENTS.md). -->
-        <p><strong>Wat dit is.</strong> Een zelfgebouwde module (ESP32 met open-source software:
-          ESPHome en het component mhi-ac-ctrl-esp32) die via de CNS-aansluiting met je airco
-          praat. Het is geen product van Mitsubishi Heavy Industries of van de maker van de print,
-          en die zijn er niet bij betrokken.</p>
-        <p><strong>Testversie.</strong> Je krijgt de module als deelnemer aan een kleine test. Er
-          is geen garantie dat hij werkt met jouw airco of blijft werken na updates.</p>
+        <p><strong>Wat dit is.</strong> Een zelfgebouwde dongle (ESP32 met open-source software:
+          open-airco en het component mhi-ac-ctrl-esp32) die via de CNS-aansluiting met je airco
+          praat en via de Matter-standaard met je app. Het is geen product van Mitsubishi Heavy
+          Industries, van de maker van de print of van Apple, Google of Home Assistant, en die zijn
+          er niet bij betrokken.</p>
+        <p><strong>Geen keurmerk.</strong> De dongle is niet officieel gecertificeerd. Apps kunnen
+          daarom een waarschuwing tonen; die kun je wegklikken. Google Home vraagt een extra stap.</p>
+        <p><strong>Testversie.</strong> Je krijgt de dongle als deelnemer aan een kleine test. Er
+          is geen garantie dat hij werkt met jouw airco of blijft werken na updates van je app.</p>
         <p><strong>Jouw verantwoordelijkheid.</strong> Je volgt de stappen op deze pagina, haalt
           de stroom van de airco af voordat je hem openmaakt, en stopt als iets er anders uitziet
           dan beschreven. Twijfel je, laat dan een installateur meekijken.</p>
         <p><strong>Garantie van je airco.</strong> Fabrikanten en installateurs kunnen garantie
-          weigeren als er iets van derden op de airco is aangesloten. Haal je de module eraf, dan
+          weigeren als er iets van derden op de airco is aangesloten. Haal je de dongle eraf, dan
           is de airco weer zoals hij was; dat garandeert niet dat de garantie blijft.</p>
         <p><strong>Aansprakelijkheid.</strong> De maker is niet aansprakelijk voor schade door
           installatie of gebruik, voor zover de wet dat toelaat.</p>
-        <p><strong>Gegevens.</strong> Je wifi-wachtwoord gaat via de USB-kabel rechtstreeks naar de
-          module. De module praat alleen met je eigen Home Assistant op je eigen netwerk en vraagt
-          geregeld aan deze website of er een update is. De maker ontvangt geen gegevens en geen
-          statistieken. Deze website en de updates staan op GitHub; de installeerknop komt van
-          unpkg.com. Die zien, zoals elke website, je IP-adres. Of je de voorwaarden hebt
-          geaccepteerd, onthoudt alleen je eigen browser.</p>
+        <p><strong>Gegevens.</strong> Je app geeft het wifi-wachtwoord bij het koppelen rechtstreeks
+          aan de dongle. De dongle praat alleen met je eigen netwerk en de apps die jij koppelt.
+          De maker ontvangt geen gegevens en geen statistieken. Deze pagina staat op GitHub; die
+          ziet, zoals elke website, je IP-adres. Of je de voorwaarden hebt geaccepteerd, onthoudt
+          alleen je eigen browser.</p>
       </div>
       </details>
 
@@ -170,126 +163,9 @@
       </nav>
     </section>
 
-    <!-- Stap 2: installeren -->
+    <!-- Stap 2: inbouwen -->
     <section class="step" id="stap-2" data-step="2" aria-labelledby="stap-2-titel">
-      <h1 class="step-title" id="stap-2-titel" tabindex="-1">Software installeren</h1>
-
-      <div class="device">
-        <svg aria-hidden="true"><use href="#icon-laptop"/></svg>
-        <p>Deze stap doe je <strong>op je laptop</strong>, in Chrome of Edge.</p>
-      </div>
-
-      <ol class="frames">
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Laptop met een USB-kabel naar de module">
-                <rect class="d-body" x="44" y="28" width="130" height="86" rx="4"/>
-                <rect class="d-shade" x="53" y="37" width="112" height="68" rx="2"/>
-                <path class="d-body" d="M28 114h162l14 20H14z"/>
-                <path class="d-signal" d="M200 124c30 0 26-36 52-36"/>
-                <rect class="d-body" x="252" y="66" width="50" height="44" rx="6"/>
-                <rect class="d-ink" x="247" y="82" width="7" height="12" rx="1"/>
-                <circle class="d-signal-fill" cx="292" cy="77" r="3.5"/>
-              </svg>
-            </div>
-            <figcaption>Sluit de module met de USB-kabel aan op je laptop. Hij hoeft nog niet in de airco.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing frame-action">
-              <esp-web-install-button manifest="firmware/mhi-ac.manifest.json">
-                <button slot="activate" class="button button-primary" type="button">Installeren</button>
-                <span slot="unsupported" class="unsupported">Deze browser kan de module niet installeren.
-                  Open deze pagina op een laptop of computer in Chrome of Edge.</span>
-                <span slot="not-allowed" class="unsupported">Installeren kan alleen via een beveiligde
-                  verbinding (https). Open de pagina via het officiële adres.</span>
-              </esp-web-install-button>
-            </div>
-            <figcaption>Klik op <strong>Installeren</strong>. Je browser opent een lijst met aansluitingen.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 180" role="img" aria-label="Lijst van de browser met drie regels; de regel USB JTAG/serial debug unit is gekozen">
-                <g transform="translate(-16 0)">
-                <rect class="d-body" x="30" y="14" width="260" height="156" rx="8"/>
-                <rect class="d-body" x="44" y="30" width="232" height="96" rx="2"/>
-                <path class="d-thin" d="M44 62h232M44 94h232"/>
-                <rect class="d-ink" x="56" y="42" width="110" height="7" rx="3"/>
-                <rect class="d-ink" x="56" y="74" width="84" height="7" rx="3"/>
-                <rect class="d-signal" x="46" y="96" width="228" height="28" rx="2"/>
-                <text class="d-text-small" x="56" y="115">USB JTAG/serial debug unit</text>
-                <rect class="d-body" x="150" y="138" width="56" height="22" rx="11"/>
-                <rect class="d-signal-fill" x="214" y="138" width="62" height="22" rx="11"/>
-                </g>
-                <path class="d-signal" d="M314 110h-22M301 101l-9 9 9 9"/>
-              </svg>
-            </div>
-            <figcaption>Kies de regel <strong>USB JTAG/serial debug unit</strong> en klik op <strong>Verbinden</strong>.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Venster met een voortgangsbalk">
-                <rect class="d-body" x="50" y="26" width="220" height="118" rx="8"/>
-                <rect class="d-body" x="76" y="78" width="168" height="16" rx="8"/>
-                <rect class="d-signal-fill" x="76" y="78" width="104" height="16" rx="8"/>
-                <rect class="d-ink" x="76" y="52" width="96" height="7" rx="3"/>
-              </svg>
-            </div>
-            <figcaption>Er opent een Engelstalig venster. Klik op <strong>Install MHI-airco.module</strong> en wacht tot het klaar is. Dat duurt een paar minuten; haal de kabel er niet uit.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Wifi-symbool met een invulveld voor het wachtwoord">
-                <path class="d-line" d="M120 62a56 56 0 0 1 80 0M134 78a36 36 0 0 1 52 0M148 94a16 16 0 0 1 24 0"/>
-                <circle class="d-ink" cx="160" cy="108" r="5"/>
-                <rect class="d-body" x="90" y="124" width="140" height="26" rx="4"/>
-                <path class="d-signal" d="M104 137h4M116 137h4M128 137h4M140 137h4M152 137h4"/>
-              </svg>
-            </div>
-            <figcaption>Daarna vraagt hetzelfde venster om je wifi. Kies je netwerk en vul het wachtwoord in.</figcaption>
-          </figure>
-        </li>
-      </ol>
-
-      <div class="note">
-        <p><strong>Klaar en wifi ingesteld?</strong> Haal de USB-kabel los en ga naar stap 3. Daarna
-          maakt het niet uit of je verdergaat op je laptop of je telefoon. Op je telefoon open je:
-          <span class="handoff-url" id="handoff-url">deze pagina, stap 3</span></p>
-      </div>
-
-      <details>
-        <summary>Lukt het niet?</summary>
-        <div class="details-body">
-        <p><strong>Er staat geen regel met USB JTAG in de lijst.</strong> Je laptop ziet de module
-          niet. Probeer een andere USB-kabel of een andere poort. Sommige kabels laden alleen op en
-          sturen geen gegevens.</p>
-        <p><strong>Ik zie een wit venster "No port selected".</strong> Dat verschijnt als je de lijst
-          sluit zonder iets te kiezen. Klik op <strong>Try Again</strong> en kies de regel met USB
-          JTAG. Drivers downloaden is voor deze module niet nodig.</p>
-        <p><strong>Geen knop Installeren te zien.</strong> Je browser ondersteunt dit niet. Gebruik
-          Chrome of Edge op een laptop of computer.</p>
-        <p><strong>Wifi-venster verscheen niet.</strong> Klik opnieuw op Installeren; het venster
-          herkent de module en biedt dan aan om wifi in te stellen.</p>
-      </div>
-      </details>
-
-      <nav class="step-nav" aria-label="Stappen">
-        <a class="button button-secondary" href="#stap-1">Vorige</a>
-        <a class="button button-primary" href="#stap-3">Volgende</a>
-      </nav>
-    </section>
-
-    <!-- Stap 3: inbouwen -->
-    <section class="step" id="stap-3" data-step="3" aria-labelledby="stap-3-titel">
-      <h1 class="step-title" id="stap-3-titel" tabindex="-1">Inbouwen in de airco</h1>
+      <h1 class="step-title" id="stap-2-titel" tabindex="-1">Inbouwen in de airco</h1>
 
       <div class="device">
         <svg aria-hidden="true"><use href="#icon-module"/></svg>
@@ -297,7 +173,8 @@
       </div>
 
       <div class="callout" role="note">
-        <p><strong>Eerst de stroom eraf.</strong> Werk nooit aan de airco terwijl de groep aan staat.</p>
+        <p><strong>Maak eerst een foto van de sticker met de QR-code.</strong> De dongle verdwijnt
+          straks in de airco, en de code heb je nodig om te koppelen.</p>
       </div>
 
       <ol class="frames">
@@ -384,7 +261,8 @@
         </li>
       </ol>
 
-      <p class="note">Het lampje op de module gaat uit zodra hij verbonden is. De tekeningen zijn
+      <p class="note">Het lampje op de dongle knippert nu langzaam: hij is klaar om te koppelen. Zie
+        je het lampje niet door de airco heen, dan is dat geen probleem. De tekeningen zijn
         schematisch: jouw airco kan er anders uitzien.</p>
 
       <details>
@@ -393,8 +271,95 @@
         <p><strong>Ik vind de CNS-aansluiting niet.</strong> Stop hier en neem contact op. Haal geen
           andere stekkers los.</p>
         <p><strong>De stekker past niet.</strong> Draai hem niet om en duw niet harder. Neem contact op.</p>
-        <p><strong>Het lampje blijft knipperen.</strong> De module heeft geen verbinding met wifi.
-          Controleer of de wifi bij de airco sterk genoeg is.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-secondary" href="#stap-1">Vorige</a>
+        <a class="button button-primary" href="#stap-3">Volgende</a>
+      </nav>
+    </section>
+
+    <!-- Stap 3: koppelen -->
+    <section class="step" id="stap-3" data-step="3" aria-labelledby="stap-3-titel">
+      <h1 class="step-title" id="stap-3-titel" tabindex="-1">Koppelen met je app</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+        <p>Deze stap doe je <strong>op je telefoon</strong>, in de buurt van de airco (binnen een
+          paar meter: de telefoon vindt de dongle via bluetooth).</p>
+      </div>
+
+      <p>Kies de app die je gebruikt. Begin met één app; een tweede app kan daarna (zie onderaan).</p>
+
+      <!-- Nog te controleren in fase A1 van TESTPLAN.md: exacte knopteksten per app. -->
+      <details>
+        <summary>Apple Home</summary>
+        <div class="details-body">
+        <ol>
+          <li>Open de app <strong>Woning</strong> en tik op <strong>+</strong> en daarna <strong>Voeg accessoire toe</strong>.</li>
+          <li>Scan de QR-code op de sticker (of je foto ervan).</li>
+          <li>Je ziet de melding <strong>Niet-gecertificeerd accessoire</strong>. Tik op
+            <strong>Voeg toch toe</strong>: dat klopt, de dongle heeft geen officieel keurmerk.</li>
+          <li>Kies je wifi-netwerk als de app daarom vraagt, en de ruimte waar de airco hangt.</li>
+        </ol>
+      </div>
+      </details>
+
+      <details>
+        <summary>Google Home</summary>
+        <div class="details-body">
+        <p>Google Home neemt dongles zonder keurmerk alleen aan na een extra stap bij Google. Welke
+          route het makkelijkst is, testen we nog. <strong>Neem contact op</strong> met degene van
+          wie je de dongle kreeg; die helpt je erbij. Gebruik je ook Apple Home of Home Assistant,
+          dan kun je de dongle daar meteen al koppelen.</p>
+      </div>
+      </details>
+
+      <details>
+        <summary>Home Assistant</summary>
+        <div class="details-body">
+        <p>Je Home Assistant heeft de Matter-integratie nodig. Bij Home Assistant OS staat die er
+          vaak al; bij een Docker-installatie is ook een aparte Matter-server nodig.</p>
+        <ol>
+          <li>Open de <strong>Home Assistant-app</strong> op je telefoon (niet de browser: koppelen
+            gaat via bluetooth van je telefoon).</li>
+          <li>Ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>, tik op
+            <strong>Apparaat toevoegen</strong> en kies <strong>Matter-apparaat toevoegen</strong>.</li>
+          <li>Scan de QR-code op de sticker en volg de app.</li>
+        </ol>
+      </div>
+      </details>
+
+      <details>
+        <summary>Alexa, SmartThings of een andere app</summary>
+        <div class="details-body">
+        <p>Elke app die Matter ondersteunt zou moeten werken: zoek in de app naar
+          <strong>Apparaat toevoegen</strong> en <strong>Matter</strong>, en scan de QR-code. We
+          hebben Alexa en SmartThings nog niet getest. Laat het weten als het lukt of juist niet.</p>
+      </div>
+      </details>
+
+      <div class="note">
+        <p><strong>Lukt scannen niet?</strong> Onder de QR-code op de sticker staat een cijfercode
+          (zoals 1234-567-8901). Die kun je in elke app ook intypen.</p>
+        <p><strong>Een tweede app erbij?</strong> De sticker werkt alleen voor de eerste app. Voor een
+          tweede app deel je de dongle vanuit de eerste: zoek bij het apparaat naar
+          <strong>Koppelingsmodus aanzetten</strong>, <strong>Delen met andere apps</strong> of
+          <strong>Gekoppelde Matter-apps</strong>. Je krijgt dan een nieuwe code voor de tweede app.</p>
+      </div>
+
+      <details>
+        <summary>Lukt het niet?</summary>
+        <div class="details-body">
+        <p><strong>De app vindt de dongle niet.</strong> Ga dichter bij de airco staan, met
+          bluetooth aan. Staat de groep al langer dan een kwartier aan, zet hem dan even uit en
+          weer aan: de dongle is daarna weer vindbaar.</p>
+        <p><strong>De app zegt dat de code al gebruikt is.</strong> De dongle is al gekoppeld.
+          Gebruik de deel-functie van de eerste app, of zet de dongle terug naar de fabrieksstand
+          (zie stap 4, Lampje en reset).</p>
+        <p><strong>Koppelen stopt bij wifi.</strong> De dongle werkt alleen op 2,4 GHz. Controleer
+          dat je router dat aanbiedt en dat de wifi bij de airco sterk genoeg is.</p>
       </div>
       </details>
 
@@ -404,72 +369,9 @@
       </nav>
     </section>
 
-    <!-- Stap 4: koppelen -->
+    <!-- Stap 4: controleren -->
     <section class="step" id="stap-4" data-step="4" aria-labelledby="stap-4-titel">
-      <h1 class="step-title" id="stap-4-titel" tabindex="-1">Koppelen met Home Assistant</h1>
-
-      <div class="device">
-        <svg aria-hidden="true"><use href="#icon-ha"/></svg>
-        <p>Deze stap doe je <strong>in Home Assistant</strong>, op je telefoon of laptop.</p>
-      </div>
-
-      <!-- Nog te controleren bij de pilot: exacte teksten in HA en of HA de api-sleutel
-           zelf instelt zonder handeling van de gebruiker. -->
-      <ol class="frames">
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Home Assistant met een ontdekt apparaat MHI airco en een knop om toe te voegen">
-                <rect class="d-body" x="40" y="18" width="240" height="136" rx="8"/>
-                <path class="d-thin" d="M40 42h240"/>
-                <rect class="d-shade" x="62" y="58" width="196" height="76" rx="6"/>
-                <rect class="d-signal" x="62" y="58" width="196" height="76" rx="6"/>
-                <text class="d-text" x="78" y="88">MHI airco</text>
-                <rect class="d-signal-fill" x="186" y="102" width="58" height="22" rx="4"/>
-                <path class="d-on-signal" d="M215 106v14M208 113h14"/>
-              </svg>
-            </div>
-            <figcaption>Ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>. Bij <strong>Ontdekt</strong> staat <strong>MHI airco</strong>. Klik op <strong>Toevoegen</strong>.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Plattegrond met één ruimte gemarkeerd">
-                <rect class="d-body" x="60" y="24" width="200" height="122" rx="4"/>
-                <path class="d-line" d="M160 24v122M60 86h200"/>
-                <rect class="d-signal" x="166" y="30" width="88" height="50" rx="3"/>
-                <rect class="d-body" x="186" y="48" width="48" height="14" rx="5"/>
-              </svg>
-            </div>
-            <figcaption>Kies de ruimte waar de airco hangt.</figcaption>
-          </figure>
-        </li>
-      </ol>
-
-      <p class="note">Na het koppelen staat <strong>Actieve modus</strong> aan. Valt Home Assistant
-        langer dan een kwartier weg, dan gaat die vanzelf uit en neemt de airco het weer over.</p>
-
-      <details>
-        <summary>Lukt het niet?</summary>
-        <div class="details-body">
-        <p><strong>MHI airco staat niet bij Ontdekt.</strong> Controleer dat Home Assistant en de
-          module op hetzelfde wifi-netwerk zitten, en wacht een paar minuten.</p>
-        <p><strong>Home Assistant vraagt om een sleutel.</strong> Neem contact op; dat hoort bij deze
-          testversie niet te gebeuren.</p>
-      </div>
-      </details>
-
-      <nav class="step-nav" aria-label="Stappen">
-        <a class="button button-secondary" href="#stap-3">Vorige</a>
-        <a class="button button-primary" href="#stap-5">Volgende</a>
-      </nav>
-    </section>
-
-    <!-- Stap 5: controleren -->
-    <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
-      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Controleren of het werkt</h1>
-      <!-- Automatische zelftest nog te bouwen (zie AGENTS.md). -->
+      <h1 class="step-title" id="stap-4-titel" tabindex="-1">Controleren of het werkt</h1>
 
       <ol class="frames">
         <li class="frame">
@@ -483,34 +385,68 @@
                 <path class="d-thin" d="M70 118c10 8 20-8 30 0s20 8 30 0M120 134c10 8 20-8 30 0s20 8 30 0M170 118c10 8 20-8 30 0s20 8 30 0"/>
               </svg>
             </div>
-            <figcaption>Zet de airco aan vanuit Home Assistant en zet de temperatuur een graad hoger. Binnen een paar seconden toont de airco de nieuwe stand.</figcaption>
+            <figcaption>Zet de airco aan vanuit je app en zet de temperatuur een graad hoger. Binnen een paar seconden reageert de airco, en de app toont de nieuwe stand.</figcaption>
           </figure>
         </li>
       </ol>
 
-      <p class="done">Werkt dat? Dan ben je klaar. Je airco staat in Home Assistant.</p>
+      <p>Naast de airco zelf verschijnen twee schakelaars. Geef ze in je app een duidelijke naam:</p>
+      <ul>
+        <li><strong>Stille buitenunit</strong>: de buitenunit draait zachter (minder vermogen).</li>
+        <li><strong>Swing</strong>: de lamellen bewegen op en neer.</li>
+      </ul>
+      <!-- Volgorde en namen per app nog te controleren in fase A1. -->
+      <p class="note">Welke schakelaar welke is, zie je door hem aan te zetten: bij Swing gaan de
+        lamellen bewegen.</p>
+
+      <p class="done">Werkt de temperatuur? Dan ben je klaar. Je airco staat in je app.</p>
+
+      <details>
+        <summary>Lampje en reset</summary>
+        <div class="details-body">
+        <dl class="lamp-list">
+          <dt>Knippert langzaam</dt>
+          <dd>Wacht op koppelen met een app.</dd>
+          <dt>Knippert snel</dt>
+          <dd>Gekoppeld, maar geen wifi. Staat de router aan en is de wifi bij de airco sterk genoeg?</dd>
+          <dt>Twee korte flitsen</dt>
+          <dd>Wifi is goed, maar geen contact met de airco. Zit de stekker goed in CNS?</dd>
+          <dt>Drie korte flitsen</dt>
+          <dd>De dongle mist zijn koppelcode. Neem contact op.</dd>
+          <dt>Brandt</dt>
+          <dd>Alles goed. Na 5 minuten gaat het lampje uit.</dd>
+        </dl>
+        <p><strong>Terug naar de fabrieksstand.</strong> Houd het knopje <strong>BOOT</strong> 10
+          seconden ingedrukt, tot het lampje heel snel knippert en daarna aan gaat. Alle koppelingen
+          en de wifi worden gewist; de QR-code op de sticker werkt daarna weer. Haal de dongle eerst
+          uit de airco (stroom eraf!) en voed hem via USB als je niet bij het knopje kunt.</p>
+      </div>
+      </details>
 
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-        <p><strong>Home Assistant toont de airco, maar hij reageert niet.</strong> Kijk bij de module
-          naar <strong>Frame-fouten</strong>. Loopt dat getal snel op, of verandert de temperatuur
-          niet op de airco, neem dan contact op.</p>
+        <p><strong>De app toont de airco, maar hij reageert niet.</strong> Kijk naar het lampje
+          (zie hierboven). Toont de app de kamertemperatuur als onbekend, dan heeft de dongle geen
+          contact met de airco: controleer de stekker.</p>
+        <p><strong>Een opdracht komt niet aan.</strong> De app springt dan binnen een halve minuut
+          terug naar de echte stand van de airco. Probeer het opnieuw. Gebeurt het vaak, neem dan
+          contact op.</p>
       </div>
       </details>
 
       <nav class="step-nav" aria-label="Stappen">
-        <a class="button button-secondary" href="#stap-4">Vorige</a>
+        <a class="button button-secondary" href="#stap-3">Vorige</a>
       </nav>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>Open-source: <a href="https://github.com/dartoum/mhi-ac-installer">broncode op GitHub</a>,
-        gebouwd met <a href="https://esphome.io">ESPHome</a> en
+      <p>Open-source: <a href="https://github.com/dartoum/open-airco">broncode op GitHub</a>,
+        gebouwd met <a href="https://github.com/espressif/esp-matter">esp-matter</a> en
         <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>.
-        Niet gelieerd aan Mitsubishi Heavy Industries.</p>
+        Niet gelieerd aan Mitsubishi Heavy Industries, Apple, Google of Home Assistant.</p>
     </div>
   </footer>
 </body>

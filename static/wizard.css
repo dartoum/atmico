@@ -1,4 +1,4 @@
-/* Wizard voor de MHI-airco-module.
+/* Installatiepagina voor de open-airco-dongle.
    Geen designsysteem in dit project (één pagina). Alle waarden staan hier als tokens;
    componenten gebruiken alleen deze variabelen.
    Richting: bouwplaat. Inkt op koel wit, lijntekeningen, één signaalkleur voor "hier". */
@@ -213,11 +213,6 @@ strong { font-weight: var(--weight-strong); }
 .frame figcaption {
   padding: var(--space-3) var(--space-4) var(--space-4);
 }
-.frame-action {
-  display: flex;
-  justify-content: center;
-  padding: var(--space-6) var(--space-4) var(--space-5);
-}
 .frame.is-wrong { border-color: var(--color-danger); }
 .frame.is-wrong .drawing { border-bottom-color: var(--color-danger); }
 .frame.is-wrong figcaption strong { color: var(--color-danger); }
@@ -258,13 +253,6 @@ strong { font-weight: var(--weight-strong); }
 }
 .note > :last-child { margin-bottom: 0; }
 
-.handoff-url {
-  display: block;
-  font-size: var(--font-size-title);
-  font-weight: var(--weight-heavy);
-  overflow-wrap: anywhere;
-  margin-top: var(--space-2);
-}
 
 /* Benodigdheden */
 .needs {
@@ -412,13 +400,6 @@ details[open] summary {
 }
 .button-secondary:hover { border-color: var(--color-ink); }
 
-.unsupported {
-  display: block;
-  border: var(--border-strong) solid var(--color-danger);
-  background: var(--color-danger-soft);
-  border-radius: var(--radius);
-  padding: var(--space-3) var(--space-4);
-}
 
 .step-nav {
   display: flex;
@@ -448,4 +429,18 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   .button, .agreement, details, details summary { transition: border-color 120ms ease-out, background-color 120ms ease-out; }
   details summary::after { transition: transform 150ms ease-out, margin-top 150ms ease-out; }
+}
+
+/* Betekenis van het lampje: patroon links, uitleg rechts; op smalle schermen onder elkaar. */
+.lamp-list {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+.lamp-list dt { font-weight: var(--weight-strong); }
+.lamp-list dd { margin: 0; }
+@media (max-width: 30rem) {
+  .lamp-list { grid-template-columns: 1fr; gap: 0; }
+  .lamp-list dd { margin-bottom: var(--space-3); }
 }
