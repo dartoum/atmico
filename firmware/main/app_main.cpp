@@ -473,6 +473,26 @@ extern "C" void app_main()
     s_ep_silent = endpoint::get_id(silent);
     s_ep_swing = endpoint::get_id(swing);
 
+    // Twee endpoints van hetzelfde type moeten volgens Matter te onderscheiden
+    // zijn: elk krijgt een semantic tag (namespace Common Number 0x07) met een
+    // label. Home Assistant gebruikt dat label als naam; of Apple Home het doet
+    // is onbevestigd. Werkwijze zoals esp-matter examples/generic_switch.
+    {
+        using Descriptor::Structs::SemanticTagStruct::Type;
+        static constexpr uint8_t kNamespaceCommonNumber = 0x07;
+        static const Type silent_tags[] = {{.namespaceID = kNamespaceCommonNumber, .tag = 1,
+                                            .label = chip::MakeOptional(chip::app::DataModel::MakeNullable(
+                                                chip::CharSpan::fromCharString("Stil")))}};
+        static const Type swing_tags[] = {{.namespaceID = kNamespaceCommonNumber, .tag = 2,
+                                           .label = chip::MakeOptional(chip::app::DataModel::MakeNullable(
+                                               chip::CharSpan::fromCharString("Swing")))}};
+        for (endpoint_t *ep : {silent, swing}) {
+            cluster::descriptor::feature::tag_list::add(cluster::get(ep, Descriptor::Id));
+        }
+        endpoint::set_semantic_tags(silent, silent_tags, 1);
+        endpoint::set_semantic_tags(swing, swing_tags, 1);
+    }
+
     err = esp_matter::start(app_event_cb);
     ABORT_APP_ON_FAILURE(err == ESP_OK, ESP_LOGE(TAG, "Matter starten mislukt: %d", err));
 
