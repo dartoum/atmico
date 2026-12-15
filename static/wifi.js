@@ -28,7 +28,7 @@ const T = EN ? {
   failed: (s) => `Connecting to ${s} failed. Is the password correct? The module only works with 2.4 GHz Wi-Fi.`,
   timeout: 'The module did not answer. Please try again.',
   other_error: (e) => `Something went wrong (${e}). Please try again.`,
-  done: (s) => `Done: the module is connected to ${s}. Unplug the USB cable and go to step 3.`,
+  done: (s) => `Connected to ${s}. Unplug the USB cable.`,
 } : {
   weak: (n) => `${n} (zwak signaal)`,
   other: 'Ander netwerk…',
@@ -49,7 +49,7 @@ const T = EN ? {
   failed: (s) => `Verbinden met ${s} lukte niet. Klopt het wachtwoord? De module werkt alleen met 2,4 GHz-wifi.`,
   timeout: 'De module gaf geen antwoord. Probeer het opnieuw.',
   other_error: (e) => `Er ging iets mis (${e}). Probeer het opnieuw.`,
-  done: (s) => `Gelukt: de module is verbonden met ${s}. Haal de USB-kabel los en ga naar stap 3.`,
+  done: (s) => `Verbonden met ${s}. Haal de USB-kabel los.`,
 };
 
 const OTHER = '__other__';
