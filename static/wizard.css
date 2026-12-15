@@ -576,7 +576,7 @@ details[open] summary {
 }
 .field-check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--color-primary); }
 .wifi-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.wifi-again { margin-top: var(--space-3); }
+.wifi-again { margin-top: var(--space-4); }
 
 .unsupported {
   display: block;
@@ -600,10 +600,20 @@ details[open] summary {
 .done {
   display: flex;
   gap: var(--space-3);
-  align-items: center;
+  align-items: flex-start;
+  font-size: var(--font-size-small);
   font-weight: var(--weight-medium);
+  color: var(--color-foreground);
+  margin: 0 0 var(--space-4);
+}
+.done svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
   color: var(--color-success);
 }
+.done:focus, .form-error:focus { outline: none; }
 
 footer {
   border-top: var(--border) solid var(--color-border);

@@ -41,6 +41,10 @@
       <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
       <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
     </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="m16 9-5.5 5.5L8 12"/>
+    </symbol>
   </svg>
 
   <header class="topbar">
@@ -298,7 +302,10 @@
           </div>
         </form>
 
-        <p class="done" id="wifi-done" tabindex="-1" hidden></p>
+        <div class="done" id="wifi-done" tabindex="-1" hidden>
+          <svg aria-hidden="true"><use href="#icon-check"/></svg>
+          <span id="wifi-done-text"></span>
+        </div>
         <div class="wifi-again" id="wifi-again" hidden>
           <button class="button button-secondary" type="button" id="wifi-another">Nog een module instellen</button>
         </div>
@@ -664,7 +671,7 @@
         </li>
       </ol>
 
-      <p class="done">Werkt dat? Dan ben je klaar. Je airco staat in Home Assistant.</p>
+      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Werkt dat? Dan ben je klaar. Je airco staat in Home Assistant.</span></p>
 
       <p class="note"><strong>Later ander wifi-wachtwoord?</strong> Haal de module (met de groep
         uit) uit de airco, sluit hem aan op je laptop en doorloop stap 2 opnieuw.</p>

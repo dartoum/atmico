@@ -77,6 +77,7 @@ const ui = {
   submit: el('wifi-submit'),
   rescan: el('wifi-rescan'),
   done: el('wifi-done'),
+  doneText: el('wifi-done-text'),
   again: el('wifi-again'),
   another: el('wifi-another'),
   next: el('wifi-next'),
@@ -328,7 +329,7 @@ async function submit(event) {
   await closePort();
   ui.form.hidden = true;
   setStatus('');
-  ui.done.textContent = T.done(ssid);
+  (ui.doneText || ui.done).textContent = T.done(ssid);
   ui.done.hidden = false;
   if (ui.again) ui.again.hidden = false;
   setNextPrimary(true);
