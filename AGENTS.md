@@ -10,6 +10,27 @@ Deze repo is OPENBAAR. Geen secrets, IP-adressen, domeinen, namen van HA-dienste
 andere persoonlijke gegevens committen. De eigen installatie van de maker staat in een
 aparte privé-repo; daar komt de geteste MHI-kennis vandaan, maar niets persoonlijks.
 
+## Werkregel: opzoeken, niet aannemen (maker, 2026-12-15)
+Alles in dit project wordt opgezocht: in de broncode (esp-matter, connectedhomeip,
+hberntsen), officiële documentatie (Apple, Google, CSA, Espressif) of een meting op het
+bordje. Geen beweringen op eigen kennis of aannames. Lukt opzoeken niet, zeg dat dan en
+markeer het als **onbevestigd**. Noem de bron bij elke bewering over gedrag van apps,
+standaarden of hardware.
+
+Onbevestigd, nog na te lopen (stand 2026-12-15):
+- Waarom Apple Home het apparaat "Matter-accessoire" noemt en de schakelaars "Stopcontact".
+  Wel bevestigd: Apple's lijst met ondersteunde Matter-typen (support.apple.com/102135,
+  mei 2026) noemt airco's, stopcontacten, schakelaars en thermostaten, maar geen
+  ventilatoren. Swing via FanControl-RockSetting is daarom waarschijnlijk niet zichtbaar
+  in Apple Home; niet bouwen zonder test of bron.
+- Of de Google Home Developer Console gratis is.
+- Polariteit van het lampje op GPIO14 (actief hoog of laag).
+- Knopteksten in Apple Home, Google Home en HA op de installatiepagina.
+- Temperatuur in een verwarmende binnenunit (de genoemde >50 °C) en het verwekings-
+  punt van PLA; PETG is een besluit van de maker, niet onderbouwd met een meting.
+Bevestigd in de broncode: het BLE-koppelvenster sluit na 900 s
+(`CONFIG_CHIP_DISCOVERY_TIMEOUT_SECS=900`, standaard 15 min in CHIPDeviceConfig.h).
+
 ## Koers (besluit maker, 2026-12-14)
 - Matter in plaats van ESPHome: werkt zonder Home Assistant met Apple, Google en Alexa.
   ESPHome-firmware en zijn release-workflows zijn verwijderd, niet naast Matter gehouden.
