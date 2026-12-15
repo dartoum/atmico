@@ -2,9 +2,9 @@
 // ander apparaat verder kunt en de terugknop van de browser werkt.
 // Zonder JavaScript staan alle stappen gewoon onder elkaar.
 (function () {
-  const TOTAL = 4;
-  const STORAGE_KEY = 'open-airco-voorwaarden';
-  const AGREEMENT_VERSION = '3'; // 3: geen ondersteuning toegevoegd
+  const TOTAL = 5;
+  const STORAGE_KEY = 'mhi-ac-voorwaarden';
+  const AGREEMENT_VERSION = '1';
 
   const steps = Array.from(document.querySelectorAll('.step'));
   // Ankers weghalen: anders springt de browser bij #stap-3 voorbij de voortgang.
@@ -17,6 +17,7 @@
   const boxes = Array.from(document.querySelectorAll('#agreements input[type="checkbox"]'));
   const errorBox = document.getElementById('agreements-error');
   const nextFromAgreements = document.getElementById('agreements-next');
+  const handoffUrl = document.getElementById('handoff-url');
 
   function accepted() {
     try { return localStorage.getItem(STORAGE_KEY) === AGREEMENT_VERSION; } catch (e) { return false; }
@@ -31,11 +32,11 @@
   }
 
   function show(step, moveFocus) {
-    // Inbouwen kan pas na het accepteren van de voorwaarden.
+    // Installeren kan pas na het accepteren van de voorwaarden.
     if (step.dataset.id === 'stap-2' && !accepted()) {
       history.replaceState(null, '', '#stap-1');
       step = byId('stap-1');
-      showErrors('Accepteer eerst de voorwaarden. Daarna kun je inbouwen.');
+      showErrors('Accepteer eerst de voorwaarden. Daarna kun je installeren.');
     }
 
     steps.forEach((s) => s.classList.toggle('is-current', s === step));
@@ -46,7 +47,7 @@
     progressItems.forEach((li, i) => {
       li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
     });
-    document.title = `${step.querySelector('.step-title').textContent} – Airco-dongle`;
+    document.title = `${step.querySelector('.step-title').textContent} – MHI airco`;
 
     if (moveFocus) {
       window.scrollTo(0, 0);
@@ -89,6 +90,13 @@
     errorBox.focus();
     firstMissing.scrollIntoView({ block: 'center' });
   });
+
+  // Adres om op de telefoon verder te gaan.
+  if (handoffUrl) {
+    const url = new URL(location.href);
+    url.hash = 'stap-3';
+    handoffUrl.textContent = url.host + url.pathname.replace(/\/index\.html$/, '/') + url.hash;
+  }
 
   window.addEventListener('hashchange', () => show(stepFromHash(), true));
   show(stepFromHash(), false);

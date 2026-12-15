@@ -1,0 +1,132 @@
+# ESPHome-config voor een MHI-airco (Mitsubishi Heavy Industries) met de
+# TinyTronics Universal Airco Controller V1.4 (ESP32-S3) op de CNS-poort.
+# Component: hberntsen/mhi-ac-ctrl-esp32 (hardware-SPI).
+#
+# Dit is de kern die Home Assistant / ESPHome Device Builder adopteert. De extra's
+# voor de eerste installatie (improv_serial, project, updates) staan in
+# mhi-ac.factory.yaml. Eén firmware voor alle bordjes: geen secrets, en de naam
+# krijgt automatisch een stukje van het MAC-adres erachter.
+
+esphome:
+  name: mhi-ac
+  friendly_name: MHI airco
+  min_version: 2026.9.0
+  name_add_mac_suffix: true
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    # hberntsen vereist esp-idf.
+    type: esp-idf
+
+logger:
+  level: INFO
+
+# Koppeling met Home Assistant. Geen sleutel in de firmware: Home Assistant stelt
+# de api-sleutel in bij het koppelen. Tot dan is de verbinding onversleuteld.
+api:
+  id: api_server
+  encryption:
+  # "Actieve modus": het bordje stuurt alleen commando's naar de airco zolang Home
+  # Assistant verbonden is. Valt HA langer dan 15 minuten weg, dan stopt het bordje
+  # en zet de airco zichzelf na ~5 minuten uit. De afstandsbediening blijft altijd werken.
+  on_client_connected:
+    - wait_until:
+        condition:
+          api.connected:
+            # Alleen een echte HA-verbinding, niet "esphome logs".
+            state_subscription_only: true
+    - switch.turn_on: active_mode
+    - script.stop: turn_off_delayed
+  on_client_disconnected:
+    - script.execute: turn_off_delayed
+
+script:
+  - id: turn_off_delayed
+    mode: single
+    then:
+      - delay: 15min
+      - if:
+          condition:
+            not:
+              api.connected:
+                state_subscription_only: true
+          then:
+            - switch.turn_off: active_mode
+
+# Draadloze updates. Na het koppelen zijn die versleuteld met de api-sleutel.
+ota:
+  - platform: esphome
+
+wifi:
+  # Wifi wordt bij de installatie ingesteld (improv_serial in de browser). Lukt
+  # verbinden niet, dan maakt het bordje een eigen hotspot om wifi opnieuw in te stellen.
+  ap:
+
+captive_portal:
+
+# Bewust geen web_server: die gaf iedereen op de wifi bediening zonder wachtwoord.
+
+# Het lampje op het bordje (IO14): uit als alles goed gaat.
+status_led:
+  pin: GPIO14
+
+external_components:
+  # Vastgezet op een geteste commit (master van 2026-11-02). Alleen bewust updaten:
+  # nieuwe sha invullen, flashen, en daarna frame-fouten en aan/uit controleren.
+  - source: github://hberntsen/mhi-ac-ctrl-esp32@1e33554041391d5c63a1c46a5d4537e2c83da2e5
+    components: [MhiAcCtrl]
+
+# Binnenste rij pads van de V1.4: VIN, 21 (SCK), 48 (MOSI), 34 (MISO), GND.
+MhiAcCtrl:
+  id: mhi
+  mosi_pin: GPIO48
+  miso_pin: GPIO34
+  sclk_pin: GPIO21
+  # Lange frames: nodig voor links-rechts-lamellen en 3D Auto.
+  use_long_frame: true
+
+climate:
+  - platform: MhiAcCtrl
+    mhi_ac_ctrl_id: mhi
+    id: airco
+    name: "Airco"
+
+select:
+  - platform: MhiAcCtrl
+    mhi_ac_ctrl_id: mhi
+    vanes_ud:
+      name: "Lamellen op-neer"
+    vanes_lr:
+      name: "Lamellen links-rechts"
+
+switch:
+  - platform: MhiAcCtrl
+    mhi_ac_ctrl_id: mhi
+    active_mode:
+      name: "Actieve modus"
+      id: active_mode
+    silent_operation:
+      name: "Stille buitenunit"
+
+binary_sensor:
+  - platform: MhiAcCtrl
+    mhi_ac_ctrl_id: mhi
+    defrosting:
+      name: "Ontdooien"
+
+sensor:
+  - platform: MhiAcCtrl
+    mhi_ac_ctrl_id: mhi
+    # Frames die niet klopten. Bij goede werking minder dan ~10 per dag.
+    frame_errors:
+      name: "Frame-fouten"
+      filters:
+        - throttle: 1min
+    outdoor_air_temperature:
+      name: "Buitentemperatuur"
+    power:
+      name: "Vermogen"
+    # Verbruik volgens de airco zelf, in stappen van 0,25 kWh.
+    energy_used:
+      name: "Energieverbruik"

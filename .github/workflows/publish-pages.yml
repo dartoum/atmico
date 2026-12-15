@@ -7,6 +7,11 @@ on:
     paths:
       - 'static/**'
       - '.github/workflows/publish-pages.yml'
+  workflow_run:
+    workflows:
+      - Release
+    types:
+      - completed
   pull_request:
     paths:
       - 'static/**'
@@ -21,18 +26,29 @@ concurrency:
 jobs:
   build:
     name: Build
+    # Skip if the Release run that triggered us failed; other events always run.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
-      contents: read  # actions/checkout
+      contents: read  # actions/checkout and gh release download
     steps:
       - name: Checkout source code
         uses: actions/checkout@v7.0.1
+
+      - run: mkdir -p output/firmware
 
       - name: Build
         uses: actions/jekyll-build-pages@v1.0.13
         with:
           source: ./static
           destination: ./output
+
+      - name: Fetch firmware files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern '*' --dir output/firmware
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5.0.0
