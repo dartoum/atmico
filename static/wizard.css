@@ -501,7 +501,23 @@ details[open] summary {
 .wifi > :last-child { margin-bottom: 0; }
 .wifi-start { display: flex; justify-content: center; margin-bottom: var(--space-4); }
 .wifi-status:empty { display: none; }
-.wifi-status { color: var(--color-muted-foreground); font-size: var(--font-size-small); }
+.wifi-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-small);
+}
+.wifi-status[data-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-foreground);
+  border-radius: 50%;
+}
+@keyframes wifi-spin { to { transform: rotate(360deg); } }
 .field { margin: 0 0 var(--space-4); }
 .field > label:first-child {
   display: block;
@@ -537,6 +553,7 @@ details[open] summary {
 }
 .field-check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--color-primary); }
 .wifi-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.wifi-again { margin-top: var(--space-3); }
 
 .unsupported {
   display: block;
@@ -574,6 +591,7 @@ footer {
 footer a { color: inherit; }
 
 /* Licht/donker-knop rechtsonder (theme.js). Ruimte onder de footer zodat hij niets afdekt. */
+html { scroll-padding-bottom: calc(var(--tap-min) + var(--space-5)); }
 body { padding-bottom: calc(var(--tap-min) + var(--space-5)); }
 .theme-toggle {
   position: fixed;
@@ -605,4 +623,5 @@ body { padding-bottom: calc(var(--tap-min) + var(--space-5)); }
 @media (prefers-reduced-motion: no-preference) {
   .button, .agreement, details summary, .lang-switch, .theme-toggle { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
   details summary::after { transition: transform 150ms ease-out, margin-top 150ms ease-out; }
+  .wifi-status[data-busy="true"]::before { animation: wifi-spin 700ms linear infinite; }
 }

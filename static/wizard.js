@@ -59,7 +59,7 @@
     progressItems.forEach((li, i) => {
       li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
     });
-    document.title = `${step.querySelector('.step-title').textContent} – MHI airco`;
+    document.title = `${step.querySelector('.step-title').textContent} – ${EN ? 'MHI air conditioner' : 'MHI airco'}`;
 
     if (moveFocus) {
       window.scrollTo(0, 0);

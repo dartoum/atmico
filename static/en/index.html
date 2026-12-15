@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connect an MHI air conditioner to Home Assistant</title>
-  <meta name="description" content="Install the air conditioner module in five steps: terms, Wi-Fi, fitting, pairing and checking.">
+  <meta name="description" content="Install the air conditioner module in five steps: terms, Wi-Fi, fitting, adding to Home Assistant and testing.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="alternate" hreflang="nl" href="../nl/">
   <link rel="alternate" hreflang="en" href="./">
@@ -65,10 +65,11 @@
 
       <h2>What you need</h2>
       <ul class="needs">
+        <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant, already running on your home network</li>
         <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The module</li>
         <li><svg aria-hidden="true"><use href="#icon-cable"/></svg> Your own USB-C cable to your laptop that carries data (not every charging cable does)</li>
         <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> A laptop with Chrome, Edge or Firefox (Safari cannot do this)</li>
-        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your Wi-Fi</li>
+        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your 2.4 GHz Wi-Fi</li>
       </ul>
 
       <h2>The steps</h2>
@@ -152,7 +153,7 @@
           apply.</p>
         <p><strong>Your responsibility.</strong> You follow the steps on this page, switch off the
           power to the air conditioner before you open it, and stop if anything looks different
-          from what is described. In doubt? Ask an installer to have a look.</p>
+          from what is described. If in doubt, ask an installer to have a look.</p>
         <p><strong>Warranty of your air conditioner.</strong> Manufacturers and installers may refuse
           warranty if a third-party device has been connected. Removing the module returns the
           unit to how it was; that does not guarantee the warranty stays.</p>
@@ -216,7 +217,7 @@
                 <path class="d-signal" d="M314 110h-22M301 101l-9 9 9 9"/>
               </svg>
             </div>
-            <figcaption>Your browser shows a list. Choose the line <strong>USB JTAG/serial debug unit</strong> and click <strong>Connect</strong>.</figcaption>
+            <figcaption>Click <strong>Find module</strong> below. Your browser will show a list: choose <strong>USB JTAG/serial debug unit</strong> and click <strong>Connect</strong>.</figcaption>
           </figure>
         </li>
       </ol>
@@ -255,6 +256,9 @@
         </form>
 
         <p class="done" id="wifi-done" tabindex="-1" hidden></p>
+        <div class="wifi-again" id="wifi-again" hidden>
+          <button class="button button-secondary" type="button" id="wifi-another">Set up another module</button>
+        </div>
       </div>
 
       <div class="note">
@@ -280,7 +284,7 @@
 
       <nav class="step-nav" aria-label="Steps">
         <a class="button button-secondary" href="#stap-1">Back</a>
-        <a class="button button-primary" href="#stap-3">Next</a>
+        <a class="button button-secondary" href="#stap-3" id="wifi-next">Next</a>
       </nav>
     </section>
 
@@ -391,6 +395,9 @@
           conditioner again. Do not unplug anything else.</p>
         <p><strong>The plug does not fit.</strong> Do not turn it round and do not push harder. Stop
           here and close the air conditioner again.</p>
+        <p><strong>The light blinks fast.</strong> The module has no Wi-Fi connection at the air
+          conditioner. Check that your router offers 2.4 GHz Wi-Fi and that the signal at the unit
+          is strong enough.</p>
         <p><strong>The light stays off.</strong> The module gets no power. Switch the circuit breaker
           off and check that the plug is fully in the CNS connector.</p>
       </div>
@@ -440,13 +447,13 @@
                 <rect class="d-body" x="186" y="48" width="48" height="14" rx="5"/>
               </svg>
             </div>
-            <figcaption>Choose the area where the air conditioner is.</figcaption>
+            <figcaption>Choose the area where the air conditioner is located.</figcaption>
           </figure>
         </li>
       </ol>
 
       <p class="note">After pairing, <strong>Actieve modus</strong> (active mode) is on. If Home
-        Assistant is gone for more than fifteen minutes, it switches off by itself and the air
+        Assistant is unreachable for more than 15 minutes, it switches off by itself and the air
         conditioner takes over again.</p>
 
       <details>
@@ -484,12 +491,15 @@
                 <path class="d-thin" d="M70 118c10 8 20-8 30 0s20 8 30 0M120 134c10 8 20-8 30 0s20 8 30 0M170 118c10 8 20-8 30 0s20 8 30 0"/>
               </svg>
             </div>
-            <figcaption>Turn the air conditioner on from Home Assistant and raise the temperature by one degree. Within a few seconds the unit shows the new setting.</figcaption>
+            <figcaption>Turn the air conditioner on from Home Assistant and raise the temperature by one degree. Within a few seconds the unit beeps or opens its flap, and Home Assistant shows the new temperature.</figcaption>
           </figure>
         </li>
       </ol>
 
       <p class="done">Does that work? Then you are done. Your air conditioner is in Home Assistant.</p>
+
+      <p class="note"><strong>Changed your Wi-Fi password later?</strong> Remove the module (with
+        the circuit breaker off), connect it to your laptop and repeat step 2.</p>
 
       <details>
         <summary>Not working?</summary>

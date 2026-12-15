@@ -17,13 +17,14 @@ const T = EN ? {
   scanFailed: 'Searching for networks failed. Choose Other network and type the name.',
   lost: 'The connection to the module was lost. Is the cable still plugged in? Then click Find module again.',
   noPort: 'No port was chosen. Click Find module again and choose the line with USB JTAG.',
+  noHttps: 'Setting up the module only works over a secure connection (https). Open this page via the official address.',
   busyPort: 'The module is in use. Close other tabs or programs that use the module and try again.',
-  detecting: 'Looking for the module… this can take up to fifteen seconds.',
+  detecting: 'Looking for the module… this can take up to 15 seconds.',
   noAnswer: 'The module does not respond. Unplug the cable, wait ten seconds, plug it back in and try again.',
   already: 'This module already has Wi-Fi. Go on to step 3, or choose another network below.',
   needName: 'Enter the name of the network.',
   needPassword: 'Enter the password of the network.',
-  connecting: (s) => `Connecting to ${s}… this can take up to half a minute.`,
+  connecting: (s) => `Connecting to ${s}… this can take up to 30 seconds.`,
   failed: (s) => `Connecting to ${s} failed. Is the password correct? The module only works with 2.4 GHz Wi-Fi.`,
   timeout: 'The module did not answer. Please try again.',
   other_error: (e) => `Something went wrong (${e}). Please try again.`,
@@ -37,13 +38,14 @@ const T = EN ? {
   scanFailed: 'Zoeken naar netwerken lukte niet. Kies Ander netwerk en typ de naam.',
   lost: 'De verbinding met de module is verbroken. Zit de kabel er nog goed in? Klik dan opnieuw op Module zoeken.',
   noPort: 'Er is geen aansluiting gekozen. Klik opnieuw op Module zoeken en kies de regel met USB JTAG.',
+  noHttps: 'Instellen kan alleen via een beveiligde verbinding (https). Open deze pagina via het officiële adres.',
   busyPort: 'De module is bezet. Sluit andere tabbladen of programma\'s die de module gebruiken en probeer het opnieuw.',
-  detecting: 'Module zoeken… dit duurt tot een kwart minuut.',
+  detecting: 'Module zoeken… dit duurt tot 15 seconden.',
   noAnswer: 'De module reageert niet. Haal de kabel los, wacht tien seconden, steek hem er weer in en probeer het opnieuw.',
   already: 'Deze module heeft al wifi. Ga door naar stap 3, of kies hieronder een ander netwerk.',
   needName: 'Vul de naam van het netwerk in.',
   needPassword: 'Vul het wachtwoord van het netwerk in.',
-  connecting: (s) => `Verbinden met ${s}… dit duurt tot een halve minuut.`,
+  connecting: (s) => `Verbinden met ${s}… dit duurt tot 30 seconden.`,
   failed: (s) => `Verbinden met ${s} lukte niet. Klopt het wachtwoord? De module werkt alleen met 2,4 GHz-wifi.`,
   timeout: 'De module gaf geen antwoord. Probeer het opnieuw.',
   other_error: (e) => `Er ging iets mis (${e}). Probeer het opnieuw.`,
@@ -55,6 +57,9 @@ const OTHER = '__other__';
 const WEAK_RSSI = -75;
 // De ESP32-S3 herstart als de poort opengaat; de firmware heeft een paar seconden nodig.
 const DETECT_TIMEOUT_MS = 15000;
+// Espressif USB Vendor ID (gemeten op TinyTronics UAC v1.4: 0x303a / PID 0x1001).
+// Filtert Bluetooth en andere niet-Espressif-poorten uit de browserlijst.
+const ESPRESSIF_VID = 0x303a;
 
 const el = (id) => document.getElementById(id);
 const ui = {
@@ -72,6 +77,9 @@ const ui = {
   submit: el('wifi-submit'),
   rescan: el('wifi-rescan'),
   done: el('wifi-done'),
+  again: el('wifi-again'),
+  another: el('wifi-another'),
+  next: el('wifi-next'),
 };
 
 let port = null;
@@ -91,6 +99,14 @@ function busy(on) {
   ui.connect.disabled = on;
   ui.submit.disabled = on;
   ui.rescan.disabled = on;
+  if (ui.another) ui.another.disabled = on;
+  ui.status.dataset.busy = String(on);
+}
+
+function setNextPrimary(on) {
+  if (!ui.next) return;
+  ui.next.classList.toggle('button-primary', on);
+  ui.next.classList.toggle('button-secondary', !on);
 }
 
 async function closePort() {
@@ -154,15 +170,18 @@ function onDisconnect() {
 async function connect() {
   setError('');
   ui.done.hidden = true;
+  if (ui.again) ui.again.hidden = true;
+  setNextPrimary(false);
   finished = false;
   await closePort();
 
   try {
-    port = await navigator.serial.requestPort();
+    port = await navigator.serial.requestPort({ filters: [{ usbVendorId: ESPRESSIF_VID }] });
   } catch (e) {
     // NotFoundError: de lijst is gesloten zonder keuze.
+    ui.start.hidden = false;
     setStatus('');
-    setError(T.noPort);
+    setError(e && e.name === 'SecurityError' ? T.noHttps : T.noPort);
     return;
   }
 
@@ -171,6 +190,7 @@ async function connect() {
     await port.open({ baudRate: 115200 });
   } catch (e) {
     port = null;
+    ui.start.hidden = false;
     busy(false);
     setError(T.busyPort);
     return;
@@ -183,6 +203,7 @@ async function connect() {
     await improv.initialize(DETECT_TIMEOUT_MS);
   } catch (e) {
     await closePort();
+    ui.start.hidden = false;
     busy(false);
     setStatus('');
     setError(T.noAnswer);
@@ -194,6 +215,7 @@ async function connect() {
   await scan();
   if (improv && improv.state === ImprovSerialCurrentState.PROVISIONED) {
     setStatus(T.already);
+    setNextPrimary(true);
   }
   ui.ssid.focus();
 }
@@ -242,6 +264,9 @@ async function submit(event) {
   setStatus('');
   ui.done.textContent = T.done(ssid);
   ui.done.hidden = false;
+  if (ui.again) ui.again.hidden = false;
+  setNextPrimary(true);
+  busy(false);
   ui.done.focus();
   ui.password.value = '';
 }
@@ -250,6 +275,7 @@ if ('serial' in navigator) {
   ui.unsupported.hidden = true;
   ui.start.hidden = false;
   ui.connect.addEventListener('click', connect);
+  if (ui.another) ui.another.addEventListener('click', connect);
   ui.form.addEventListener('submit', submit);
   ui.rescan.addEventListener('click', scan);
   ui.ssid.addEventListener('change', updateOther);
