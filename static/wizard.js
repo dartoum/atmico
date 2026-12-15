@@ -5,6 +5,17 @@
   const TOTAL = 5;
   const STORAGE_KEY = 'mhi-ac-voorwaarden';
   const AGREEMENT_VERSION = '2';
+  // Tweetalig: index.html (nl) en en/index.html (en) delen dit script.
+  const EN = document.documentElement.lang.startsWith('en');
+  const T = EN ? {
+    step: (n, total) => `Step ${n} of ${total}`,
+    acceptFirst: 'Accept the terms first. Then you can continue.',
+    missing: (total, n) => `Tick all ${total} items to continue. Not ticked yet: ${n}.`,
+  } : {
+    step: (n, total) => `Stap ${n} van ${total}`,
+    acceptFirst: 'Accepteer eerst de voorwaarden. Daarna kun je verder.',
+    missing: (total, n) => `Vink alle ${total} punten aan om verder te gaan. Nog niet aangevinkt: ${n}.`,
+  };
 
   const steps = Array.from(document.querySelectorAll('.step'));
   // Ankers weghalen: anders springt de browser bij #stap-3 voorbij de voortgang.
@@ -32,18 +43,18 @@
   }
 
   function show(step, moveFocus) {
-    // Installeren kan pas na het accepteren van de voorwaarden.
+    // Wifi instellen kan pas na het accepteren van de voorwaarden.
     if (step.dataset.id === 'stap-2' && !accepted()) {
       history.replaceState(null, '', '#stap-1');
       step = byId('stap-1');
-      showErrors('Accepteer eerst de voorwaarden. Daarna kun je installeren.');
+      showErrors(T.acceptFirst);
     }
 
     steps.forEach((s) => s.classList.toggle('is-current', s === step));
 
     const n = Number(step.dataset.step);
     progress.hidden = n === 0;
-    progressLabel.textContent = `Stap ${n} van ${TOTAL}`;
+    progressLabel.textContent = T.step(n, TOTAL);
     progressItems.forEach((li, i) => {
       li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
     });
@@ -62,8 +73,7 @@
       b.closest('.agreement').dataset.invalid = String(invalid);
       b.setAttribute('aria-invalid', String(invalid));
     });
-    errorBox.textContent = message ||
-      `Vink alle ${boxes.length} punten aan om verder te gaan. Nog niet aangevinkt: ${missing.length}.`;
+    errorBox.textContent = message || T.missing(boxes.length, missing.length);
   }
 
   function clearError(box) {
@@ -72,7 +82,7 @@
     const missing = boxes.filter((b) => !b.checked).length;
     if (missing === 0) errorBox.textContent = '';
     else if (errorBox.textContent) {
-      errorBox.textContent = `Vink alle ${boxes.length} punten aan om verder te gaan. Nog niet aangevinkt: ${missing}.`;
+      errorBox.textContent = T.missing(boxes.length, missing);
     }
   }
 
@@ -90,6 +100,17 @@
     errorBox.focus();
     firstMissing.scrollIntoView({ block: 'center' });
   });
+
+  // Taalkeuze houdt de stap vast: #stap-3 in het Nederlands is #stap-3 in het Engels.
+  const langSwitch = document.getElementById('lang-switch');
+  function syncLangSwitch() {
+    if (!langSwitch) return;
+    const target = new URL(langSwitch.getAttribute('href').split('#')[0], location.href);
+    target.hash = location.hash;
+    langSwitch.href = target.href;
+  }
+  window.addEventListener('hashchange', syncLangSwitch);
+  syncLangSwitch();
 
   // Adres om op de telefoon verder te gaan.
   if (handoffUrl) {

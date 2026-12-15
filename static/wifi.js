@@ -1,0 +1,261 @@
+// Stap 2: wifi instellen op een module die de maker al heeft geflasht.
+// Praat via Web Serial en het Improv-protocol met de module (improv_serial in de
+// ESPHome-firmware). Bibliotheek: lib/improv-serial (Apache-2.0), zonder eigen UI,
+// zodat alle schermen Nederlands zijn. Alleen de poortkeuze is van de browser zelf.
+import { ImprovSerial } from './lib/improv-serial/serial.js';
+import { ImprovSerialCurrentState } from './lib/improv-serial/const.js';
+
+// Tweetalig: de taal volgt <html lang>. Netwerknamen komen als tekst in de pagina
+// (textContent), nooit als HTML.
+const EN = document.documentElement.lang.startsWith('en');
+const T = EN ? {
+  weak: (n) => `${n} (weak signal)`,
+  other: 'Other network…',
+  scanning: 'Searching for Wi-Fi networks…',
+  pick: 'Choose your network and enter the password.',
+  none: 'No networks found. Choose Other network and type the name.',
+  scanFailed: 'Searching for networks failed. Choose Other network and type the name.',
+  lost: 'The connection to the module was lost. Is the cable still plugged in? Then click Find module again.',
+  noPort: 'No port was chosen. Click Find module again and choose the line with USB JTAG.',
+  busyPort: 'The module is in use. Close other tabs or programs that use the module and try again.',
+  detecting: 'Looking for the module… this can take up to fifteen seconds.',
+  noAnswer: 'The module does not respond. Unplug the cable, wait ten seconds, plug it back in and try again.',
+  already: 'This module already has Wi-Fi. Go on to step 3, or choose another network below.',
+  needName: 'Enter the name of the network.',
+  needPassword: 'Enter the password of the network.',
+  connecting: (s) => `Connecting to ${s}… this can take up to half a minute.`,
+  failed: (s) => `Connecting to ${s} failed. Is the password correct? The module only works with 2.4 GHz Wi-Fi.`,
+  timeout: 'The module did not answer. Please try again.',
+  other_error: (e) => `Something went wrong (${e}). Please try again.`,
+  done: (s) => `Done: the module is connected to ${s}. Unplug the USB cable and go to step 3.`,
+} : {
+  weak: (n) => `${n} (zwak signaal)`,
+  other: 'Ander netwerk…',
+  scanning: 'Wifi-netwerken zoeken…',
+  pick: 'Kies je netwerk en vul het wachtwoord in.',
+  none: 'Geen netwerken gevonden. Kies Ander netwerk en typ de naam.',
+  scanFailed: 'Zoeken naar netwerken lukte niet. Kies Ander netwerk en typ de naam.',
+  lost: 'De verbinding met de module is verbroken. Zit de kabel er nog goed in? Klik dan opnieuw op Module zoeken.',
+  noPort: 'Er is geen aansluiting gekozen. Klik opnieuw op Module zoeken en kies de regel met USB JTAG.',
+  busyPort: 'De module is bezet. Sluit andere tabbladen of programma\'s die de module gebruiken en probeer het opnieuw.',
+  detecting: 'Module zoeken… dit duurt tot een kwart minuut.',
+  noAnswer: 'De module reageert niet. Haal de kabel los, wacht tien seconden, steek hem er weer in en probeer het opnieuw.',
+  already: 'Deze module heeft al wifi. Ga door naar stap 3, of kies hieronder een ander netwerk.',
+  needName: 'Vul de naam van het netwerk in.',
+  needPassword: 'Vul het wachtwoord van het netwerk in.',
+  connecting: (s) => `Verbinden met ${s}… dit duurt tot een halve minuut.`,
+  failed: (s) => `Verbinden met ${s} lukte niet. Klopt het wachtwoord? De module werkt alleen met 2,4 GHz-wifi.`,
+  timeout: 'De module gaf geen antwoord. Probeer het opnieuw.',
+  other_error: (e) => `Er ging iets mis (${e}). Probeer het opnieuw.`,
+  done: (s) => `Gelukt: de module is verbonden met ${s}. Haal de USB-kabel los en ga naar stap 3.`,
+};
+
+const OTHER = '__other__';
+// Zwakker dan dit noemen we "zwak": onder ongeveer -75 dBm wordt wifi onbetrouwbaar.
+const WEAK_RSSI = -75;
+// De ESP32-S3 herstart als de poort opengaat; de firmware heeft een paar seconden nodig.
+const DETECT_TIMEOUT_MS = 15000;
+
+const el = (id) => document.getElementById(id);
+const ui = {
+  unsupported: el('wifi-unsupported'),
+  start: el('wifi-start'),
+  connect: el('wifi-connect'),
+  status: el('wifi-status'),
+  error: el('wifi-error'),
+  form: el('wifi-form'),
+  ssid: el('wifi-ssid'),
+  otherField: el('wifi-other-field'),
+  other: el('wifi-other'),
+  password: el('wifi-password'),
+  show: el('wifi-show'),
+  submit: el('wifi-submit'),
+  rescan: el('wifi-rescan'),
+  done: el('wifi-done'),
+};
+
+let port = null;
+let improv = null;
+let finished = false;
+let networks = [];
+
+// Stille logger: de bibliotheek logt anders elk pakket in de console.
+const logger = { log() {}, debug() {}, error: (...a) => console.warn('[improv]', ...a) };
+
+function setStatus(text) { ui.status.textContent = text; }
+function setError(text) {
+  ui.error.textContent = text;
+  if (text) ui.error.focus();
+}
+function busy(on) {
+  ui.connect.disabled = on;
+  ui.submit.disabled = on;
+  ui.rescan.disabled = on;
+}
+
+async function closePort() {
+  try { if (improv) await improv.close(); } catch (e) { /* al dicht */ }
+  try { if (port) await port.close(); } catch (e) { /* al dicht */ }
+  improv = null;
+  port = null;
+}
+
+function fillNetworks(list) {
+  // Sterkste eerst: de eigen router staat dan meestal bovenaan.
+  networks = list.filter((n) => n.name).sort((a, b) => b.rssi - a.rssi);
+  ui.ssid.replaceChildren();
+  for (const n of networks) {
+    const o = document.createElement('option');
+    o.value = n.name;
+    o.textContent = n.rssi < WEAK_RSSI ? T.weak(n.name) : n.name;
+    ui.ssid.append(o);
+  }
+  const other = document.createElement('option');
+  other.value = OTHER;
+  other.textContent = T.other;
+  ui.ssid.append(other);
+  updateOther();
+}
+
+function updateOther() {
+  const isOther = ui.ssid.value === OTHER;
+  ui.otherField.hidden = !isOther;
+}
+
+function chosenSsid() {
+  return ui.ssid.value === OTHER ? ui.other.value.trim() : ui.ssid.value;
+}
+
+async function scan() {
+  busy(true);
+  setError('');
+  setStatus(T.scanning);
+  try {
+    fillNetworks(await improv.scan());
+    setStatus(networks.length ? T.pick : T.none);
+  } catch (e) {
+    fillNetworks([]);
+    setStatus(T.scanFailed);
+  }
+  busy(false);
+}
+
+function onDisconnect() {
+  if (finished) return;
+  improv = null;
+  port = null;
+  ui.form.hidden = true;
+  ui.start.hidden = false;
+  busy(false);
+  setStatus('');
+  setError(T.lost);
+}
+
+async function connect() {
+  setError('');
+  ui.done.hidden = true;
+  finished = false;
+  await closePort();
+
+  try {
+    port = await navigator.serial.requestPort();
+  } catch (e) {
+    // NotFoundError: de lijst is gesloten zonder keuze.
+    setStatus('');
+    setError(T.noPort);
+    return;
+  }
+
+  busy(true);
+  try {
+    await port.open({ baudRate: 115200 });
+  } catch (e) {
+    port = null;
+    busy(false);
+    setError(T.busyPort);
+    return;
+  }
+
+  setStatus(T.detecting);
+  try {
+    improv = new ImprovSerial(port, logger);
+    improv.addEventListener('disconnect', onDisconnect, { once: true });
+    await improv.initialize(DETECT_TIMEOUT_MS);
+  } catch (e) {
+    await closePort();
+    busy(false);
+    setStatus('');
+    setError(T.noAnswer);
+    return;
+  }
+
+  ui.start.hidden = true;
+  ui.form.hidden = false;
+  await scan();
+  if (improv && improv.state === ImprovSerialCurrentState.PROVISIONED) {
+    setStatus(T.already);
+  }
+  ui.ssid.focus();
+}
+
+async function submit(event) {
+  event.preventDefault();
+  setError('');
+  const ssid = chosenSsid();
+  const password = ui.password.value;
+  if (!ssid) {
+    setError(T.needName);
+    ui.other.focus();
+    return;
+  }
+  const known = networks.find((n) => n.name === ssid);
+  if (known && known.secured && !password) {
+    setError(T.needPassword);
+    ui.password.focus();
+    return;
+  }
+  if (!improv) {
+    onDisconnect();
+    return;
+  }
+
+  busy(true);
+  setStatus(T.connecting(ssid));
+  try {
+    await improv.provision(ssid, password);
+  } catch (e) {
+    busy(false);
+    setStatus('');
+    if (e === 'UNABLE_TO_CONNECT') {
+      setError(T.failed(ssid));
+    } else if (e === 'TIMEOUT') {
+      setError(T.timeout);
+    } else {
+      setError(T.other_error(e));
+    }
+    return;
+  }
+
+  finished = true;
+  await closePort();
+  ui.form.hidden = true;
+  setStatus('');
+  ui.done.textContent = T.done(ssid);
+  ui.done.hidden = false;
+  ui.done.focus();
+  ui.password.value = '';
+}
+
+if ('serial' in navigator) {
+  ui.unsupported.hidden = true;
+  ui.start.hidden = false;
+  ui.connect.addEventListener('click', connect);
+  ui.form.addEventListener('submit', submit);
+  ui.rescan.addEventListener('click', scan);
+  ui.ssid.addEventListener('change', updateOther);
+  ui.show.addEventListener('change', () => {
+    ui.password.type = ui.show.checked ? 'text' : 'password';
+  });
+  // Pagina weg of herladen: poort netjes dichtdoen.
+  window.addEventListener('pagehide', closePort);
+}

@@ -45,10 +45,10 @@ met persoonlijke extra's (zoals regelen op een externe thermostaat).
 Iemand met Home Assistant krijgt een kant-en-klare dongle (met behuizing en kabel).
 Besluit 2026-12-15: de maker soldeert, flasht en test elk dongle vóór verzending (de test
 vraagt firmware op het bordje). De klant flasht niet: de wizard stelt alleen wifi in via
-ESP Web Tools, dat een al geflasht bordje via Improv herkent en "Connect to Wi-Fi" aanbiedt
-zonder herinstallatie (esphome.github.io/esp-web-tools; knopteksten uit
-src/install-dialog.ts, v10.5.2). Het manifest van esphome/build-action zet
-`home_assistant_domain: esphome`. Updates gaan daarna via de update-entiteit in HA.
+Improv Serial (`improv_serial` in de firmware). Eerst via ESP Web Tools; dat venster is
+alleen Engels, zonder i18n (src/install-dialog.ts, v10.5.2), en zijn "Skip" na het
+verbinden verwarde. Sinds 2026-12-15 eigen schermen (zie Wizard-pagina). Updates gaan
+daarna via de update-entiteit in HA.
 Waarom het eerst anders was: het ESPHome-projecttemplate is gebouwd rond flashen in de
 browser, en toen stond nog niet vast dat de maker soldeert en verkoopt.
 Stappen nu: voorwaarden, wifi (laptop), inbouwen, toevoegen aan HA, controleren. Geen
@@ -167,11 +167,24 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - Tekeningen: inline SVG met klassen `.d-*` (kleur via tokens), één handeling per kader,
   `.frame.is-wrong` voor "niet zo". Nu schematisch getekend; bijwerken naar de echte
   print en stekker zodra er foto's zijn. Elke stap heeft "Lukt het niet?" met hulp per stap.
+- Wifi-stap (2026-12-15): eigen schermen in `wifi.js` op `@improv-wifi/serial-sdk` 3.1.1
+  (Apache-2.0), meegeleverd in `static/lib/improv-serial/` uit `npm pack`; enige wijziging:
+  `.js` aan de imports. Map heet `lib` (niet `vendor`, Jekyll-uitsluitrisico). Geen CDN meer.
+  Flow: Module zoeken (requestPort, open, `initialize`; het S3 herstart bij openen) →
+  netwerklijst (`scan`, sterkste eerst, "zwak signaal" onder -75 dBm, "Ander netwerk") →
+  wachtwoord → `provision`; foutcodes `UNABLE_TO_CONNECT`/`TIMEOUT` krijgen eigen tekst.
+  SSID's alleen via `textContent` (XSS). Bij updaten van de SDK: zelfde `npm pack`, imports
+  opnieuw van `.js` voorzien.
+- Talen (2026-12-15, maker verwacht Engelstalige kopers): `index.html` (nl) en
+  `en/index.html` (en), delen css/js. Scripts kiezen tekst op `<html lang>`. Taalkeuze rechts
+  in de kop als link in de eigen taal ("English"/"Nederlands", geen vlag), houdt `#stap-N`
+  vast; `hreflang`-links in de head. Elke tekstwijziging in beide bestanden doen.
+  Entiteitnamen in HA blijven Nederlands (firmware); de Engelse pagina noemt ze met
+  vertaling erbij.
 - Privacy: korte regel op het startscherm (wachtwoord via de kabel, alleen eigen HA, maker
-  ontvangt niets). De volledige voorwaarden noemen ook GitHub en unpkg (IP-adres); bewust niet
-  op het startscherm (vanzelfsprekend). ESP Web Tools blijft via unpkg: niets zelf bijhouden.
-- Projectnaam `MHI-airco.module` (staat in het ESP Web Tools-venster: "Install MHI-airco.module";
-  ESPHome eist een punt). Niet meer wijzigen zodra er bordjes in gebruik zijn.
+  ontvangt niets). De volledige voorwaarden noemen GitHub (IP-adres).
+- Projectnaam `MHI-airco.module` (ESPHome eist een punt). Niet meer wijzigen zodra er
+  bordjes in gebruik zijn.
 - Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
 - Nog te controleren bij de pilot: teksten in HA bij het koppelen, en of HA de api-sleutel
   instelt zonder handeling van de gebruiker. Mogelijk later: QR-code naar stap 3.

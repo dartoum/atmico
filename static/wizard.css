@@ -111,6 +111,20 @@ strong { font-weight: var(--weight-strong); }
   padding-top: var(--space-4);
   padding-bottom: var(--space-4);
 }
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+/* Taalkeuze: de taal in die taal zelf, geen vlag. */
+.lang-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: var(--weight-strong);
+}
 .product {
   margin: 0;
   font-size: var(--font-size-title);
@@ -411,6 +425,51 @@ details[open] summary {
   border: var(--border-strong) solid var(--color-line);
 }
 .button-secondary:hover { border-color: var(--color-ink); }
+
+/* Het hidden-attribuut wint altijd, ook van display in een component. */
+[hidden] { display: none !important; }
+
+/* Stap 2: wifi instellen (wifi.js) */
+.wifi {
+  background: var(--color-sheet);
+  border: var(--border) solid var(--color-line);
+  border-radius: var(--radius);
+  padding: var(--space-5) var(--space-4);
+  margin: 0 0 var(--space-5);
+}
+.wifi > :last-child { margin-bottom: 0; }
+.wifi-start { display: flex; justify-content: center; margin-bottom: var(--space-4); }
+.wifi-status:empty { display: none; }
+.wifi-status { color: var(--color-ink-muted); }
+.field { margin: 0 0 var(--space-4); }
+.field > label:first-child {
+  display: block;
+  font-weight: var(--weight-strong);
+  margin-bottom: var(--space-1);
+}
+.field input[type="text"],
+.field input[type="password"],
+.field select {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: var(--border-strong) solid var(--color-ink-muted);
+  border-radius: var(--radius-small);
+}
+.field-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+.field-check input { width: 1.25rem; height: 1.25rem; margin: 0; }
+.wifi-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.button:disabled { opacity: 0.55; cursor: progress; filter: none; }
 
 .unsupported {
   display: block;

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect an MHI air conditioner to Home Assistant</title>
+  <meta name="description" content="Install the air conditioner module in five steps: terms, Wi-Fi, fitting, pairing and checking.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="alternate" hreflang="nl" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="stylesheet" href="../wizard.css">
+  <script type="module" src="../wifi.js"></script>
+  <script src="../wizard.js" defer></script>
+</head>
+<body>
+  <!-- Reusable icons (decorative: the text next to them says it) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-laptop" viewBox="0 0 40 40">
+      <rect class="d-body" x="8" y="9" width="24" height="16" rx="2"/>
+      <path class="d-line" d="M4 29h32l-2 3H6z"/>
+    </symbol>
+    <symbol id="icon-module" viewBox="0 0 40 40">
+      <rect class="d-body" x="8" y="10" width="24" height="20" rx="3"/>
+      <circle class="d-signal-fill" cx="26" cy="16" r="2"/>
+      <path class="d-line" d="M14 30v4M18 30v4M22 30v4"/>
+    </symbol>
+    <symbol id="icon-wifi" viewBox="0 0 40 40">
+      <path class="d-line" d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0M16 27a5 5 0 0 1 8 0"/>
+      <circle class="d-ink" cx="20" cy="31" r="2"/>
+    </symbol>
+    <symbol id="icon-ladder" viewBox="0 0 40 40">
+      <path class="d-line" d="M13 5l-4 30M27 5l4 30M12 12h16M11 20h18M10 28h20"/>
+    </symbol>
+    <symbol id="icon-ha" viewBox="0 0 40 40">
+      <path class="d-line" d="M6 20L20 7l14 13M10 17v16h20V17"/>
+      <circle class="d-signal-fill" cx="20" cy="24" r="3"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-row">
+        <p class="product">Connect an MHI air conditioner to Home Assistant</p>
+        <a class="lang-switch" id="lang-switch" href="../" hreflang="nl" lang="nl">Nederlands</a>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <p class="progress-label" id="progress-label">Step 1 of 5</p>
+        <ol class="progress-track" aria-hidden="true">
+          <li></li><li></li><li></li><li></li><li></li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Start -->
+    <section class="step" id="start" data-step="0" aria-labelledby="start-titel">
+      <h1 class="step-title" id="start-titel" tabindex="-1">Control your air conditioner from Home Assistant</h1>
+      <p class="step-intro">There are five steps. Allow about half an hour. The remote control of
+        your air conditioner keeps working afterwards.</p>
+
+      <h2>What you need</h2>
+      <ul class="needs">
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The module and the cable</li>
+        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> A laptop with Chrome, Edge or Firefox</li>
+        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your Wi-Fi</li>
+        <li><svg aria-hidden="true"><use href="#icon-ladder"/></svg> A ladder, if the unit is mounted high</li>
+      </ul>
+
+      <h2>The steps</h2>
+      <ol class="route">
+        <li>Read the terms</li>
+        <li>Set up Wi-Fi, on your laptop</li>
+        <li>Fit it in the air conditioner</li>
+        <li>Add it to Home Assistant</li>
+        <li>Check that it works</li>
+      </ol>
+
+      <p class="note">There is no helpdesk. Each step has a <strong>Not working?</strong> section with
+        what you can do. In doubt? Take the module out again: your air conditioner then works as
+        before.</p>
+
+      <p class="note"><strong>Privacy.</strong> Your Wi-Fi password goes straight to the module
+        through the cable. The module only talks to your own Home Assistant. The maker receives
+        nothing from you.</p>
+
+      <nav class="step-nav" aria-label="Steps">
+        <a class="button button-primary" href="#stap-1">Start</a>
+      </nav>
+    </section>
+
+    <!-- Step 1: terms -->
+    <section class="step" id="stap-1" data-step="1" aria-labelledby="stap-1-titel">
+      <h1 class="step-title" id="stap-1-titel" tabindex="-1">Terms</h1>
+      <p class="step-intro">You will connect something to the circuit board of your air
+        conditioner yourself. Tick each item if it is true for you.</p>
+
+      <div class="form-error" id="agreements-error" tabindex="-1" role="alert"></div>
+
+      <fieldset class="agreements" id="agreements">
+        <legend>Tick what is true for you</legend>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-ha" aria-describedby="akkoord-ha-fout">
+          <div>
+            <label for="akkoord-ha">I already use Home Assistant on my home network. The module does
+              not work without it.</label>
+            <p class="agreement-error" id="akkoord-ha-fout">Not ticked yet.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-stroom" aria-describedby="akkoord-stroom-fout">
+          <div>
+            <label for="akkoord-stroom">I know which circuit breaker belongs to the air conditioner,
+              and I switch it off before I open the unit.</label>
+            <p class="agreement-error" id="akkoord-stroom-fout">Not ticked yet.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-garantie" aria-describedby="akkoord-garantie-fout">
+          <div>
+            <label for="akkoord-garantie">I understand that the manufacturer's warranty on my air
+              conditioner may be void if I connect something to it.</label>
+            <p class="agreement-error" id="akkoord-garantie-fout">Not ticked yet.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-risico" aria-describedby="akkoord-risico-fout">
+          <div>
+            <label for="akkoord-risico">I install and use the module at my own risk. The maker is not
+              liable for damage to the air conditioner, the home or people, as far as the law
+              allows.</label>
+            <p class="agreement-error" id="akkoord-risico-fout">Not ticked yet.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-hulp" aria-describedby="akkoord-hulp-fout">
+          <div>
+            <label for="akkoord-hulp">I know there is no helpdesk. I follow this page and work out the
+              rest myself.</label>
+            <p class="agreement-error" id="akkoord-hulp-fout">Not ticked yet.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <details>
+        <summary>Read the full terms</summary>
+        <div class="details-body">
+        <!-- Draft text. Not yet legally reviewed (see AGENTS.md). -->
+        <p><strong>What this is.</strong> A hand-built module (ESP32 with open-source software:
+          ESPHome and the mhi-ac-ctrl-esp32 component) that talks to your air conditioner through
+          the CNS connector. It is not a product of Mitsubishi Heavy Industries or of the maker of
+          the circuit board, and they are not involved.</p>
+        <p><strong>No helpdesk.</strong> The module has been tested on an SRK35ZS-W. There is no
+          support or helpdesk; this page is the manual. Your statutory rights as a buyer still
+          apply.</p>
+        <p><strong>Your responsibility.</strong> You follow the steps on this page, switch off the
+          power to the air conditioner before you open it, and stop if anything looks different
+          from what is described. In doubt? Ask an installer to have a look.</p>
+        <p><strong>Warranty of your air conditioner.</strong> Manufacturers and installers may refuse
+          warranty if a third-party device has been connected. Removing the module returns the
+          unit to how it was; that does not guarantee the warranty stays.</p>
+        <p><strong>Liability.</strong> The maker is not liable for damage caused by installation or
+          use, as far as the law allows.</p>
+        <p><strong>Data.</strong> Your Wi-Fi password goes straight to the module through the USB
+          cable. The module only talks to your own Home Assistant on your own network, and
+          regularly asks this website whether there is an update. The maker receives no data and no
+          statistics. This website and the updates are hosted on GitHub. Like any website, GitHub
+          sees your IP address. Only your own browser remembers whether you accepted the terms.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Steps">
+        <a class="button button-secondary" href="#start">Back</a>
+        <a class="button button-primary" href="#stap-2" id="agreements-next">Agree and continue</a>
+      </nav>
+    </section>
+
+    <!-- Step 2: Wi-Fi setup (the maker has already flashed the module) -->
+    <section class="step" id="stap-2" data-step="2" aria-labelledby="stap-2-titel">
+      <h1 class="step-title" id="stap-2-titel" tabindex="-1">Set up Wi-Fi</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-laptop"/></svg>
+        <p>You do this step <strong>on your laptop</strong>, in Chrome, Edge or Firefox.</p>
+      </div>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Laptop with a USB cable to the module">
+                <rect class="d-body" x="44" y="28" width="130" height="86" rx="4"/>
+                <rect class="d-shade" x="53" y="37" width="112" height="68" rx="2"/>
+                <path class="d-body" d="M28 114h162l14 20H14z"/>
+                <path class="d-signal" d="M200 124c30 0 26-36 52-36"/>
+                <rect class="d-body" x="252" y="66" width="50" height="44" rx="6"/>
+                <rect class="d-ink" x="247" y="82" width="7" height="12" rx="1"/>
+                <circle class="d-signal-fill" cx="292" cy="77" r="3.5"/>
+              </svg>
+            </div>
+            <figcaption>Connect the module to your laptop with the USB cable. It does not need to be in the air conditioner yet.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Browser list with three lines; the line USB JTAG/serial debug unit is selected">
+                <g transform="translate(-16 0)">
+                <rect class="d-body" x="30" y="14" width="260" height="156" rx="8"/>
+                <rect class="d-body" x="44" y="30" width="232" height="96" rx="2"/>
+                <path class="d-thin" d="M44 62h232M44 94h232"/>
+                <rect class="d-ink" x="56" y="42" width="110" height="7" rx="3"/>
+                <rect class="d-ink" x="56" y="74" width="84" height="7" rx="3"/>
+                <rect class="d-signal" x="46" y="96" width="228" height="28" rx="2"/>
+                <text class="d-text-small" x="56" y="115">USB JTAG/serial debug unit</text>
+                <rect class="d-body" x="150" y="138" width="56" height="22" rx="11"/>
+                <rect class="d-signal-fill" x="214" y="138" width="62" height="22" rx="11"/>
+                </g>
+                <path class="d-signal" d="M314 110h-22M301 101l-9 9 9 9"/>
+              </svg>
+            </div>
+            <figcaption>Your browser shows a list. Choose the line <strong>USB JTAG/serial debug unit</strong> and click <strong>Connect</strong>.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <!-- Wi-Fi setup via Improv Serial (lib/improv-serial), screens in wifi.js.
+           Without JavaScript or Web Serial only the message shows. -->
+      <div class="wifi" id="wifi">
+        <p class="unsupported" id="wifi-unsupported">This browser cannot set up the module.
+          Open this page on a laptop or computer in Chrome, Edge or Firefox.</p>
+
+        <div class="wifi-start" id="wifi-start" hidden>
+          <button class="button button-primary" type="button" id="wifi-connect">Find module</button>
+        </div>
+
+        <p class="wifi-status" id="wifi-status" role="status" aria-live="polite"></p>
+        <p class="form-error" id="wifi-error" role="alert" tabindex="-1"></p>
+
+        <form class="wifi-form" id="wifi-form" novalidate hidden>
+          <div class="field">
+            <label for="wifi-ssid">Wi-Fi network</label>
+            <select id="wifi-ssid"></select>
+          </div>
+          <div class="field" id="wifi-other-field" hidden>
+            <label for="wifi-other">Network name</label>
+            <input type="text" id="wifi-other" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="wifi-password">Password</label>
+            <input type="password" id="wifi-password" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <label class="field-check"><input type="checkbox" id="wifi-show"> Show password</label>
+          </div>
+          <div class="wifi-actions">
+            <button class="button button-primary" type="submit" id="wifi-submit">Connect</button>
+            <button class="button button-secondary" type="button" id="wifi-rescan">Search again</button>
+          </div>
+        </form>
+
+        <p class="done" id="wifi-done" tabindex="-1" hidden></p>
+      </div>
+
+      <div class="note">
+        <p><strong>Done?</strong> Unplug the USB cable and go to step 3. From there it does not matter
+          whether you continue on your laptop or your phone. On your phone, open:
+          <span class="handoff-url" id="handoff-url">this page, step 3</span></p>
+      </div>
+
+      <details>
+        <summary>Not working?</summary>
+        <div class="details-body">
+        <p><strong>There is no line with USB JTAG in the list.</strong> Your laptop does not see the
+          module. Try another USB cable or another port. Some cables only charge and do not carry
+          data.</p>
+        <p><strong>The module does not respond.</strong> Unplug the cable, wait ten seconds, plug it
+          back in and click Find module again. Is another tab with this page open? Close it
+          first.</p>
+        <p><strong>My network is not listed.</strong> The module only works with 2.4 GHz Wi-Fi.
+          Choose <strong>Other network</strong> and type the name, or click Search again.</p>
+        <p><strong>Connecting fails.</strong> Check the password; it is case-sensitive.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Steps">
+        <a class="button button-secondary" href="#stap-1">Back</a>
+        <a class="button button-primary" href="#stap-3">Next</a>
+      </nav>
+    </section>
+
+    <!-- Step 3: fitting -->
+    <section class="step" id="stap-3" data-step="3" aria-labelledby="stap-3-titel">
+      <h1 class="step-title" id="stap-3-titel" tabindex="-1">Fit it in the air conditioner</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-module"/></svg>
+        <p>You do this step <strong>at the air conditioner</strong>. Read it all first; take the page with you if that helps.</p>
+      </div>
+
+      <div class="callout" role="note">
+        <p><strong>Power off first.</strong> Never work on the air conditioner while its circuit breaker is on.</p>
+      </div>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Fuse box with one circuit breaker being switched off">
+                <rect class="d-body" x="60" y="20" width="200" height="132" rx="6"/>
+                <rect class="d-body" x="78" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="84" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="108" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="114" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-shade" x="138" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="144" y="86" width="12" height="16" rx="2"/>
+                <rect class="d-signal" x="133" y="47" width="34" height="66" rx="5"/>
+                <rect class="d-body" x="168" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="174" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="198" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="204" y="58" width="12" height="16" rx="2"/>
+                <path class="d-signal" d="M240 60v40M231 90l9 11 9-11"/>
+              </svg>
+            </div>
+            <figcaption>Switch off the circuit breaker of the air conditioner. If the unit no longer responds to the remote control, the power is off.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Indoor unit with the front panel lifted up">
+                <path class="d-shade" d="M44 66h232l-12-42H56z"/>
+                <rect class="d-body" x="30" y="66" width="260" height="62" rx="14"/>
+                <path class="d-thin" d="M48 112h224"/>
+                <path class="d-signal" d="M300 112c16-22 12-52-8-72M283 46l10-7 3 12"/>
+              </svg>
+            </div>
+            <figcaption>Open the front of the indoor unit. On the circuit board, find the connector labelled <strong>CNS</strong> (5 pins).</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Plug going straight into the connector, with the tab in the notch">
+                <rect class="d-body" x="90" y="30" width="140" height="44" rx="3"/>
+                <rect class="d-shade" x="150" y="68" width="20" height="6"/>
+                <rect class="d-ink" x="104" y="44" width="10" height="10"/><rect class="d-ink" x="129" y="44" width="10" height="10"/><rect class="d-ink" x="154" y="44" width="10" height="10"/><rect class="d-ink" x="179" y="44" width="10" height="10"/><rect class="d-ink" x="204" y="44" width="10" height="10"/>
+                <text class="d-text" x="92" y="22">CNS</text>
+                <path class="d-signal" d="M160 102V84M151 93l9-11 9 11"/>
+                <rect class="d-shade" x="95" y="112" width="130" height="34" rx="3"/>
+                <rect class="d-signal-fill" x="150" y="104" width="20" height="9" rx="1"/>
+                <path class="d-thin" d="M109 146v26M134 146v26M160 146v26M185 146v26M210 146v26"/>
+                <path class="d-ok" d="M262 44l12 12 24-28"/>
+              </svg>
+            </div>
+            <figcaption>Push the plug straight into the connector, with the tab in the notch. It only fits one way.</figcaption>
+          </figure>
+        </li>
+        <li class="frame is-wrong is-unnumbered">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Plug the wrong way round, with a red cross">
+                <rect class="d-body" x="90" y="30" width="140" height="44" rx="3"/>
+                <rect class="d-shade" x="150" y="68" width="20" height="6"/>
+                <rect class="d-ink" x="104" y="44" width="10" height="10"/><rect class="d-ink" x="129" y="44" width="10" height="10"/><rect class="d-ink" x="154" y="44" width="10" height="10"/><rect class="d-ink" x="179" y="44" width="10" height="10"/><rect class="d-ink" x="204" y="44" width="10" height="10"/>
+                <rect class="d-shade" x="95" y="100" width="130" height="34" rx="3"/>
+                <rect class="d-ink" x="150" y="134" width="20" height="9" rx="1"/>
+                <path class="d-thin" d="M109 143v29M134 143v29M185 143v29M210 143v29"/>
+                <path class="d-danger" d="M258 30l40 40M298 30l-40 40"/>
+              </svg>
+            </div>
+            <figcaption><strong>Not like this.</strong> Never the other way round and never with force. If it is hard to push, look at the tab again.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Fuse box with the circuit breaker on again">
+                <rect class="d-body" x="60" y="20" width="200" height="132" rx="6"/>
+                <rect class="d-body" x="78" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="84" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="108" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="114" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="138" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="144" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-signal" x="133" y="47" width="34" height="66" rx="5"/>
+                <rect class="d-body" x="168" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="174" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="198" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="204" y="58" width="12" height="16" rx="2"/>
+                <path class="d-signal" d="M240 100V60M231 70l9-11 9 11"/>
+              </svg>
+            </div>
+            <figcaption>Route the cable so it is not pinched anywhere. Close the front and switch the circuit breaker back on.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note">The light on the module blinks slowly until Home Assistant is connected
+        (step 4). The drawings are schematic: your air conditioner may look different.</p>
+
+      <details>
+        <summary>Not working?</summary>
+        <div class="details-body">
+        <p><strong>I cannot find the CNS connector.</strong> Stop here and close the air
+          conditioner again. Do not unplug anything else.</p>
+        <p><strong>The plug does not fit.</strong> Do not turn it round and do not push harder. Stop
+          here and close the air conditioner again.</p>
+        <p><strong>The light stays off.</strong> The module gets no power. Switch the circuit breaker
+          off and check that the plug is fully in the CNS connector.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Steps">
+        <a class="button button-secondary" href="#stap-2">Back</a>
+        <a class="button button-primary" href="#stap-4">Next</a>
+      </nav>
+    </section>
+
+    <!-- Step 4: pairing -->
+    <section class="step" id="stap-4" data-step="4" aria-labelledby="stap-4-titel">
+      <h1 class="step-title" id="stap-4-titel" tabindex="-1">Add it to Home Assistant</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-ha"/></svg>
+        <p>You do this step <strong>in Home Assistant</strong>, on your phone or laptop.</p>
+      </div>
+
+      <!-- To check in the pilot: exact texts in HA, and whether HA sets the API key
+           without user action. -->
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Home Assistant with a discovered device MHI airco and a button to add it">
+                <rect class="d-body" x="40" y="18" width="240" height="136" rx="8"/>
+                <path class="d-thin" d="M40 42h240"/>
+                <rect class="d-shade" x="62" y="58" width="196" height="76" rx="6"/>
+                <rect class="d-signal" x="62" y="58" width="196" height="76" rx="6"/>
+                <text class="d-text" x="78" y="88">MHI airco</text>
+                <rect class="d-signal-fill" x="186" y="102" width="58" height="22" rx="4"/>
+                <path class="d-on-signal" d="M215 106v14M208 113h14"/>
+              </svg>
+            </div>
+            <figcaption>Go to <strong>Settings → Devices &amp; services</strong>. Under <strong>Discovered</strong> you will see <strong>MHI airco</strong>. Click <strong>Add</strong>.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Floor plan with one room highlighted">
+                <rect class="d-body" x="60" y="24" width="200" height="122" rx="4"/>
+                <path class="d-line" d="M160 24v122M60 86h200"/>
+                <rect class="d-signal" x="166" y="30" width="88" height="50" rx="3"/>
+                <rect class="d-body" x="186" y="48" width="48" height="14" rx="5"/>
+              </svg>
+            </div>
+            <figcaption>Choose the area where the air conditioner is.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note">After pairing, <strong>Actieve modus</strong> (active mode) is on. If Home
+        Assistant is gone for more than fifteen minutes, it switches off by itself and the air
+        conditioner takes over again.</p>
+
+      <details>
+        <summary>Not working?</summary>
+        <div class="details-body">
+        <p><strong>MHI airco is not under Discovered.</strong> Check that Home Assistant and the
+          module are on the same Wi-Fi network, and wait a few minutes. If the Wi-Fi at the air
+          conditioner is weak, Home Assistant will not find the module; an access point closer to the
+          unit helps.</p>
+        <p><strong>Home Assistant asks for a key.</strong> That should not happen. Report it on
+          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Steps">
+        <a class="button button-secondary" href="#stap-3">Back</a>
+        <a class="button button-primary" href="#stap-5">Next</a>
+      </nav>
+    </section>
+
+    <!-- Step 5: checking -->
+    <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
+      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Check that it works</h1>
+      <!-- Automatic self-test still to be built (see AGENTS.md). -->
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Air conditioner with a display going up one degree">
+                <rect class="d-body" x="30" y="34" width="260" height="66" rx="14"/>
+                <rect class="d-shade" x="196" y="50" width="64" height="30" rx="3"/>
+                <text class="d-text-signal" x="210" y="71">22°</text>
+                <path class="d-signal" d="M276 76V52M268 61l8-10 8 10"/>
+                <path class="d-thin" d="M70 118c10 8 20-8 30 0s20 8 30 0M120 134c10 8 20-8 30 0s20 8 30 0M170 118c10 8 20-8 30 0s20 8 30 0"/>
+              </svg>
+            </div>
+            <figcaption>Turn the air conditioner on from Home Assistant and raise the temperature by one degree. Within a few seconds the unit shows the new setting.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="done">Does that work? Then you are done. Your air conditioner is in Home Assistant.</p>
+
+      <details>
+        <summary>Not working?</summary>
+        <div class="details-body">
+        <p><strong>Home Assistant shows the air conditioner, but it does not respond.</strong> Look at
+          <strong>Frame-fouten</strong> (frame errors) on the module. If that number rises fast, or
+          the temperature on the unit does not change, take the module out again and report it on
+          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Steps">
+        <a class="button button-secondary" href="#stap-4">Back</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Open source: <a href="https://github.com/dartoum/open-airco">source code on GitHub</a>,
+        built with <a href="https://esphome.io">ESPHome</a> and
+        <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>.
+        Not affiliated with Mitsubishi Heavy Industries.</p>
+    </div>
+  </footer>
+</body>
+</html>

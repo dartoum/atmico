@@ -6,8 +6,10 @@
   <title>MHI airco koppelen aan Home Assistant</title>
   <meta name="description" content="Installeer de airco-module in vijf stappen: voorwaarden, wifi, inbouwen, koppelen en controleren.">
   <script>document.documentElement.classList.add('js');</script>
+  <link rel="alternate" hreflang="nl" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
   <link rel="stylesheet" href="wizard.css">
-  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <script type="module" src="wifi.js"></script>
   <script src="wizard.js" defer></script>
 </head>
 <body>
@@ -37,7 +39,10 @@
 
   <header class="topbar">
     <div class="wrap">
-      <p class="product">MHI airco koppelen aan Home Assistant</p>
+      <div class="topbar-row">
+        <p class="product">MHI airco koppelen aan Home Assistant</p>
+        <a class="lang-switch" id="lang-switch" href="en/" hreflang="en" lang="en">English</a>
+      </div>
       <div class="progress" id="progress" hidden>
         <p class="progress-label" id="progress-label">Stap 1 van 5</p>
         <ol class="progress-track" aria-hidden="true">
@@ -160,8 +165,8 @@
         <p><strong>Gegevens.</strong> Je wifi-wachtwoord gaat via de USB-kabel rechtstreeks naar de
           module. De module praat alleen met je eigen Home Assistant op je eigen netwerk en vraagt
           geregeld aan deze website of er een update is. De maker ontvangt geen gegevens en geen
-          statistieken. Deze website en de updates staan op GitHub; de installeerknop komt van
-          unpkg.com. Die zien, zoals elke website, je IP-adres. Of je de voorwaarden hebt
+          statistieken. Deze website en de updates staan op GitHub. GitHub ziet, zoals elke website, je
+          IP-adres. Of je de voorwaarden hebt
           geaccepteerd, onthoudt alleen je eigen browser.</p>
       </div>
       </details>
@@ -200,20 +205,6 @@
         </li>
         <li class="frame">
           <figure>
-            <div class="drawing frame-action">
-              <esp-web-install-button manifest="firmware/mhi-ac.manifest.json">
-                <button slot="activate" class="button button-primary" type="button">Wifi instellen</button>
-                <span slot="unsupported" class="unsupported">Deze browser kan de module niet instellen.
-                  Open deze pagina op een laptop of computer in Chrome, Edge of Firefox.</span>
-                <span slot="not-allowed" class="unsupported">Dit kan alleen via een beveiligde
-                  verbinding (https). Open de pagina via het officiële adres.</span>
-              </esp-web-install-button>
-            </div>
-            <figcaption>Klik op <strong>Wifi instellen</strong>. Je browser opent een lijst met aansluitingen.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
             <div class="drawing">
               <svg viewBox="0 0 320 180" role="img" aria-label="Lijst van de browser met drie regels; de regel USB JTAG/serial debug unit is gekozen">
                 <g transform="translate(-16 0)">
@@ -230,42 +221,50 @@
                 <path class="d-signal" d="M314 110h-22M301 101l-9 9 9 9"/>
               </svg>
             </div>
-            <figcaption>Kies de regel <strong>USB JTAG/serial debug unit</strong> en klik op <strong>Verbinden</strong>.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Venster met een lijst keuzes; de regel Connect to Wi-Fi is gemarkeerd">
-                <rect class="d-body" x="50" y="20" width="220" height="130" rx="8"/>
-                <rect class="d-ink" x="70" y="38" width="96" height="7" rx="3"/>
-                <path class="d-thin" d="M50 58h220M50 92h220M50 126h220"/>
-                <rect class="d-ink" x="70" y="72" width="70" height="7" rx="3"/>
-                <rect class="d-signal" x="52" y="94" width="216" height="30" rx="2"/>
-                <rect class="d-signal-fill" x="70" y="105" width="104" height="7" rx="3"/>
-              </svg>
-            </div>
-            <figcaption>Er opent een Engelstalig venster dat de module herkent. Klik op <strong>Connect to Wi-Fi</strong>. Zie je ook <strong>Update</strong>? Die heb je niet nodig.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Wifi-symbool met een invulveld voor het wachtwoord">
-                <path class="d-line" d="M120 62a56 56 0 0 1 80 0M134 78a36 36 0 0 1 52 0M148 94a16 16 0 0 1 24 0"/>
-                <circle class="d-ink" cx="160" cy="108" r="5"/>
-                <rect class="d-body" x="90" y="124" width="140" height="26" rx="4"/>
-                <path class="d-signal" d="M104 137h4M116 137h4M128 137h4M140 137h4M152 137h4"/>
-              </svg>
-            </div>
-            <figcaption>Kies je netwerk, vul het wachtwoord in en klik op <strong>Connect</strong>. Bij <strong>Device connected to the network!</strong> klik je op <strong>Skip</strong>: toevoegen aan Home Assistant doe je in stap 4, als de module in de airco zit.</figcaption>
+            <figcaption>Je browser toont een lijst. Kies de regel <strong>USB JTAG/serial debug unit</strong> en klik op <strong>Verbinden</strong>.</figcaption>
           </figure>
         </li>
       </ol>
 
+      <!-- Wifi instellen via Improv Serial (lib/improv-serial), schermen in wifi.js.
+           Zonder JavaScript of zonder Web Serial verschijnt alleen de melding. -->
+      <div class="wifi" id="wifi">
+        <p class="unsupported" id="wifi-unsupported">Deze browser kan de module niet instellen.
+          Open deze pagina op een laptop of computer in Chrome, Edge of Firefox.</p>
+
+        <div class="wifi-start" id="wifi-start" hidden>
+          <button class="button button-primary" type="button" id="wifi-connect">Module zoeken</button>
+        </div>
+
+        <p class="wifi-status" id="wifi-status" role="status" aria-live="polite"></p>
+        <p class="form-error" id="wifi-error" role="alert" tabindex="-1"></p>
+
+        <form class="wifi-form" id="wifi-form" novalidate hidden>
+          <div class="field">
+            <label for="wifi-ssid">Wifi-netwerk</label>
+            <select id="wifi-ssid"></select>
+          </div>
+          <div class="field" id="wifi-other-field" hidden>
+            <label for="wifi-other">Naam van het netwerk</label>
+            <input type="text" id="wifi-other" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="wifi-password">Wachtwoord</label>
+            <input type="password" id="wifi-password" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <label class="field-check"><input type="checkbox" id="wifi-show"> Wachtwoord tonen</label>
+          </div>
+          <div class="wifi-actions">
+            <button class="button button-primary" type="submit" id="wifi-submit">Verbinden</button>
+            <button class="button button-secondary" type="button" id="wifi-rescan">Opnieuw zoeken</button>
+          </div>
+        </form>
+
+        <p class="done" id="wifi-done" tabindex="-1" hidden></p>
+      </div>
+
       <div class="note">
-        <p><strong>Klaar en wifi ingesteld?</strong> Haal de USB-kabel los en ga naar stap 3. Daarna
-          maakt het niet uit of je verdergaat op je laptop of je telefoon. Op je telefoon open je:
+        <p><strong>Klaar?</strong> Haal de USB-kabel los en ga naar stap 3. Daarna maakt het niet
+          uit of je verdergaat op je laptop of je telefoon. Op je telefoon open je:
           <span class="handoff-url" id="handoff-url">deze pagina, stap 3</span></p>
       </div>
 
@@ -275,16 +274,12 @@
         <p><strong>Er staat geen regel met USB JTAG in de lijst.</strong> Je laptop ziet de module
           niet. Probeer een andere USB-kabel of een andere poort. Sommige kabels laden alleen op en
           sturen geen gegevens.</p>
-        <p><strong>Ik zie een wit venster "No port selected".</strong> Dat verschijnt als je de lijst
-          sluit zonder iets te kiezen. Klik op <strong>Try Again</strong> en kies de regel met USB
-          JTAG. Drivers downloaden is voor deze module niet nodig.</p>
-        <p><strong>Geen knop Wifi instellen te zien.</strong> Je browser ondersteunt dit niet.
-          Gebruik Chrome, Edge of Firefox op een laptop of computer.</p>
-        <p><strong>Ik zie alleen Install, geen Connect to Wi-Fi.</strong> Het venster herkent de
-          module niet. Sluit het venster, haal de kabel los, wacht tien seconden, steek hem er weer
-          in en klik opnieuw op Wifi instellen.</p>
-        <p><strong>Verbinden met wifi lukt niet.</strong> Controleer het wachtwoord. De module werkt
-          alleen met 2,4 GHz-wifi.</p>
+        <p><strong>De module reageert niet.</strong> Haal de kabel los, wacht tien seconden, steek
+          hem er weer in en klik opnieuw op Module zoeken. Is er nog een ander tabblad met deze
+          pagina open? Sluit dat eerst.</p>
+        <p><strong>Mijn netwerk staat er niet bij.</strong> De module werkt alleen met 2,4 GHz-wifi.
+          Kies <strong>Ander netwerk</strong> en typ de naam, of klik op Opnieuw zoeken.</p>
+        <p><strong>Verbinden lukt niet.</strong> Controleer het wachtwoord; let op hoofdletters.</p>
       </div>
       </details>
 
