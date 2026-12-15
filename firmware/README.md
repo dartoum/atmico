@@ -29,6 +29,11 @@ idf.py size
 
 Flashen en logs via USB: `idf.py -p /dev/cu.usbmodem101 flash monitor`.
 
+Loopt het bordje vast in een herstartlus, dan lukt verbinden niet: BOOT vasthouden, EN
+kort indrukken, BOOT loslaten (downloadmodus), en flashen. Blijft het bordje daarna in
+downloadmodus hangen (`boot:0x0 (DOWNLOAD...)` in de log), start het dan met
+`python -m esptool --chip esp32s3 -p <poort> --before no-reset --after watchdog-reset read-mac`.
+
 ## Een dongle klaarmaken (koppelcode en sticker)
 
 Elke dongle krijgt een eigen koppelcode, naam en serienummer in de fabriekspartitie.
