@@ -551,6 +551,21 @@ details[open] summary {
   border-color: var(--color-ring);
   outline-offset: 0;
 }
+.select-wrap { position: relative; }
+.select-wrap select {
+  appearance: none;
+  padding-right: var(--space-6);
+}
+.select-wrap svg {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-muted-foreground);
+  pointer-events: none;
+}
 .field-check {
   display: inline-flex;
   align-items: center;
