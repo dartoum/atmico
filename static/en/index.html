@@ -24,12 +24,13 @@
       <circle class="d-signal-fill" cx="26" cy="16" r="2"/>
       <path class="d-line" d="M14 30v4M18 30v4M22 30v4"/>
     </symbol>
+    <symbol id="icon-cable" viewBox="0 0 40 40">
+      <rect class="d-body" x="14" y="6" width="12" height="12" rx="2"/>
+      <path class="d-line" d="M17 6V3M23 6V3M20 18v6c0 6-4 9-10 9"/>
+    </symbol>
     <symbol id="icon-wifi" viewBox="0 0 40 40">
       <path class="d-line" d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0M16 27a5 5 0 0 1 8 0"/>
       <circle class="d-ink" cx="20" cy="31" r="2"/>
-    </symbol>
-    <symbol id="icon-ladder" viewBox="0 0 40 40">
-      <path class="d-line" d="M13 5l-4 30M27 5l4 30M12 12h16M11 20h18M10 28h20"/>
     </symbol>
     <symbol id="icon-ha" viewBox="0 0 40 40">
       <path class="d-line" d="M6 20L20 7l14 13M10 17v16h20V17"/>
@@ -62,24 +63,33 @@
 
       <h2>What you need</h2>
       <ul class="needs">
-        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The module and the cable</li>
-        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> A laptop with Chrome, Edge or Firefox</li>
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The module</li>
+        <li><svg aria-hidden="true"><use href="#icon-cable"/></svg> A USB-C cable that carries data</li>
+        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> A laptop with Chrome, Edge or Firefox (Safari cannot do this)</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your Wi-Fi</li>
-        <li><svg aria-hidden="true"><use href="#icon-ladder"/></svg> A ladder, if the unit is mounted high</li>
       </ul>
 
       <h2>The steps</h2>
       <ol class="route">
-        <li>Read the terms</li>
-        <li>Set up Wi-Fi, on your laptop</li>
+        <li>Terms</li>
+        <li>Set up Wi-Fi</li>
         <li>Fit it in the air conditioner</li>
         <li>Add it to Home Assistant</li>
-        <li>Check that it works</li>
+        <li>Test</li>
       </ol>
 
-      <p class="note">There is no helpdesk. Each step has a <strong>Not working?</strong> section with
-        what you can do. In doubt? Take the module out again: your air conditioner then works as
-        before.</p>
+      <details>
+        <summary>Does it work with my air conditioner?</summary>
+        <div class="details-body">
+        <p><strong>Tested:</strong> SRK35ZS-W (by the maker), SRK25ZS-W and SRK50ZS-W (by the
+          author of the software).</p>
+        <p><strong>Reported working by other users:</strong> the Mitsubishi Heavy Industries
+          series SRK-ZS-W, SRK-ZS-S, SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W and SRC-ZS-S.</p>
+        <p><strong>Does not work:</strong> SRK71ZEA-S1, SRK35ZC-S and the SRK-ZSPR-S series
+          (except SRK63ZSPR-S).</p>
+        <p>Model not listed? Then it has not been tested.</p>
+      </div>
+      </details>
 
       <p class="note"><strong>Privacy.</strong> Your Wi-Fi password goes straight to the module
         through the cable. The module only talks to your own Home Assistant. The maker receives
@@ -117,28 +127,12 @@
           </div>
         </div>
         <div class="agreement">
-          <input type="checkbox" id="akkoord-garantie" aria-describedby="akkoord-garantie-fout">
-          <div>
-            <label for="akkoord-garantie">I understand that the manufacturer's warranty on my air
-              conditioner may be void if I connect something to it.</label>
-            <p class="agreement-error" id="akkoord-garantie-fout">Not ticked yet.</p>
-          </div>
-        </div>
-        <div class="agreement">
           <input type="checkbox" id="akkoord-risico" aria-describedby="akkoord-risico-fout">
           <div>
             <label for="akkoord-risico">I install and use the module at my own risk. The maker is not
               liable for damage to the air conditioner, the home or people, as far as the law
               allows.</label>
             <p class="agreement-error" id="akkoord-risico-fout">Not ticked yet.</p>
-          </div>
-        </div>
-        <div class="agreement">
-          <input type="checkbox" id="akkoord-hulp" aria-describedby="akkoord-hulp-fout">
-          <div>
-            <label for="akkoord-hulp">I know there is no helpdesk. I follow this page and work out the
-              rest myself.</label>
-            <p class="agreement-error" id="akkoord-hulp-fout">Not ticked yet.</p>
           </div>
         </div>
       </fieldset>
@@ -471,9 +465,9 @@
       </nav>
     </section>
 
-    <!-- Step 5: checking -->
+    <!-- Step 5: testing -->
     <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
-      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Check that it works</h1>
+      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Test</h1>
       <!-- Automatic self-test still to be built (see AGENTS.md). -->
 
       <ol class="frames">

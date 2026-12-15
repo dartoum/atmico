@@ -149,9 +149,13 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 
 ## Wizard-pagina (static/)
 - `index.html` + `wizard.css` + `wizard.js`, gewone HTML (Jekyll kopieert die ongewijzigd).
-  Geen designsysteem: één pagina rechtvaardigt er geen. Alle stijlwaarden staan als tokens
-  (CSS-variabelen) bovenin `wizard.css`, met licht en donker via `prefers-color-scheme`.
-- Richting "bouwplaat": inkt op koel wit, lijntekeningen, één signaalkleur voor "hier".
+  Alle stijlwaarden staan als tokens (CSS-variabelen) bovenin `wizard.css`, met licht en
+  donker via `prefers-color-scheme`.
+- Stijl (2026-12-15, maker vond de oude "bouwplaat" te speels en te bold): de tokens van
+  het shadcn/ui-thema "neutral" (ui.shadcn.com/docs/theming), in gewone CSS. shadcn zelf is
+  React + Tailwind; voor één statische pagina zonder build te zwaar. Primaire knop zwart
+  (donker: wit), randen 1px, radius 0,625rem, gewicht 500/600. Muted-tekst iets donkerder
+  dan shadcn (0,47 i.p.v. 0,556) voor 4,5:1. Eén accent (blauw) alleen in de tekeningen.
   Systeemletter bewust (geen webfont: privacy, snel, ook op slechte wifi bij de airco).
 - Eén stap per scherm; de stap staat in de URL (`#stap-3`), zodat je op de telefoon verder
   kunt en de terugknop werkt. JS haalt de sectie-id's weg (anders springt de browser naar
@@ -161,7 +165,9 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   adres van stap 3 voor wie op de telefoon verder wil.
 - Voorwaarden: "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel: geen vooraf
   uitgeschakelde knop). Ontbreekt een vinkje: foutsamenvatting met focus, en per vinkje
-  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 2 sinds 2026-12-15);
+  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 3 sinds 2026-12-15: alleen
+  nog HA, groep uit, eigen risico; garantie en geen helpdesk staan wel in de volledige
+  voorwaarden);
   `#stap-2` zonder akkoord stuurt terug naar stap 1. Bij een inhoudelijke wijziging van de
   voorwaarden de versie ophogen.
 - Tekeningen: inline SVG met klassen `.d-*` (kleur via tokens), één handeling per kader,
@@ -202,3 +208,10 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 2. ~~Wizard-pagina~~ (eerste versie 2026-12-11). Open: tekeningen op foto's baseren,
    zelftest (stap 5) bouwen.
 3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.
+
+## Werkende modellen (startscherm, 2026-12-15)
+Bronnen: README hberntsen/mhi-ac-ctrl-esp32 (officieel getest: SRK25ZS-W, SRK50ZS-W, 2022)
+en README absalom-muc/MHI-AC-Ctrl (gebruikersmeldingen; daar ook de lijst "Unsupported").
+SRK35ZS-W is door de maker getest. Lijst bijwerken als die READMEs veranderen.
+Web Serial: Chrome/Edge, Firefox vanaf 151; Safari niet (caniuse.com/web-serial).
+Het bordje heeft USB-C; TinyTronics levert geen kabel mee.

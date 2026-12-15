@@ -4,7 +4,7 @@
 (function () {
   const TOTAL = 5;
   const STORAGE_KEY = 'mhi-ac-voorwaarden';
-  const AGREEMENT_VERSION = '2';
+  const AGREEMENT_VERSION = '3'; // 3: garantie- en helpdeskvinkje eruit (2026-12-15)
   const LANG_KEY = 'open-airco-taal'; // ook in index.html (keuzescherm)
   // Tweetalig: index.html (nl) en en/index.html (en) delen dit script.
   const EN = document.documentElement.lang.startsWith('en');

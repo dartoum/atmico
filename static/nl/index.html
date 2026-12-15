@@ -24,12 +24,13 @@
       <circle class="d-signal-fill" cx="26" cy="16" r="2"/>
       <path class="d-line" d="M14 30v4M18 30v4M22 30v4"/>
     </symbol>
+    <symbol id="icon-cable" viewBox="0 0 40 40">
+      <rect class="d-body" x="14" y="6" width="12" height="12" rx="2"/>
+      <path class="d-line" d="M17 6V3M23 6V3M20 18v6c0 6-4 9-10 9"/>
+    </symbol>
     <symbol id="icon-wifi" viewBox="0 0 40 40">
       <path class="d-line" d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0M16 27a5 5 0 0 1 8 0"/>
       <circle class="d-ink" cx="20" cy="31" r="2"/>
-    </symbol>
-    <symbol id="icon-ladder" viewBox="0 0 40 40">
-      <path class="d-line" d="M13 5l-4 30M27 5l4 30M12 12h16M11 20h18M10 28h20"/>
     </symbol>
     <symbol id="icon-ha" viewBox="0 0 40 40">
       <path class="d-line" d="M6 20L20 7l14 13M10 17v16h20V17"/>
@@ -62,24 +63,33 @@
 
       <h2>Wat je nodig hebt</h2>
       <ul class="needs">
-        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De module en de kabel</li>
-        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> Een laptop met Chrome, Edge of Firefox</li>
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De module</li>
+        <li><svg aria-hidden="true"><use href="#icon-cable"/></svg> Een USB-C-kabel die gegevens doorgeeft</li>
+        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> Een laptop met Chrome, Edge of Firefox (Safari kan dit niet)</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> De naam en het wachtwoord van je wifi</li>
-        <li><svg aria-hidden="true"><use href="#icon-ladder"/></svg> Een trap, als de airco hoog hangt</li>
       </ul>
 
       <h2>De stappen</h2>
       <ol class="route">
-        <li>Voorwaarden lezen</li>
-        <li>Wifi instellen, op je laptop</li>
+        <li>Voorwaarden</li>
+        <li>Wifi instellen</li>
         <li>Inbouwen in de airco</li>
         <li>Koppelen met Home Assistant</li>
-        <li>Controleren of het werkt</li>
+        <li>Testen</li>
       </ol>
 
-      <p class="note">Er is geen helpdesk. Bij elke stap staat onder <strong>Lukt het niet?</strong>
-        wat je kunt doen. Twijfel je, haal de module er dan weer uit: je airco werkt dan zoals
-        voorheen.</p>
+      <details>
+        <summary>Werkt het met mijn airco?</summary>
+        <div class="details-body">
+        <p><strong>Getest:</strong> SRK35ZS-W (door de maker), SRK25ZS-W en SRK50ZS-W (door de
+          maker van de software).</p>
+        <p><strong>Werkt volgens andere gebruikers:</strong> de reeksen SRK-ZS-W, SRK-ZS-S,
+          SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W en SRC-ZS-S van Mitsubishi Heavy Industries.</p>
+        <p><strong>Werkt niet:</strong> SRK71ZEA-S1, SRK35ZC-S en de SRK-ZSPR-S-reeks (behalve
+          SRK63ZSPR-S).</p>
+        <p>Staat jouw model er niet bij? Dan is het niet getest.</p>
+      </div>
+      </details>
 
       <p class="note"><strong>Privacy.</strong> Je wifi-wachtwoord gaat via de kabel rechtstreeks
         naar de module. De module praat alleen met je eigen Home Assistant. De maker ontvangt niets
@@ -117,28 +127,12 @@
           </div>
         </div>
         <div class="agreement">
-          <input type="checkbox" id="akkoord-garantie" aria-describedby="akkoord-garantie-fout">
-          <div>
-            <label for="akkoord-garantie">Ik begrijp dat de fabrieksgarantie op mijn airco kan
-              vervallen als ik er iets op aansluit.</label>
-            <p class="agreement-error" id="akkoord-garantie-fout">Nog niet aangevinkt.</p>
-          </div>
-        </div>
-        <div class="agreement">
           <input type="checkbox" id="akkoord-risico" aria-describedby="akkoord-risico-fout">
           <div>
             <label for="akkoord-risico">Ik installeer en gebruik de module op eigen risico. De maker
               is niet aansprakelijk voor schade aan de airco, de woning of personen, voor zover de
               wet dat toelaat.</label>
             <p class="agreement-error" id="akkoord-risico-fout">Nog niet aangevinkt.</p>
-          </div>
-        </div>
-        <div class="agreement">
-          <input type="checkbox" id="akkoord-hulp" aria-describedby="akkoord-hulp-fout">
-          <div>
-            <label for="akkoord-hulp">Ik weet dat er geen helpdesk is. Ik volg deze pagina en zoek
-              het verder zelf uit.</label>
-            <p class="agreement-error" id="akkoord-hulp-fout">Nog niet aangevinkt.</p>
           </div>
         </div>
       </fieldset>
@@ -471,9 +465,9 @@
       </nav>
     </section>
 
-    <!-- Stap 5: controleren -->
+    <!-- Stap 5: testen -->
     <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
-      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Controleren of het werkt</h1>
+      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Testen</h1>
       <!-- Automatische zelftest nog te bouwen (zie AGENTS.md). -->
 
       <ol class="frames">
