@@ -21,8 +21,9 @@ Onbevestigd, nog na te lopen (stand 2026-12-15):
 - Waarom Apple Home het apparaat "Matter-accessoire" noemt en de schakelaars "Stopcontact".
   Sinds 2026-12-15 hebben de schakelaars een semantic tag (Common Number 0x07, 1 en 2) met
   label "Stil" en "Swing", zoals esp-matter examples/generic_switch. Home Assistant gebruikt
-  zo'n label als naam (HA PR #191976); of Apple Home het doet, is onbevestigd (test: opnieuw
-  koppelen). Werkt het niet, dan is de volgende optie een bridge-opbouw (aggregator plus
+  zo'n label als naam (HA PR #191976). Apple Home doet het NIET: na opnieuw koppelen
+  (2026-12-15, iOS van de maker) nog steeds "Stopcontact" en "Stopcontact 2". Wel toont Apple
+  beide schakelaars als knoppen binnen de airco-tegel; de labels blijven voor HA. Werkt het niet, dan is de volgende optie een bridge-opbouw (aggregator plus
   bridged_node met NodeLabel); die kost drie losse accessoires en een ruimtekeuze per stuk.
   Wel bevestigd: Apple's lijst met ondersteunde Matter-typen (support.apple.com/102135,
   mei 2026) noemt airco's, stopcontacten, schakelaars en thermostaten, maar geen
