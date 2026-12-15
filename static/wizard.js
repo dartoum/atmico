@@ -5,6 +5,7 @@
   const TOTAL = 5;
   const STORAGE_KEY = 'mhi-ac-voorwaarden';
   const AGREEMENT_VERSION = '2';
+  const LANG_KEY = 'open-airco-taal'; // ook in index.html (keuzescherm)
   // Tweetalig: index.html (nl) en en/index.html (en) delen dit script.
   const EN = document.documentElement.lang.startsWith('en');
   const T = EN ? {
@@ -103,6 +104,8 @@
 
   // Taalkeuze houdt de stap vast: #stap-3 in het Nederlands is #stap-3 in het Engels.
   const langSwitch = document.getElementById('lang-switch');
+  // Gekozen taal onthouden; het keuzescherm (/) stuurt je daarna meteen door.
+  try { localStorage.setItem(LANG_KEY, EN ? 'en' : 'nl'); } catch (e) { /* privémodus */ }
   function syncLangSwitch() {
     if (!langSwitch) return;
     const target = new URL(langSwitch.getAttribute('href').split('#')[0], location.href);

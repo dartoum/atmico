@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MHI airco koppelen aan Home Assistant</title>
+  <meta name="description" content="Installeer de airco-module in vijf stappen: voorwaarden, wifi, inbouwen, koppelen en controleren.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="alternate" hreflang="nl" href="./">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="stylesheet" href="../wizard.css">
+  <script type="module" src="../wifi.js"></script>
+  <script src="../wizard.js" defer></script>
+</head>
+<body>
+  <!-- Herbruikbare pictogrammen (decoratief: de tekst ernaast zegt het al) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-laptop" viewBox="0 0 40 40">
+      <rect class="d-body" x="8" y="9" width="24" height="16" rx="2"/>
+      <path class="d-line" d="M4 29h32l-2 3H6z"/>
+    </symbol>
+    <symbol id="icon-module" viewBox="0 0 40 40">
+      <rect class="d-body" x="8" y="10" width="24" height="20" rx="3"/>
+      <circle class="d-signal-fill" cx="26" cy="16" r="2"/>
+      <path class="d-line" d="M14 30v4M18 30v4M22 30v4"/>
+    </symbol>
+    <symbol id="icon-wifi" viewBox="0 0 40 40">
+      <path class="d-line" d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0M16 27a5 5 0 0 1 8 0"/>
+      <circle class="d-ink" cx="20" cy="31" r="2"/>
+    </symbol>
+    <symbol id="icon-ladder" viewBox="0 0 40 40">
+      <path class="d-line" d="M13 5l-4 30M27 5l4 30M12 12h16M11 20h18M10 28h20"/>
+    </symbol>
+    <symbol id="icon-ha" viewBox="0 0 40 40">
+      <path class="d-line" d="M6 20L20 7l14 13M10 17v16h20V17"/>
+      <circle class="d-signal-fill" cx="20" cy="24" r="3"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-row">
+        <p class="product">MHI airco koppelen aan Home Assistant</p>
+        <a class="lang-switch" id="lang-switch" href="../en/" hreflang="en" lang="en">English</a>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <p class="progress-label" id="progress-label">Stap 1 van 5</p>
+        <ol class="progress-track" aria-hidden="true">
+          <li></li><li></li><li></li><li></li><li></li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Start -->
+    <section class="step" id="start" data-step="0" aria-labelledby="start-titel">
+      <h1 class="step-title" id="start-titel" tabindex="-1">Zo bedien je je airco vanuit Home Assistant</h1>
+      <p class="step-intro">Je doorloopt vijf stappen. Reken op een half uur. De afstandsbediening
+        van je airco blijft daarna gewoon werken.</p>
+
+      <h2>Wat je nodig hebt</h2>
+      <ul class="needs">
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De module en de kabel</li>
+        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> Een laptop met Chrome, Edge of Firefox</li>
+        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> De naam en het wachtwoord van je wifi</li>
+        <li><svg aria-hidden="true"><use href="#icon-ladder"/></svg> Een trap, als de airco hoog hangt</li>
+      </ul>
+
+      <h2>De stappen</h2>
+      <ol class="route">
+        <li>Voorwaarden lezen</li>
+        <li>Wifi instellen, op je laptop</li>
+        <li>Inbouwen in de airco</li>
+        <li>Koppelen met Home Assistant</li>
+        <li>Controleren of het werkt</li>
+      </ol>
+
+      <p class="note">Er is geen helpdesk. Bij elke stap staat onder <strong>Lukt het niet?</strong>
+        wat je kunt doen. Twijfel je, haal de module er dan weer uit: je airco werkt dan zoals
+        voorheen.</p>
+
+      <p class="note"><strong>Privacy.</strong> Je wifi-wachtwoord gaat via de kabel rechtstreeks
+        naar de module. De module praat alleen met je eigen Home Assistant. De maker ontvangt niets
+        van je.</p>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-primary" href="#stap-1">Beginnen</a>
+      </nav>
+    </section>
+
+    <!-- Stap 1: voorwaarden -->
+    <section class="step" id="stap-1" data-step="1" aria-labelledby="stap-1-titel">
+      <h1 class="step-title" id="stap-1-titel" tabindex="-1">Voorwaarden</h1>
+      <p class="step-intro">Je sluit zelf iets aan op de print van je airco. Vink elk punt aan
+        als het voor jou klopt.</p>
+
+      <div class="form-error" id="agreements-error" tabindex="-1" role="alert"></div>
+
+      <fieldset class="agreements" id="agreements">
+        <legend>Vink aan wat voor jou klopt</legend>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-ha" aria-describedby="akkoord-ha-fout">
+          <div>
+            <label for="akkoord-ha">Ik gebruik Home Assistant al op mijn thuisnetwerk. Zonder werkt
+              de module niet.</label>
+            <p class="agreement-error" id="akkoord-ha-fout">Nog niet aangevinkt.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-stroom" aria-describedby="akkoord-stroom-fout">
+          <div>
+            <label for="akkoord-stroom">Ik weet welke groep in de meterkast bij de airco hoort, en
+              zet die uit voordat ik de airco openmaak.</label>
+            <p class="agreement-error" id="akkoord-stroom-fout">Nog niet aangevinkt.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-garantie" aria-describedby="akkoord-garantie-fout">
+          <div>
+            <label for="akkoord-garantie">Ik begrijp dat de fabrieksgarantie op mijn airco kan
+              vervallen als ik er iets op aansluit.</label>
+            <p class="agreement-error" id="akkoord-garantie-fout">Nog niet aangevinkt.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-risico" aria-describedby="akkoord-risico-fout">
+          <div>
+            <label for="akkoord-risico">Ik installeer en gebruik de module op eigen risico. De maker
+              is niet aansprakelijk voor schade aan de airco, de woning of personen, voor zover de
+              wet dat toelaat.</label>
+            <p class="agreement-error" id="akkoord-risico-fout">Nog niet aangevinkt.</p>
+          </div>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-hulp" aria-describedby="akkoord-hulp-fout">
+          <div>
+            <label for="akkoord-hulp">Ik weet dat er geen helpdesk is. Ik volg deze pagina en zoek
+              het verder zelf uit.</label>
+            <p class="agreement-error" id="akkoord-hulp-fout">Nog niet aangevinkt.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <details>
+        <summary>Volledige voorwaarden lezen</summary>
+        <div class="details-body">
+        <!-- Concepttekst. Juridisch nog te toetsen (zie AGENTS.md). -->
+        <p><strong>Wat dit is.</strong> Een zelfgebouwde module (ESP32 met open-source software:
+          ESPHome en het component mhi-ac-ctrl-esp32) die via de CNS-aansluiting met je airco
+          praat. Het is geen product van Mitsubishi Heavy Industries of van de maker van de print,
+          en die zijn er niet bij betrokken.</p>
+        <p><strong>Geen helpdesk.</strong> De module is getest op een SRK35ZS-W. Er is geen
+          ondersteuning of helpdesk; deze pagina is de handleiding. Je wettelijke rechten als
+          koper blijven gelden.</p>
+        <p><strong>Jouw verantwoordelijkheid.</strong> Je volgt de stappen op deze pagina, haalt
+          de stroom van de airco af voordat je hem openmaakt, en stopt als iets er anders uitziet
+          dan beschreven. Twijfel je, laat dan een installateur meekijken.</p>
+        <p><strong>Garantie van je airco.</strong> Fabrikanten en installateurs kunnen garantie
+          weigeren als er iets van derden op de airco is aangesloten. Haal je de module eraf, dan
+          is de airco weer zoals hij was; dat garandeert niet dat de garantie blijft.</p>
+        <p><strong>Aansprakelijkheid.</strong> De maker is niet aansprakelijk voor schade door
+          installatie of gebruik, voor zover de wet dat toelaat.</p>
+        <p><strong>Gegevens.</strong> Je wifi-wachtwoord gaat via de USB-kabel rechtstreeks naar de
+          module. De module praat alleen met je eigen Home Assistant op je eigen netwerk en vraagt
+          geregeld aan deze website of er een update is. De maker ontvangt geen gegevens en geen
+          statistieken. Deze website en de updates staan op GitHub. GitHub ziet, zoals elke website, je
+          IP-adres. Je taalkeuze en of je de voorwaarden hebt
+          geaccepteerd, onthoudt alleen je eigen browser.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-secondary" href="#start">Vorige</a>
+        <a class="button button-primary" href="#stap-2" id="agreements-next">Akkoord, verder</a>
+      </nav>
+    </section>
+
+    <!-- Stap 2: wifi instellen (de module is al geflasht door de maker) -->
+    <section class="step" id="stap-2" data-step="2" aria-labelledby="stap-2-titel">
+      <h1 class="step-title" id="stap-2-titel" tabindex="-1">Wifi instellen</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-laptop"/></svg>
+        <p>Deze stap doe je <strong>op je laptop</strong>, in Chrome, Edge of Firefox.</p>
+      </div>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Laptop met een USB-kabel naar de module">
+                <rect class="d-body" x="44" y="28" width="130" height="86" rx="4"/>
+                <rect class="d-shade" x="53" y="37" width="112" height="68" rx="2"/>
+                <path class="d-body" d="M28 114h162l14 20H14z"/>
+                <path class="d-signal" d="M200 124c30 0 26-36 52-36"/>
+                <rect class="d-body" x="252" y="66" width="50" height="44" rx="6"/>
+                <rect class="d-ink" x="247" y="82" width="7" height="12" rx="1"/>
+                <circle class="d-signal-fill" cx="292" cy="77" r="3.5"/>
+              </svg>
+            </div>
+            <figcaption>Sluit de module met de USB-kabel aan op je laptop. Hij hoeft nog niet in de airco.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Lijst van de browser met drie regels; de regel USB JTAG/serial debug unit is gekozen">
+                <g transform="translate(-16 0)">
+                <rect class="d-body" x="30" y="14" width="260" height="156" rx="8"/>
+                <rect class="d-body" x="44" y="30" width="232" height="96" rx="2"/>
+                <path class="d-thin" d="M44 62h232M44 94h232"/>
+                <rect class="d-ink" x="56" y="42" width="110" height="7" rx="3"/>
+                <rect class="d-ink" x="56" y="74" width="84" height="7" rx="3"/>
+                <rect class="d-signal" x="46" y="96" width="228" height="28" rx="2"/>
+                <text class="d-text-small" x="56" y="115">USB JTAG/serial debug unit</text>
+                <rect class="d-body" x="150" y="138" width="56" height="22" rx="11"/>
+                <rect class="d-signal-fill" x="214" y="138" width="62" height="22" rx="11"/>
+                </g>
+                <path class="d-signal" d="M314 110h-22M301 101l-9 9 9 9"/>
+              </svg>
+            </div>
+            <figcaption>Je browser toont een lijst. Kies de regel <strong>USB JTAG/serial debug unit</strong> en klik op <strong>Verbinden</strong>.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <!-- Wifi instellen via Improv Serial (lib/improv-serial), schermen in wifi.js.
+           Zonder JavaScript of zonder Web Serial verschijnt alleen de melding. -->
+      <div class="wifi" id="wifi">
+        <p class="unsupported" id="wifi-unsupported">Deze browser kan de module niet instellen.
+          Open deze pagina op een laptop of computer in Chrome, Edge of Firefox.</p>
+
+        <div class="wifi-start" id="wifi-start" hidden>
+          <button class="button button-primary" type="button" id="wifi-connect">Module zoeken</button>
+        </div>
+
+        <p class="wifi-status" id="wifi-status" role="status" aria-live="polite"></p>
+        <p class="form-error" id="wifi-error" role="alert" tabindex="-1"></p>
+
+        <form class="wifi-form" id="wifi-form" novalidate hidden>
+          <div class="field">
+            <label for="wifi-ssid">Wifi-netwerk</label>
+            <select id="wifi-ssid"></select>
+          </div>
+          <div class="field" id="wifi-other-field" hidden>
+            <label for="wifi-other">Naam van het netwerk</label>
+            <input type="text" id="wifi-other" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="wifi-password">Wachtwoord</label>
+            <input type="password" id="wifi-password" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <label class="field-check"><input type="checkbox" id="wifi-show"> Wachtwoord tonen</label>
+          </div>
+          <div class="wifi-actions">
+            <button class="button button-primary" type="submit" id="wifi-submit">Verbinden</button>
+            <button class="button button-secondary" type="button" id="wifi-rescan">Opnieuw zoeken</button>
+          </div>
+        </form>
+
+        <p class="done" id="wifi-done" tabindex="-1" hidden></p>
+      </div>
+
+      <div class="note">
+        <p><strong>Klaar?</strong> Haal de USB-kabel los en ga naar stap 3. Daarna maakt het niet
+          uit of je verdergaat op je laptop of je telefoon. Op je telefoon open je:
+          <span class="handoff-url" id="handoff-url">deze pagina, stap 3</span></p>
+      </div>
+
+      <details>
+        <summary>Lukt het niet?</summary>
+        <div class="details-body">
+        <p><strong>Er staat geen regel met USB JTAG in de lijst.</strong> Je laptop ziet de module
+          niet. Probeer een andere USB-kabel of een andere poort. Sommige kabels laden alleen op en
+          sturen geen gegevens.</p>
+        <p><strong>De module reageert niet.</strong> Haal de kabel los, wacht tien seconden, steek
+          hem er weer in en klik opnieuw op Module zoeken. Is er nog een ander tabblad met deze
+          pagina open? Sluit dat eerst.</p>
+        <p><strong>Mijn netwerk staat er niet bij.</strong> De module werkt alleen met 2,4 GHz-wifi.
+          Kies <strong>Ander netwerk</strong> en typ de naam, of klik op Opnieuw zoeken.</p>
+        <p><strong>Verbinden lukt niet.</strong> Controleer het wachtwoord; let op hoofdletters.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-secondary" href="#stap-1">Vorige</a>
+        <a class="button button-primary" href="#stap-3">Volgende</a>
+      </nav>
+    </section>
+
+    <!-- Stap 3: inbouwen -->
+    <section class="step" id="stap-3" data-step="3" aria-labelledby="stap-3-titel">
+      <h1 class="step-title" id="stap-3-titel" tabindex="-1">Inbouwen in de airco</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-module"/></svg>
+        <p>Deze stap doe je <strong>bij de airco</strong>. Lees hem eerst helemaal door; neem de pagina mee als je dat handig vindt.</p>
+      </div>
+
+      <div class="callout" role="note">
+        <p><strong>Eerst de stroom eraf.</strong> Werk nooit aan de airco terwijl de groep aan staat.</p>
+      </div>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Meterkast met één groep die uit wordt gezet">
+                <rect class="d-body" x="60" y="20" width="200" height="132" rx="6"/>
+                <rect class="d-body" x="78" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="84" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="108" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="114" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-shade" x="138" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="144" y="86" width="12" height="16" rx="2"/>
+                <rect class="d-signal" x="133" y="47" width="34" height="66" rx="5"/>
+                <rect class="d-body" x="168" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="174" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="198" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="204" y="58" width="12" height="16" rx="2"/>
+                <path class="d-signal" d="M240 60v40M231 90l9 11 9-11"/>
+              </svg>
+            </div>
+            <figcaption>Zet de groep van de airco uit. Reageert de airco niet meer op de afstandsbediening, dan is de stroom eraf.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Binnenunit van de airco met de voorkant omhoog geklapt">
+                <path class="d-shade" d="M44 66h232l-12-42H56z"/>
+                <rect class="d-body" x="30" y="66" width="260" height="62" rx="14"/>
+                <path class="d-thin" d="M48 112h224"/>
+                <path class="d-signal" d="M300 112c16-22 12-52-8-72M283 46l10-7 3 12"/>
+              </svg>
+            </div>
+            <figcaption>Open de voorkant van de binnenunit. Zoek op de print de aansluiting met het opschrift <strong>CNS</strong> (5 pinnen).</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Stekker die recht in de aansluiting gaat, met het nokje in de uitsparing">
+                <rect class="d-body" x="90" y="30" width="140" height="44" rx="3"/>
+                <rect class="d-shade" x="150" y="68" width="20" height="6"/>
+                <rect class="d-ink" x="104" y="44" width="10" height="10"/><rect class="d-ink" x="129" y="44" width="10" height="10"/><rect class="d-ink" x="154" y="44" width="10" height="10"/><rect class="d-ink" x="179" y="44" width="10" height="10"/><rect class="d-ink" x="204" y="44" width="10" height="10"/>
+                <text class="d-text" x="92" y="22">CNS</text>
+                <path class="d-signal" d="M160 102V84M151 93l9-11 9 11"/>
+                <rect class="d-shade" x="95" y="112" width="130" height="34" rx="3"/>
+                <rect class="d-signal-fill" x="150" y="104" width="20" height="9" rx="1"/>
+                <path class="d-thin" d="M109 146v26M134 146v26M160 146v26M185 146v26M210 146v26"/>
+                <path class="d-ok" d="M262 44l12 12 24-28"/>
+              </svg>
+            </div>
+            <figcaption>Steek de stekker recht in de aansluiting, met het nokje in de uitsparing. Hij past maar op één manier.</figcaption>
+          </figure>
+        </li>
+        <li class="frame is-wrong is-unnumbered">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Stekker verkeerd om, met een rood kruis">
+                <rect class="d-body" x="90" y="30" width="140" height="44" rx="3"/>
+                <rect class="d-shade" x="150" y="68" width="20" height="6"/>
+                <rect class="d-ink" x="104" y="44" width="10" height="10"/><rect class="d-ink" x="129" y="44" width="10" height="10"/><rect class="d-ink" x="154" y="44" width="10" height="10"/><rect class="d-ink" x="179" y="44" width="10" height="10"/><rect class="d-ink" x="204" y="44" width="10" height="10"/>
+                <rect class="d-shade" x="95" y="100" width="130" height="34" rx="3"/>
+                <rect class="d-ink" x="150" y="134" width="20" height="9" rx="1"/>
+                <path class="d-thin" d="M109 143v29M134 143v29M185 143v29M210 143v29"/>
+                <path class="d-danger" d="M258 30l40 40M298 30l-40 40"/>
+              </svg>
+            </div>
+            <figcaption><strong>Niet zo.</strong> Nooit andersom en nooit met kracht. Gaat het zwaar, kijk dan opnieuw naar het nokje.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Meterkast met de groep weer aan">
+                <rect class="d-body" x="60" y="20" width="200" height="132" rx="6"/>
+                <rect class="d-body" x="78" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="84" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="108" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="114" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="138" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="144" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-signal" x="133" y="47" width="34" height="66" rx="5"/>
+                <rect class="d-body" x="168" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="174" y="58" width="12" height="16" rx="2"/>
+                <rect class="d-body" x="198" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="204" y="58" width="12" height="16" rx="2"/>
+                <path class="d-signal" d="M240 100V60M231 70l9-11 9 11"/>
+              </svg>
+            </div>
+            <figcaption>Leg de kabel zo dat hij nergens bekneld raakt. Sluit de voorkant en zet de groep weer aan.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note">Het lampje op de module knippert langzaam tot Home Assistant verbonden is
+        (stap 4). De tekeningen zijn schematisch: jouw airco kan er anders uitzien.</p>
+
+      <details>
+        <summary>Lukt het niet?</summary>
+        <div class="details-body">
+        <p><strong>Ik vind de CNS-aansluiting niet.</strong> Stop hier en sluit de airco weer. Haal
+          geen andere stekkers los.</p>
+        <p><strong>De stekker past niet.</strong> Draai hem niet om en duw niet harder. Stop hier en
+          sluit de airco weer.</p>
+        <p><strong>Het lampje blijft uit.</strong> De module krijgt geen stroom. Zet de groep uit
+          en controleer of de stekker helemaal in de CNS-aansluiting zit.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-secondary" href="#stap-2">Vorige</a>
+        <a class="button button-primary" href="#stap-4">Volgende</a>
+      </nav>
+    </section>
+
+    <!-- Stap 4: koppelen -->
+    <section class="step" id="stap-4" data-step="4" aria-labelledby="stap-4-titel">
+      <h1 class="step-title" id="stap-4-titel" tabindex="-1">Koppelen met Home Assistant</h1>
+
+      <div class="device">
+        <svg aria-hidden="true"><use href="#icon-ha"/></svg>
+        <p>Deze stap doe je <strong>in Home Assistant</strong>, op je telefoon of laptop.</p>
+      </div>
+
+      <!-- Nog te controleren bij de pilot: exacte teksten in HA en of HA de api-sleutel
+           zelf instelt zonder handeling van de gebruiker. -->
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Home Assistant met een ontdekt apparaat MHI airco en een knop om toe te voegen">
+                <rect class="d-body" x="40" y="18" width="240" height="136" rx="8"/>
+                <path class="d-thin" d="M40 42h240"/>
+                <rect class="d-shade" x="62" y="58" width="196" height="76" rx="6"/>
+                <rect class="d-signal" x="62" y="58" width="196" height="76" rx="6"/>
+                <text class="d-text" x="78" y="88">MHI airco</text>
+                <rect class="d-signal-fill" x="186" y="102" width="58" height="22" rx="4"/>
+                <path class="d-on-signal" d="M215 106v14M208 113h14"/>
+              </svg>
+            </div>
+            <figcaption>Ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>. Bij <strong>Ontdekt</strong> staat <strong>MHI airco</strong>. Klik op <strong>Toevoegen</strong>.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Plattegrond met één ruimte gemarkeerd">
+                <rect class="d-body" x="60" y="24" width="200" height="122" rx="4"/>
+                <path class="d-line" d="M160 24v122M60 86h200"/>
+                <rect class="d-signal" x="166" y="30" width="88" height="50" rx="3"/>
+                <rect class="d-body" x="186" y="48" width="48" height="14" rx="5"/>
+              </svg>
+            </div>
+            <figcaption>Kies de ruimte waar de airco hangt.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note">Na het koppelen staat <strong>Actieve modus</strong> aan. Valt Home Assistant
+        langer dan een kwartier weg, dan gaat die vanzelf uit en neemt de airco het weer over.</p>
+
+      <details>
+        <summary>Lukt het niet?</summary>
+        <div class="details-body">
+        <p><strong>MHI airco staat niet bij Ontdekt.</strong> Controleer dat Home Assistant en de
+          module op hetzelfde wifi-netwerk zitten, en wacht een paar minuten. Is de wifi bij de
+          airco zwak, dan vindt Home Assistant de module niet; een access point dichter bij de airco
+          helpt.</p>
+        <p><strong>Home Assistant vraagt om een sleutel.</strong> Dat hoort niet te gebeuren. Meld
+          het op <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-secondary" href="#stap-3">Vorige</a>
+        <a class="button button-primary" href="#stap-5">Volgende</a>
+      </nav>
+    </section>
+
+    <!-- Stap 5: controleren -->
+    <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
+      <h1 class="step-title" id="stap-5-titel" tabindex="-1">Controleren of het werkt</h1>
+      <!-- Automatische zelftest nog te bouwen (zie AGENTS.md). -->
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Airco met een display dat een graad hoger gaat">
+                <rect class="d-body" x="30" y="34" width="260" height="66" rx="14"/>
+                <rect class="d-shade" x="196" y="50" width="64" height="30" rx="3"/>
+                <text class="d-text-signal" x="210" y="71">22°</text>
+                <path class="d-signal" d="M276 76V52M268 61l8-10 8 10"/>
+                <path class="d-thin" d="M70 118c10 8 20-8 30 0s20 8 30 0M120 134c10 8 20-8 30 0s20 8 30 0M170 118c10 8 20-8 30 0s20 8 30 0"/>
+              </svg>
+            </div>
+            <figcaption>Zet de airco aan vanuit Home Assistant en zet de temperatuur een graad hoger. Binnen een paar seconden toont de airco de nieuwe stand.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="done">Werkt dat? Dan ben je klaar. Je airco staat in Home Assistant.</p>
+
+      <details>
+        <summary>Lukt het niet?</summary>
+        <div class="details-body">
+        <p><strong>Home Assistant toont de airco, maar hij reageert niet.</strong> Kijk bij de module
+          naar <strong>Frame-fouten</strong>. Loopt dat getal snel op, of verandert de temperatuur
+          niet op de airco, haal de module er dan weer uit en meld het op
+          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+      </div>
+      </details>
+
+      <nav class="step-nav" aria-label="Stappen">
+        <a class="button button-secondary" href="#stap-4">Vorige</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Open-source: <a href="https://github.com/dartoum/open-airco">broncode op GitHub</a>,
+        gebouwd met <a href="https://esphome.io">ESPHome</a> en
+        <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>.
+        Niet gelieerd aan Mitsubishi Heavy Industries.</p>
+    </div>
+  </footer>
+</body>
+</html>

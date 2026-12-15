@@ -175,8 +175,13 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   wachtwoord → `provision`; foutcodes `UNABLE_TO_CONNECT`/`TIMEOUT` krijgen eigen tekst.
   SSID's alleen via `textContent` (XSS). Bij updaten van de SDK: zelfde `npm pack`, imports
   opnieuw van `.js` voorzien.
-- Talen (2026-12-15, maker verwacht Engelstalige kopers): `index.html` (nl) en
-  `en/index.html` (en), delen css/js. Scripts kiezen tekst op `<html lang>`. Taalkeuze rechts
+- Talen (2026-12-15, maker verwacht Engelstalige kopers): `nl/index.html` en
+  `en/index.html`, delen css/js. `index.html` is een taalkeuzescherm (wens maker: eerst de
+  taal kiezen). W3C i18n en NN/g raden een verplicht keuzescherm af en adviseren de taal van
+  de browser als standaard; compromis: één keer kiezen, de browsertaal staat bovenaan als
+  primaire knop, keuze in localStorage (`open-airco-taal`), daarna stuurt `/` meteen door
+  met de stap uit de URL (`/#stap-3` → `/nl/#stap-3`). De wizard slaat de taal ook op bij
+  openen, dus de taalwissel rechtsboven telt als nieuwe keuze. Scripts kiezen tekst op `<html lang>`. Taalkeuze rechts
   in de kop als link in de eigen taal ("English"/"Nederlands", geen vlag), houdt `#stap-N`
   vast; `hreflang`-links in de head. Elke tekstwijziging in beide bestanden doen.
   Entiteitnamen in HA blijven Nederlands (firmware); de Engelse pagina noemt ze met
