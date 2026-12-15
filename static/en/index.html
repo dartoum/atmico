@@ -15,28 +15,31 @@
   <script src="../wizard.js" defer></script>
 </head>
 <body>
-  <!-- Reusable icons (decorative: the text next to them says it) -->
+  <!-- Reusable Lucide icons (ISC, lucide.dev; decorative: the text next to them says it) -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="icon-laptop" viewBox="0 0 40 40">
-      <rect class="d-body" x="8" y="9" width="24" height="16" rx="2"/>
-      <path class="d-line" d="M4 29h32l-2 3H6z"/>
+    <symbol id="icon-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/>
+      <path d="M20.054 15.987H3.946"/>
     </symbol>
-    <symbol id="icon-module" viewBox="0 0 40 40">
-      <rect class="d-body" x="8" y="10" width="24" height="20" rx="3"/>
-      <circle class="d-signal-fill" cx="26" cy="16" r="2"/>
-      <path class="d-line" d="M14 30v4M18 30v4M22 30v4"/>
+    <symbol id="icon-module" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/>
+      <path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/>
+      <path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/>
+      <path d="M7 20v2"/><path d="M7 2v2"/>
+      <rect x="4" y="4" width="16" height="16" rx="2"/>
+      <rect x="8" y="8" width="8" height="8" rx="1"/>
     </symbol>
-    <symbol id="icon-cable" viewBox="0 0 40 40">
-      <rect class="d-body" x="14" y="6" width="12" height="12" rx="2"/>
-      <path class="d-line" d="M17 6V3M23 6V3M20 18v6c0 6-4 9-10 9"/>
+    <symbol id="icon-cable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/>
+      <path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/>
+      <path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/>
     </symbol>
-    <symbol id="icon-wifi" viewBox="0 0 40 40">
-      <path class="d-line" d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0M16 27a5 5 0 0 1 8 0"/>
-      <circle class="d-ink" cx="20" cy="31" r="2"/>
+    <symbol id="icon-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>
     </symbol>
-    <symbol id="icon-ha" viewBox="0 0 40 40">
-      <path class="d-line" d="M6 20L20 7l14 13M10 17v16h20V17"/>
-      <circle class="d-signal-fill" cx="20" cy="24" r="3"/>
+    <symbol id="icon-ha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
     </symbol>
   </svg>
 
@@ -186,14 +189,23 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Laptop with a USB cable to the module">
-                <rect class="d-body" x="44" y="28" width="130" height="86" rx="4"/>
-                <rect class="d-shade" x="53" y="37" width="112" height="68" rx="2"/>
-                <path class="d-body" d="M28 114h162l14 20H14z"/>
-                <path class="d-signal" d="M200 124c30 0 26-36 52-36"/>
-                <rect class="d-body" x="252" y="66" width="50" height="44" rx="6"/>
-                <rect class="d-ink" x="247" y="82" width="7" height="12" rx="1"/>
-                <circle class="d-signal-fill" cx="292" cy="77" r="3.5"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Laptop with a USB-C cable to the module">
+                <ellipse class="d-soft" cx="112" cy="150" rx="88" ry="8"/>
+                <ellipse class="d-soft" cx="294" cy="134" rx="40" ry="7"/>
+                <rect class="d-body" x="48" y="34" width="128" height="84" rx="6"/>
+                <rect class="d-soft" x="56" y="42" width="112" height="68" rx="3"/>
+                <circle class="d-muted-fill" cx="112" cy="38" r="1.5"/>
+                <path class="d-body" d="M36 118h152l10 22a4 4 0 0 1-3.7 5.5H29.7A4 4 0 0 1 26 140z"/>
+                <path class="d-muted" d="M96 123h32"/>
+                <rect class="d-soft" x="92" y="130" width="40" height="9" rx="2"/>
+                <rect class="d-ink" x="190" y="130" width="6" height="4" rx="1"/>
+                <path class="d-signal" d="M196 132c24 0 22-36 52-36"/>
+                <rect class="d-signal-soft" x="248" y="90" width="14" height="12" rx="2"/>
+                <rect class="d-body" x="262" y="68" width="64" height="56" rx="8"/>
+                <rect class="d-soft" x="270" y="76" width="48" height="40" rx="4"/>
+                <circle class="d-signal-fill" cx="308" cy="85" r="3.5"/>
+                <path class="d-muted" d="M276 85h18M276 93h24M276 101h14"/>
+                <path class="d-muted" d="M326 91h12M326 96h14M326 101h12"/>
               </svg>
             </div>
             <figcaption>Connect the module to your laptop with the USB cable. It does not need to be in the air conditioner yet.</figcaption>
@@ -202,19 +214,22 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 180" role="img" aria-label="Browser list with three lines; the line USB JTAG/serial debug unit is selected">
-                <g transform="translate(-16 0)">
-                <rect class="d-body" x="30" y="14" width="260" height="156" rx="8"/>
-                <rect class="d-body" x="44" y="30" width="232" height="96" rx="2"/>
-                <path class="d-thin" d="M44 62h232M44 94h232"/>
-                <rect class="d-ink" x="56" y="42" width="110" height="7" rx="3"/>
-                <rect class="d-ink" x="56" y="74" width="84" height="7" rx="3"/>
-                <rect class="d-signal" x="46" y="96" width="228" height="28" rx="2"/>
-                <text class="d-text-small" x="56" y="115">USB JTAG/serial debug unit</text>
-                <rect class="d-body" x="150" y="138" width="56" height="22" rx="11"/>
-                <rect class="d-signal-fill" x="214" y="138" width="62" height="22" rx="11"/>
-                </g>
-                <path class="d-signal" d="M314 110h-22M301 101l-9 9 9 9"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Browser dialog with USB JTAG/serial debug unit selected and Connect button">
+                <rect class="d-soft" x="50" y="22" width="248" height="154" rx="10"/>
+                <rect class="d-body" x="46" y="18" width="248" height="154" rx="10"/>
+                <rect class="d-soft" x="62" y="30" width="96" height="8" rx="4"/>
+                <path class="d-muted" d="M46 48h248"/>
+                <rect class="d-body" x="60" y="58" width="220" height="72" rx="6"/>
+                <rect class="d-soft" x="72" y="69" width="92" height="7" rx="3.5"/>
+                <path class="d-muted" d="M60 88h220"/>
+                <rect class="d-signal-soft" x="63" y="92" width="214" height="34" rx="4"/>
+                <circle class="d-signal-fill" cx="76" cy="109" r="3.5"/>
+                <text class="d-text-small" x="87" y="113">USB JTAG/serial debug unit</text>
+                <rect class="d-body" x="158" y="140" width="54" height="22" rx="5"/>
+                <rect class="d-soft" x="169" y="148" width="32" height="5" rx="2.5"/>
+                <rect class="d-signal-fill" x="220" y="140" width="60" height="22" rx="5"/>
+                <path class="d-on-signal" d="M234 151h32"/>
+                <path class="d-signal" d="M324 109h-22M310 101l-8 8 8 8"/>
               </svg>
             </div>
             <figcaption>Click <strong>Find module</strong> below. Your browser will show a list: choose <strong>USB JTAG/serial debug unit</strong> and click <strong>Connect</strong>.</figcaption>
@@ -305,15 +320,37 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Fuse box with one circuit breaker being switched off">
-                <rect class="d-body" x="60" y="20" width="200" height="132" rx="6"/>
-                <rect class="d-body" x="78" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="84" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-body" x="108" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="114" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-shade" x="138" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="144" y="86" width="12" height="16" rx="2"/>
-                <rect class="d-signal" x="133" y="47" width="34" height="66" rx="5"/>
-                <rect class="d-body" x="168" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="174" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-body" x="198" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="204" y="58" width="12" height="16" rx="2"/>
-                <path class="d-signal" d="M240 60v40M231 90l9 11 9-11"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Fuse box with one circuit breaker switched down (off)">
+                <rect class="d-soft" x="62" y="24" width="212" height="142" rx="10"/>
+                <rect class="d-body" x="58" y="20" width="212" height="142" rx="10"/>
+                <rect class="d-soft" x="72" y="48" width="184" height="86" rx="4"/>
+                <g>
+                  <rect class="d-body" x="78" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="85" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="92" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="114" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="121" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="128" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-signal-soft" x="146" y="48" width="36" height="86" rx="6"/>
+                  <rect class="d-body" x="150" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-signal-fill" x="157" y="96" width="14" height="18" rx="2"/>
+                  <text class="d-text-muted" x="160" y="72">0</text>
+                </g>
+                <g>
+                  <rect class="d-body" x="186" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="193" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="200" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="222" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="229" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="236" cy="116" r="2.5"/>
+                </g>
+                <path class="d-signal" d="M298 66v56M288 112l10 10 10-10"/>
               </svg>
             </div>
             <figcaption>Switch off the circuit breaker of the air conditioner. If the unit no longer responds to the remote control, the power is off.</figcaption>
@@ -322,11 +359,22 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Indoor unit with the front panel lifted up">
-                <path class="d-shade" d="M44 66h232l-12-42H56z"/>
-                <rect class="d-body" x="30" y="66" width="260" height="62" rx="14"/>
-                <path class="d-thin" d="M48 112h224"/>
-                <path class="d-signal" d="M300 112c16-22 12-52-8-72M283 46l10-7 3 12"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit with the front panel lifted and a close-up of the CNS connector on the circuit board">
+                <rect class="d-body" x="24" y="78" width="212" height="62" rx="12"/>
+                <path class="d-muted" d="M40 122h180M46 130h168"/>
+                <path class="d-shade" d="M36 78h188l-14-44H50z"/>
+                <path class="d-signal" d="M34 114c-14-18-12-46 6-64M30 48l11-2-2 11"/>
+                <rect class="d-signal-soft" x="176" y="88" width="44" height="28" rx="4"/>
+                <path class="d-dash" d="M220 96l34-26M220 112l34 14"/>
+                <circle class="d-body" cx="296" cy="96" r="46"/>
+                <rect class="d-soft" x="266" y="76" width="60" height="44" rx="4"/>
+                <text class="d-text-signal" x="281" y="71">CNS</text>
+                <rect class="d-body" x="272" y="86" width="48" height="22" rx="2"/>
+                <rect class="d-ink" x="278" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="286" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="294" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="302" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="310" y="94" width="4" height="6"/>
               </svg>
             </div>
             <figcaption>Open the front of the indoor unit. On the circuit board, find the connector labelled <strong>CNS</strong> (5 pins).</figcaption>
@@ -335,16 +383,22 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 180" role="img" aria-label="Plug going straight into the connector, with the tab in the notch">
-                <rect class="d-body" x="90" y="30" width="140" height="44" rx="3"/>
-                <rect class="d-shade" x="150" y="68" width="20" height="6"/>
-                <rect class="d-ink" x="104" y="44" width="10" height="10"/><rect class="d-ink" x="129" y="44" width="10" height="10"/><rect class="d-ink" x="154" y="44" width="10" height="10"/><rect class="d-ink" x="179" y="44" width="10" height="10"/><rect class="d-ink" x="204" y="44" width="10" height="10"/>
-                <text class="d-text" x="92" y="22">CNS</text>
-                <path class="d-signal" d="M160 102V84M151 93l9-11 9 11"/>
-                <rect class="d-shade" x="95" y="112" width="130" height="34" rx="3"/>
-                <rect class="d-signal-fill" x="150" y="104" width="20" height="9" rx="1"/>
-                <path class="d-thin" d="M109 146v26M134 146v26M160 146v26M185 146v26M210 146v26"/>
-                <path class="d-ok" d="M262 44l12 12 24-28"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="5-pin plug going straight into the CNS connector, with the tab aligned with the notch">
+                <rect class="d-soft" x="62" y="20" width="184" height="60" rx="6"/>
+                <text class="d-text" x="72" y="38">CNS</text>
+                <path class="d-body" d="M84 42h140v34h-58v-6h-24v6H84z"/>
+                <rect class="d-ink" x="98" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="124" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="150" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="176" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="202" y="53" width="8" height="10" rx="1"/>
+                <path class="d-dash" d="M154 78v30"/>
+                <path class="d-signal" d="M154 106V86M146 94l8-8 8 8"/>
+                <rect class="d-shade" x="90" y="118" width="128" height="32" rx="4"/>
+                <rect class="d-signal-fill" x="142" y="110" width="24" height="9" rx="1.5"/>
+                <path class="d-thin" d="M102 150v26M128 150v26M154 150v26M180 150v26M206 150v26"/>
+                <circle class="d-ok-soft" cx="304" cy="96" r="24"/>
+                <path class="d-ok" d="M293 96l8 8 15-16"/>
               </svg>
             </div>
             <figcaption>Push the plug straight into the connector, with the tab in the notch. It only fits one way.</figcaption>
@@ -353,14 +407,20 @@
         <li class="frame is-wrong is-unnumbered">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 180" role="img" aria-label="Plug the wrong way round, with a red cross">
-                <rect class="d-body" x="90" y="30" width="140" height="44" rx="3"/>
-                <rect class="d-shade" x="150" y="68" width="20" height="6"/>
-                <rect class="d-ink" x="104" y="44" width="10" height="10"/><rect class="d-ink" x="129" y="44" width="10" height="10"/><rect class="d-ink" x="154" y="44" width="10" height="10"/><rect class="d-ink" x="179" y="44" width="10" height="10"/><rect class="d-ink" x="204" y="44" width="10" height="10"/>
-                <rect class="d-shade" x="95" y="100" width="130" height="34" rx="3"/>
-                <rect class="d-ink" x="150" y="134" width="20" height="9" rx="1"/>
-                <path class="d-thin" d="M109 143v29M134 143v29M185 143v29M210 143v29"/>
-                <path class="d-danger" d="M258 30l40 40M298 30l-40 40"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="5-pin plug the wrong way round with the tab on the wrong side, with a red cross">
+                <rect class="d-soft" x="62" y="20" width="184" height="60" rx="6"/>
+                <text class="d-text" x="72" y="38">CNS</text>
+                <path class="d-body" d="M84 42h140v34h-58v-6h-24v6H84z"/>
+                <rect class="d-ink" x="98" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="124" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="150" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="176" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="202" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-shade" x="90" y="108" width="128" height="32" rx="4"/>
+                <rect class="d-ink" x="142" y="140" width="24" height="9" rx="1.5"/>
+                <path class="d-thin" d="M102 140v34M128 140v34M154 149v25M180 140v34M206 140v34"/>
+                <circle class="d-danger-soft" cx="304" cy="96" r="24"/>
+                <path class="d-danger" d="M294 86l20 20M314 86l-20 20"/>
               </svg>
             </div>
             <figcaption><strong>Not like this.</strong> Never the other way round and never with force. If it is hard to push, look at the tab again.</figcaption>
@@ -369,15 +429,37 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Fuse box with the circuit breaker on again">
-                <rect class="d-body" x="60" y="20" width="200" height="132" rx="6"/>
-                <rect class="d-body" x="78" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="84" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-body" x="108" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="114" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-body" x="138" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="144" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-signal" x="133" y="47" width="34" height="66" rx="5"/>
-                <rect class="d-body" x="168" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="174" y="58" width="12" height="16" rx="2"/>
-                <rect class="d-body" x="198" y="52" width="24" height="56" rx="3"/><rect class="d-ink" x="204" y="58" width="12" height="16" rx="2"/>
-                <path class="d-signal" d="M240 100V60M231 70l9-11 9 11"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Fuse box with the circuit breaker switched back up (on)">
+                <rect class="d-soft" x="62" y="24" width="212" height="142" rx="10"/>
+                <rect class="d-body" x="58" y="20" width="212" height="142" rx="10"/>
+                <rect class="d-soft" x="72" y="48" width="184" height="86" rx="4"/>
+                <g>
+                  <rect class="d-body" x="78" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="85" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="92" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="114" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="121" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="128" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-signal-soft" x="146" y="48" width="36" height="86" rx="6"/>
+                  <rect class="d-body" x="150" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-signal-fill" x="157" y="66" width="14" height="18" rx="2"/>
+                  <text class="d-text-muted" x="162" y="114">1</text>
+                </g>
+                <g>
+                  <rect class="d-body" x="186" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="193" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="200" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="222" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="229" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="236" cy="116" r="2.5"/>
+                </g>
+                <path class="d-signal" d="M298 122V66M288 76l10-10 10 10"/>
               </svg>
             </div>
             <figcaption>Route the cable so it is not pinched anywhere. Close the front and switch the circuit breaker back on.</figcaption>
@@ -424,14 +506,22 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Home Assistant with a discovered device MHI airco and a button to add it">
-                <rect class="d-body" x="40" y="18" width="240" height="136" rx="8"/>
-                <path class="d-thin" d="M40 42h240"/>
-                <rect class="d-shade" x="62" y="58" width="196" height="76" rx="6"/>
-                <rect class="d-signal" x="62" y="58" width="196" height="76" rx="6"/>
-                <text class="d-text" x="78" y="88">MHI airco</text>
-                <rect class="d-signal-fill" x="186" y="102" width="58" height="22" rx="4"/>
-                <path class="d-on-signal" d="M215 106v14M208 113h14"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant with a discovered device MHI airco and a button to add it">
+                <rect class="d-soft" x="48" y="22" width="268" height="148" rx="10"/>
+                <rect class="d-body" x="44" y="18" width="268" height="148" rx="10"/>
+                <path class="d-soft" d="M46 28a8 8 0 0 1 8-8h42v144H54a8 8 0 0 1-8-8z"/>
+                <path class="d-muted" d="M96 18v148"/>
+                <rect class="d-muted-fill" x="56" y="34" width="28" height="5" rx="2.5"/>
+                <rect class="d-muted-fill" x="56" y="48" width="22" height="5" rx="2.5"/>
+                <rect class="d-muted-fill" x="56" y="62" width="26" height="5" rx="2.5"/>
+                <rect class="d-soft" x="114" y="34" width="76" height="8" rx="4"/>
+                <rect class="d-signal-soft" x="114" y="56" width="178" height="88" rx="8"/>
+                <circle class="d-body" cx="138" cy="84" r="12"/>
+                <path class="d-thin" d="M132 85l6-5 6 5M134 84v6h8v-6"/>
+                <text class="d-text" x="158" y="83">MHI airco</text>
+                <rect class="d-soft" x="158" y="90" width="72" height="6" rx="3"/>
+                <rect class="d-signal-fill" x="218" y="110" width="60" height="22" rx="5"/>
+                <path class="d-on-signal" d="M248 115v12M242 121h12"/>
               </svg>
             </div>
             <figcaption>Go to <strong>Settings → Devices &amp; services</strong>. Under <strong>Discovered</strong> you will see <strong>MHI airco</strong>. Click <strong>Add</strong>.</figcaption>
@@ -440,11 +530,14 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Floor plan with one room highlighted">
-                <rect class="d-body" x="60" y="24" width="200" height="122" rx="4"/>
-                <path class="d-line" d="M160 24v122M60 86h200"/>
-                <rect class="d-signal" x="166" y="30" width="88" height="50" rx="3"/>
-                <rect class="d-body" x="186" y="48" width="48" height="14" rx="5"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Floor plan with one room highlighted for the air conditioner">
+                <rect class="d-soft" x="68" y="28" width="228" height="136" rx="6"/>
+                <rect class="d-body" x="64" y="24" width="228" height="136" rx="6"/>
+                <path class="d-line" d="M174 24v46M174 96v64M64 96h78M164 96h128"/>
+                <rect class="d-signal-soft" x="180" y="30" width="106" height="60" rx="4"/>
+                <rect class="d-body" x="206" y="36" width="54" height="16" rx="4"/>
+                <path class="d-muted" d="M214 48h38"/>
+                <path class="d-signal" d="M222 60v10M233 60v14M244 60v10"/>
               </svg>
             </div>
             <figcaption>Choose the area where the air conditioner is located.</figcaption>
@@ -483,12 +576,19 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Air conditioner with a display going up one degree">
-                <rect class="d-body" x="30" y="34" width="260" height="66" rx="14"/>
-                <rect class="d-shade" x="196" y="50" width="64" height="30" rx="3"/>
-                <text class="d-text-signal" x="210" y="71">22°</text>
-                <path class="d-signal" d="M276 76V52M268 61l8-10 8 10"/>
-                <path class="d-thin" d="M70 118c10 8 20-8 30 0s20 8 30 0M120 134c10 8 20-8 30 0s20 8 30 0M170 118c10 8 20-8 30 0s20 8 30 0"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit responding next to a Home Assistant card raising the temperature by one degree">
+                <rect class="d-body" x="26" y="46" width="184" height="56" rx="12"/>
+                <path class="d-muted" d="M42 86h152"/>
+                <path class="d-shade" d="M44 92h148l-6 10H50z"/>
+                <circle class="d-signal-fill" cx="190" cy="68" r="3"/>
+                <path class="d-signal" d="M216 56a12 12 0 0 1 0 16M223 50a20 20 0 0 1 0 28"/>
+                <path class="d-muted" d="M68 118c8 6 16-6 24 0s16 6 24 0M116 134c8 6 16-6 24 0s16 6 24 0"/>
+                <rect class="d-soft" x="252" y="38" width="84" height="114" rx="10"/>
+                <rect class="d-body" x="248" y="34" width="84" height="114" rx="10"/>
+                <circle class="d-signal-soft" cx="290" cy="78" r="24"/>
+                <text class="d-text-signal" x="278" y="83">22°</text>
+                <rect class="d-signal-fill" x="272" y="114" width="36" height="20" rx="5"/>
+                <path class="d-on-signal" d="M290 128v-8M285 123l5-5 5 5"/>
               </svg>
             </div>
             <figcaption>Turn the air conditioner on from Home Assistant and raise the temperature by one degree. Within a few seconds the unit beeps or opens its flap, and Home Assistant shows the new temperature.</figcaption>

@@ -27,8 +27,8 @@
   --drawing-stroke: var(--color-foreground);
   --drawing-fill: var(--color-card);
   --drawing-shade: var(--color-muted);
-  --drawing-stroke-width: 2;
-  --drawing-max-height: 14rem;
+  --drawing-stroke-width: 1.75;
+  --drawing-max-height: 13.5rem;
 
   /* Typografie: systeemletter, bewust; geen webfont (privacy, offline, snel op de trap) */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -239,7 +239,7 @@ h2 {
   color: var(--color-muted-foreground);
 }
 .device strong { color: var(--color-foreground); font-weight: var(--weight-medium); }
-.device svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.device svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--color-muted-foreground); }
 .device p { margin: 0; }
 
 /* Kaart (frame, wifi, details, voorwaarden): één vorm */
@@ -302,19 +302,27 @@ h2 {
 
 /* Tekeningen: kleuren via tokens zodat licht en donker kloppen */
 .d-line { fill: none; stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
-.d-thin { fill: none; stroke: var(--drawing-stroke); stroke-width: 1.25; stroke-linecap: round; }
-.d-body { fill: var(--drawing-fill); stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linejoin: round; }
-.d-shade { fill: var(--drawing-shade); stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linejoin: round; }
+.d-thin { fill: none; stroke: var(--drawing-stroke); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-muted { fill: none; stroke: var(--color-muted-foreground); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-soft { fill: var(--color-muted); stroke: none; }
+.d-body { fill: var(--drawing-fill); stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
+.d-shade { fill: var(--drawing-shade); stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
 .d-ink { fill: var(--drawing-stroke); }
-.d-signal { fill: none; stroke: var(--color-highlight); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.d-muted-fill { fill: var(--color-muted-foreground); }
+.d-signal { fill: none; stroke: var(--color-highlight); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-signal-soft { fill: color-mix(in oklch, var(--color-highlight) 12%, transparent); stroke: var(--color-highlight); stroke-width: 1.75; stroke-linejoin: round; }
 .d-signal-fill { fill: var(--color-highlight); }
-.d-danger { fill: none; stroke: var(--color-destructive); stroke-width: 4; stroke-linecap: round; }
-.d-ok { fill: none; stroke: var(--color-success); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.d-on-signal { fill: none; stroke: var(--color-highlight-ink); stroke-width: 2.5; stroke-linecap: round; }
+.d-dash { fill: none; stroke: var(--color-highlight); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linecap: round; }
+.d-danger { fill: none; stroke: var(--color-destructive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.d-danger-soft { fill: var(--color-destructive-soft); stroke: var(--color-destructive); stroke-width: 1.75; }
+.d-ok { fill: none; stroke: var(--color-success); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.d-ok-soft { fill: color-mix(in oklch, var(--color-success) 14%, transparent); stroke: var(--color-success); stroke-width: 1.75; }
+.d-on-signal { fill: none; stroke: var(--color-highlight-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.d-text { fill: var(--drawing-stroke); font: var(--weight-strong) 15px var(--font-body); }
-.d-text-small { fill: var(--drawing-stroke); font: var(--weight-medium) 13px var(--font-body); }
-.d-text-signal { fill: var(--color-highlight); font: var(--weight-strong) 15px var(--font-body); }
+.d-text { fill: var(--drawing-stroke); font: var(--weight-strong) 13px var(--font-body); }
+.d-text-small { fill: var(--drawing-stroke); font: var(--weight-medium) 11.5px var(--font-body); }
+.d-text-muted { fill: var(--color-muted-foreground); font: var(--weight-medium) 10.5px var(--font-body); }
+.d-text-signal { fill: var(--color-highlight); font: var(--weight-strong) 14px var(--font-body); }
 
 /* Meldingen (shadcn Alert: rand, geen vlak in de hoofdkleur) */
 .callout, .note {
@@ -358,7 +366,7 @@ h2 {
   padding: var(--space-3) 0;
   border-bottom: var(--border) solid var(--color-border);
 }
-.needs svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.needs svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-muted-foreground); }
 
 .route {
   padding-left: var(--space-5);
