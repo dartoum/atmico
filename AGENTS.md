@@ -43,10 +43,18 @@ met persoonlijke extra's (zoals regelen op een externe thermostaat).
 
 ## Doel
 Iemand met Home Assistant krijgt een kant-en-klare dongle (met behuizing en kabel).
-OPEN (2026-12-15): de wizard hieronder ging uit van zelf flashen. Nu flasht de maker; de
-wizard moet herzien worden (alleen wifi instellen en inbouwen). Hoe de klant wifi instelt
-zonder te flashen (improv_serial via USB, esp32_improv via bluetooth, of de hotspot) is nog
-niet gekozen. Oude opzet:
+Besluit 2026-12-15: de maker soldeert, flasht en test elk dongle vóór verzending (de test
+vraagt firmware op het bordje). De klant flasht niet: de wizard stelt alleen wifi in via
+ESP Web Tools, dat een al geflasht bordje via Improv herkent en "Connect to Wi-Fi" aanbiedt
+zonder herinstallatie (esphome.github.io/esp-web-tools; knopteksten uit
+src/install-dialog.ts, v10.5.2). Het manifest van esphome/build-action zet
+`home_assistant_domain: esphome`. Updates gaan daarna via de update-entiteit in HA.
+Waarom het eerst anders was: het ESPHome-projecttemplate is gebouwd rond flashen in de
+browser, en toen stond nog niet vast dat de maker soldeert en verkoopt.
+Stappen nu: voorwaarden, wifi (laptop), inbouwen, toevoegen aan HA, controleren. Geen
+helpdesk; fouten melden kan via GitHub-issues. Lampje: ESPHome's status_led knippert
+langzaam bij een waarschuwing, ook zolang er geen HA-verbinding is, dus tot stap 4.
+Oude opzet (klant flashte zelf):
 1. Installeren: ESP Web Tools flasht de firmware (alleen Chrome/Edge op desktop; Safari
    en iPhone hebben geen Web Serial).
 2. Wifi: `improv_serial` vraagt in dezelfde stap om netwerk en wachtwoord.
@@ -153,7 +161,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   adres van stap 3 voor wie op de telefoon verder wil.
 - Voorwaarden: "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel: geen vooraf
   uitgeschakelde knop). Ontbreekt een vinkje: foutsamenvatting met focus, en per vinkje
-  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 1);
+  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 2 sinds 2026-12-15);
   `#stap-2` zonder akkoord stuurt terug naar stap 1. Bij een inhoudelijke wijziging van de
   voorwaarden de versie ophogen.
 - Tekeningen: inline SVG met klassen `.d-*` (kleur via tokens), één handeling per kader,

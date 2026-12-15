@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MHI airco koppelen aan Home Assistant</title>
-  <meta name="description" content="Installeer de airco-module in vijf stappen: voorwaarden, software, inbouwen, koppelen en controleren.">
+  <meta name="description" content="Installeer de airco-module in vijf stappen: voorwaarden, wifi, inbouwen, koppelen en controleren.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="wizard.css">
   <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
@@ -58,7 +58,7 @@
       <h2>Wat je nodig hebt</h2>
       <ul class="needs">
         <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De module en de kabel</li>
-        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> Een laptop met Chrome of Edge</li>
+        <li><svg aria-hidden="true"><use href="#icon-laptop"/></svg> Een laptop met Chrome, Edge of Firefox</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> De naam en het wachtwoord van je wifi</li>
         <li><svg aria-hidden="true"><use href="#icon-ladder"/></svg> Een trap, als de airco hoog hangt</li>
       </ul>
@@ -66,14 +66,15 @@
       <h2>De stappen</h2>
       <ol class="route">
         <li>Voorwaarden lezen</li>
-        <li>Software installeren, op je laptop</li>
+        <li>Wifi instellen, op je laptop</li>
         <li>Inbouwen in de airco</li>
         <li>Koppelen met Home Assistant</li>
         <li>Controleren of het werkt</li>
       </ol>
 
-      <p class="note">Dit is een testversie voor een kleine groep. Loop je vast, stop dan en neem
-        contact op met degene van wie je de module kreeg.</p>
+      <p class="note">Er is geen helpdesk. Bij elke stap staat onder <strong>Lukt het niet?</strong>
+        wat je kunt doen. Twijfel je, haal de module er dan weer uit: je airco werkt dan zoals
+        voorheen.</p>
 
       <p class="note"><strong>Privacy.</strong> Je wifi-wachtwoord gaat via de kabel rechtstreeks
         naar de module. De module praat alleen met je eigen Home Assistant. De maker ontvangt niets
@@ -128,11 +129,11 @@
           </div>
         </div>
         <div class="agreement">
-          <input type="checkbox" id="akkoord-test" aria-describedby="akkoord-test-fout">
+          <input type="checkbox" id="akkoord-hulp" aria-describedby="akkoord-hulp-fout">
           <div>
-            <label for="akkoord-test">Ik weet dat dit een testversie is en dat de module of deze
-              pagina fouten kan bevatten.</label>
-            <p class="agreement-error" id="akkoord-test-fout">Nog niet aangevinkt.</p>
+            <label for="akkoord-hulp">Ik weet dat er geen helpdesk is. Ik volg deze pagina en zoek
+              het verder zelf uit.</label>
+            <p class="agreement-error" id="akkoord-hulp-fout">Nog niet aangevinkt.</p>
           </div>
         </div>
       </fieldset>
@@ -145,8 +146,9 @@
           ESPHome en het component mhi-ac-ctrl-esp32) die via de CNS-aansluiting met je airco
           praat. Het is geen product van Mitsubishi Heavy Industries of van de maker van de print,
           en die zijn er niet bij betrokken.</p>
-        <p><strong>Testversie.</strong> Je krijgt de module als deelnemer aan een kleine test. Er
-          is geen garantie dat hij werkt met jouw airco of blijft werken na updates.</p>
+        <p><strong>Geen helpdesk.</strong> De module is getest op een SRK35ZS-W. Er is geen
+          ondersteuning of helpdesk; deze pagina is de handleiding. Je wettelijke rechten als
+          koper blijven gelden.</p>
         <p><strong>Jouw verantwoordelijkheid.</strong> Je volgt de stappen op deze pagina, haalt
           de stroom van de airco af voordat je hem openmaakt, en stopt als iets er anders uitziet
           dan beschreven. Twijfel je, laat dan een installateur meekijken.</p>
@@ -170,13 +172,13 @@
       </nav>
     </section>
 
-    <!-- Stap 2: installeren -->
+    <!-- Stap 2: wifi instellen (de module is al geflasht door de maker) -->
     <section class="step" id="stap-2" data-step="2" aria-labelledby="stap-2-titel">
-      <h1 class="step-title" id="stap-2-titel" tabindex="-1">Software installeren</h1>
+      <h1 class="step-title" id="stap-2-titel" tabindex="-1">Wifi instellen</h1>
 
       <div class="device">
         <svg aria-hidden="true"><use href="#icon-laptop"/></svg>
-        <p>Deze stap doe je <strong>op je laptop</strong>, in Chrome of Edge.</p>
+        <p>Deze stap doe je <strong>op je laptop</strong>, in Chrome, Edge of Firefox.</p>
       </div>
 
       <ol class="frames">
@@ -200,14 +202,14 @@
           <figure>
             <div class="drawing frame-action">
               <esp-web-install-button manifest="firmware/mhi-ac.manifest.json">
-                <button slot="activate" class="button button-primary" type="button">Installeren</button>
-                <span slot="unsupported" class="unsupported">Deze browser kan de module niet installeren.
-                  Open deze pagina op een laptop of computer in Chrome of Edge.</span>
-                <span slot="not-allowed" class="unsupported">Installeren kan alleen via een beveiligde
+                <button slot="activate" class="button button-primary" type="button">Wifi instellen</button>
+                <span slot="unsupported" class="unsupported">Deze browser kan de module niet instellen.
+                  Open deze pagina op een laptop of computer in Chrome, Edge of Firefox.</span>
+                <span slot="not-allowed" class="unsupported">Dit kan alleen via een beveiligde
                   verbinding (https). Open de pagina via het officiële adres.</span>
               </esp-web-install-button>
             </div>
-            <figcaption>Klik op <strong>Installeren</strong>. Je browser opent een lijst met aansluitingen.</figcaption>
+            <figcaption>Klik op <strong>Wifi instellen</strong>. Je browser opent een lijst met aansluitingen.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -234,14 +236,16 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Venster met een voortgangsbalk">
-                <rect class="d-body" x="50" y="26" width="220" height="118" rx="8"/>
-                <rect class="d-body" x="76" y="78" width="168" height="16" rx="8"/>
-                <rect class="d-signal-fill" x="76" y="78" width="104" height="16" rx="8"/>
-                <rect class="d-ink" x="76" y="52" width="96" height="7" rx="3"/>
+              <svg viewBox="0 0 320 170" role="img" aria-label="Venster met een lijst keuzes; de regel Connect to Wi-Fi is gemarkeerd">
+                <rect class="d-body" x="50" y="20" width="220" height="130" rx="8"/>
+                <rect class="d-ink" x="70" y="38" width="96" height="7" rx="3"/>
+                <path class="d-thin" d="M50 58h220M50 92h220M50 126h220"/>
+                <rect class="d-ink" x="70" y="72" width="70" height="7" rx="3"/>
+                <rect class="d-signal" x="52" y="94" width="216" height="30" rx="2"/>
+                <rect class="d-signal-fill" x="70" y="105" width="104" height="7" rx="3"/>
               </svg>
             </div>
-            <figcaption>Er opent een Engelstalig venster. Klik op <strong>Install MHI-airco.module</strong> en wacht tot het klaar is. Dat duurt een paar minuten; haal de kabel er niet uit.</figcaption>
+            <figcaption>Er opent een Engelstalig venster dat de module herkent. Klik op <strong>Connect to Wi-Fi</strong>. Zie je ook <strong>Update</strong>? Die heb je niet nodig.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -254,7 +258,7 @@
                 <path class="d-signal" d="M104 137h4M116 137h4M128 137h4M140 137h4M152 137h4"/>
               </svg>
             </div>
-            <figcaption>Daarna vraagt hetzelfde venster om je wifi. Kies je netwerk en vul het wachtwoord in.</figcaption>
+            <figcaption>Kies je netwerk, vul het wachtwoord in en klik op <strong>Connect</strong>. Bij <strong>Device connected to the network!</strong> klik je op <strong>Skip</strong>: toevoegen aan Home Assistant doe je in stap 4, als de module in de airco zit.</figcaption>
           </figure>
         </li>
       </ol>
@@ -274,10 +278,13 @@
         <p><strong>Ik zie een wit venster "No port selected".</strong> Dat verschijnt als je de lijst
           sluit zonder iets te kiezen. Klik op <strong>Try Again</strong> en kies de regel met USB
           JTAG. Drivers downloaden is voor deze module niet nodig.</p>
-        <p><strong>Geen knop Installeren te zien.</strong> Je browser ondersteunt dit niet. Gebruik
-          Chrome of Edge op een laptop of computer.</p>
-        <p><strong>Wifi-venster verscheen niet.</strong> Klik opnieuw op Installeren; het venster
-          herkent de module en biedt dan aan om wifi in te stellen.</p>
+        <p><strong>Geen knop Wifi instellen te zien.</strong> Je browser ondersteunt dit niet.
+          Gebruik Chrome, Edge of Firefox op een laptop of computer.</p>
+        <p><strong>Ik zie alleen Install, geen Connect to Wi-Fi.</strong> Het venster herkent de
+          module niet. Sluit het venster, haal de kabel los, wacht tien seconden, steek hem er weer
+          in en klik opnieuw op Wifi instellen.</p>
+        <p><strong>Verbinden met wifi lukt niet.</strong> Controleer het wachtwoord. De module werkt
+          alleen met 2,4 GHz-wifi.</p>
       </div>
       </details>
 
@@ -384,17 +391,18 @@
         </li>
       </ol>
 
-      <p class="note">Het lampje op de module gaat uit zodra hij verbonden is. De tekeningen zijn
-        schematisch: jouw airco kan er anders uitzien.</p>
+      <p class="note">Het lampje op de module knippert langzaam tot Home Assistant verbonden is
+        (stap 4). De tekeningen zijn schematisch: jouw airco kan er anders uitzien.</p>
 
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-        <p><strong>Ik vind de CNS-aansluiting niet.</strong> Stop hier en neem contact op. Haal geen
-          andere stekkers los.</p>
-        <p><strong>De stekker past niet.</strong> Draai hem niet om en duw niet harder. Neem contact op.</p>
-        <p><strong>Het lampje blijft knipperen.</strong> De module heeft geen verbinding met wifi.
-          Controleer of de wifi bij de airco sterk genoeg is.</p>
+        <p><strong>Ik vind de CNS-aansluiting niet.</strong> Stop hier en sluit de airco weer. Haal
+          geen andere stekkers los.</p>
+        <p><strong>De stekker past niet.</strong> Draai hem niet om en duw niet harder. Stop hier en
+          sluit de airco weer.</p>
+        <p><strong>Het lampje blijft uit.</strong> De module krijgt geen stroom. Zet de groep uit
+          en controleer of de stekker helemaal in de CNS-aansluiting zit.</p>
       </div>
       </details>
 
@@ -454,9 +462,11 @@
         <summary>Lukt het niet?</summary>
         <div class="details-body">
         <p><strong>MHI airco staat niet bij Ontdekt.</strong> Controleer dat Home Assistant en de
-          module op hetzelfde wifi-netwerk zitten, en wacht een paar minuten.</p>
-        <p><strong>Home Assistant vraagt om een sleutel.</strong> Neem contact op; dat hoort bij deze
-          testversie niet te gebeuren.</p>
+          module op hetzelfde wifi-netwerk zitten, en wacht een paar minuten. Is de wifi bij de
+          airco zwak, dan vindt Home Assistant de module niet; een access point dichter bij de airco
+          helpt.</p>
+        <p><strong>Home Assistant vraagt om een sleutel.</strong> Dat hoort niet te gebeuren. Meld
+          het op <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
       </div>
       </details>
 
@@ -495,7 +505,8 @@
         <div class="details-body">
         <p><strong>Home Assistant toont de airco, maar hij reageert niet.</strong> Kijk bij de module
           naar <strong>Frame-fouten</strong>. Loopt dat getal snel op, of verandert de temperatuur
-          niet op de airco, neem dan contact op.</p>
+          niet op de airco, haal de module er dan weer uit en meld het op
+          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
       </div>
       </details>
 

@@ -4,7 +4,7 @@
 (function () {
   const TOTAL = 5;
   const STORAGE_KEY = 'mhi-ac-voorwaarden';
-  const AGREEMENT_VERSION = '1';
+  const AGREEMENT_VERSION = '2';
 
   const steps = Array.from(document.querySelectorAll('.step'));
   // Ankers weghalen: anders springt de browser bij #stap-3 voorbij de voortgang.
