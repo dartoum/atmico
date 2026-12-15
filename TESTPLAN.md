@@ -36,7 +36,7 @@ K14 t/m K17, na de eigen koppelcode, het lampje, de reset en de installatiepagin
 | K12 | Ontkoppelen uit alle diensten | Log `Actieve modus uit`; daarna worden commando's genegeerd (log `genegeerd`). |
 | K13 | Herstart (USB eruit en erin) | Binnen 2 min weer bereikbaar in alle gekoppelde diensten, met de juiste stand. |
 | K14 | Naam in de app | De app toont fabrikant "open-airco" en product "Airco (test)" of "Airco MHI", niet "TEST_VENDOR". Noteer hoe de twee schakelaars heten. |
-| K15 | Lampje | Elk patroon uit `main/status.cpp` gezien op het juiste moment: langzaam vóór koppelen, aan na koppelen (na 5 min uit), snel met de router uit, 2 flitsen in storingsmodus tijdens een onderbreking. Noteer of het lampje omgekeerd werkt (dan polariteit omdraaien). |
+| K15 | Lampje | Elk patroon uit `main/status.cpp` gezien op het juiste moment: langzaam vóór koppelen, uit na koppelen, snel met de router uit, 2 flitsen in storingsmodus tijdens een onderbreking. Noteer of het lampje omgekeerd werkt (dan polariteit omdraaien). |
 | K16 | Fabrieksreset | BOOT 10 s: dongle verdwijnt uit de apps, lampje weer langzaam, en dezelfde sticker koppelt opnieuw. Korter dan 10 s loslaten: er gebeurt niets. |
 | K17 | Installatiepagina | Stappen 2 t/m 4 van de pagina gevolgd door iemand anders dan de maker, zonder hulp; noteer waar die vastliep. |
 

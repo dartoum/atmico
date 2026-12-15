@@ -5,7 +5,7 @@
 //   snel knipperen                          gekoppeld, maar geen wifi
 //   twee korte flitsen, pauze               wifi goed, maar geen contact met de airco
 //   drie korte flitsen, pauze               geen fabrieksgegevens (koppelcode ontbreekt)
-//   aan                                     alles goed; gaat na 5 minuten uit
+//   uit                                     alles goed (zoals ESPHome's status_led)
 //   heel snel knipperen                     resetknop ingedrukt; na 10 s fabrieksreset
 //
 // Resetknop: BOOT-knop (GPIO0) 10 s ingedrukt houden. Wist koppelingen en wifi, niet de
@@ -34,9 +34,8 @@ static constexpr gpio_num_t kButtonPin = GPIO_NUM_0;
 static constexpr int kTickMs = 50;
 static constexpr int64_t kResetHoldUs = 10 * 1000 * 1000;
 static constexpr int64_t kButtonFeedbackUs = 1 * 1000 * 1000;
-static constexpr int64_t kOkLedUs = 5 * 60 * 1000 * 1000LL;
 
-enum class Pattern { Unpaired, NoWifi, NoAc, NoFactoryData, Ok, OkDark, Resetting };
+enum class Pattern { Unpaired, NoWifi, NoAc, NoFactoryData, Ok, Resetting };
 
 static bool s_factory_data = true;
 
@@ -54,8 +53,7 @@ static bool led_on(Pattern p, int64_t t_ms)
         const int64_t f = t_ms % 2500;
         return f < 150 || (f >= 300 && f < 450) || (f >= 600 && f < 750);
     }
-    case Pattern::Ok:        return true;
-    case Pattern::OkDark:    return false;
+    case Pattern::Ok:        return false;
     case Pattern::Resetting: return (t_ms % 100) < 50;
     }
     return false;
@@ -82,7 +80,6 @@ static bool has_factory_data()
 static void status_task(void *)
 {
     int64_t pressed_since = 0;
-    int64_t ok_since = 0;
     Pattern last = Pattern::Unpaired;
 
     for (;;) {
@@ -117,15 +114,11 @@ static void status_task(void *)
         } else if (!ac::connected()) {
             p = Pattern::NoAc;
         } else {
-            if (last != Pattern::Ok && last != Pattern::OkDark) {
-                ok_since = now;
-            }
-            p = now - ok_since < kOkLedUs ? Pattern::Ok : Pattern::OkDark;
+            p = Pattern::Ok;
         }
         if (p != last) {
             static const char *names[] = {"wacht op koppelen", "geen wifi", "geen contact met airco",
-                                          "geen fabrieksgegevens", "alles goed", "alles goed (lampje uit)",
-                                          "resetknop"};
+                                          "geen fabrieksgegevens", "alles goed (lampje uit)", "resetknop"};
             ESP_LOGI(TAG, "Status: %s", names[static_cast<int>(p)]);
             last = p;
         }

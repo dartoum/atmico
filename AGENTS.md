@@ -28,7 +28,7 @@ Onbevestigd, nog na te lopen (stand 2026-12-15):
 - Temperatuur in een verwarmende binnenunit (de genoemde >50 °C) en het verwekings-
   punt van PLA; PETG is een besluit van de maker, niet onderbouwd met een meting.
 Bevestigd op het bordje (2026-12-15): het rode lampje is GPIO14 en actief hoog (BOOT
-indrukken gaf het snelle knipperpatroon, loslaten weer "aan").
+indrukken gaf het snelle knipperpatroon, loslaten weer het patroon "alles goed").
 Bevestigd in de broncode: het BLE-koppelvenster sluit na 900 s
 (`CONFIG_CHIP_DISCOVERY_TIMEOUT_SECS=900`, standaard 15 min in CHIPDeviceConfig.h).
 
@@ -142,8 +142,8 @@ Bevestigd in de broncode: het BLE-koppelvenster sluit na 900 s
   dat is MOSI. Lampje en knop zitten daarom in `main/status.cpp`: lampje GPIO14 (dezelfde
   pin als ESPHome's status_led), BOOT-knop GPIO0 10 s = fabrieksreset (wist koppelingen en
   wifi, niet de fctry-partitie). Patronen: langzaam = niet gekoppeld, snel = geen wifi,
-  2 flitsen = geen airco, 3 flitsen = geen fabrieksgegevens, aan = goed (na 5 min uit,
-  want het zit in de airco). Actief hoog, bevestigd op het bordje 2026-12-15.
+  2 flitsen = geen airco, 3 flitsen = geen fabrieksgegevens, uit = goed (besluit maker
+  2026-12-15; zelfde als ESPHome's status_led, dat "stay off otherwise" doet). Actief hoog, bevestigd op het bordje 2026-12-15.
 - Fabrieksgegevens per dongle (fctry-partitie op 0x3E0000): eigen koppelcode
   (passcode + discriminator), vendor-naam "open-airco", productnaam, serienummer.
   Maken met `firmware/tools/nieuw-apparaat.sh <serienr> [-p poort]` (esp-matter-mfg-tool);
