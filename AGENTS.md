@@ -24,10 +24,11 @@ Onbevestigd, nog na te lopen (stand 2026-12-15):
   ventilatoren. Swing via FanControl-RockSetting is daarom waarschijnlijk niet zichtbaar
   in Apple Home; niet bouwen zonder test of bron.
 - Of de Google Home Developer Console gratis is.
-- Polariteit van het lampje op GPIO14 (actief hoog of laag).
 - Knopteksten in Apple Home, Google Home en HA op de installatiepagina.
 - Temperatuur in een verwarmende binnenunit (de genoemde >50 °C) en het verwekings-
   punt van PLA; PETG is een besluit van de maker, niet onderbouwd met een meting.
+Bevestigd op het bordje (2026-12-15): het rode lampje is GPIO14 en actief hoog (BOOT
+indrukken gaf het snelle knipperpatroon, loslaten weer "aan").
 Bevestigd in de broncode: het BLE-koppelvenster sluit na 900 s
 (`CONFIG_CHIP_DISCOVERY_TIMEOUT_SECS=900`, standaard 15 min in CHIPDeviceConfig.h).
 
@@ -142,7 +143,7 @@ Bevestigd in de broncode: het BLE-koppelvenster sluit na 900 s
   pin als ESPHome's status_led), BOOT-knop GPIO0 10 s = fabrieksreset (wist koppelingen en
   wifi, niet de fctry-partitie). Patronen: langzaam = niet gekoppeld, snel = geen wifi,
   2 flitsen = geen airco, 3 flitsen = geen fabrieksgegevens, aan = goed (na 5 min uit,
-  want het zit in de airco). Polariteit (actief hoog) nog niet op het bordje bevestigd.
+  want het zit in de airco). Actief hoog, bevestigd op het bordje 2026-12-15.
 - Fabrieksgegevens per dongle (fctry-partitie op 0x3E0000): eigen koppelcode
   (passcode + discriminator), vendor-naam "open-airco", productnaam, serienummer.
   Maken met `firmware/tools/nieuw-apparaat.sh <serienr> [-p poort]` (esp-matter-mfg-tool);
