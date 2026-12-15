@@ -86,6 +86,9 @@ let port = null;
 let improv = null;
 let finished = false;
 let networks = [];
+let unsubscribeScan = null;
+let emptyScanTimer = null;
+let userPicked = false;
 
 // Stille logger: de bibliotheek logt anders elk pakket in de console.
 const logger = { log() {}, debug() {}, error: (...a) => console.warn('[improv]', ...a) };
@@ -109,7 +112,17 @@ function setNextPrimary(on) {
   ui.next.classList.toggle('button-secondary', !on);
 }
 
+async function stopScan() {
+  clearTimeout(emptyScanTimer);
+  emptyScanTimer = null;
+  if (!unsubscribeScan) return;
+  const stop = unsubscribeScan;
+  unsubscribeScan = null;
+  try { await stop(); } catch (e) { /* poort al dicht */ }
+}
+
 async function closePort() {
+  await stopScan();
   try { if (improv) await improv.close(); } catch (e) { /* al dicht */ }
   try { if (port) await port.close(); } catch (e) { /* al dicht */ }
   improv = null;
@@ -117,6 +130,7 @@ async function closePort() {
 }
 
 function fillNetworks(list) {
+  const prev = ui.ssid.value;
   // Sterkste eerst: de eigen router staat dan meestal bovenaan.
   networks = list.filter((n) => n.name).sort((a, b) => b.rssi - a.rssi);
   ui.ssid.replaceChildren();
@@ -130,6 +144,11 @@ function fillNetworks(list) {
   other.value = OTHER;
   other.textContent = T.other;
   ui.ssid.append(other);
+
+  // Houd de keuze van de gebruiker vast als er tijdens het invullen nieuwe netwerken binnenkomen.
+  if (userPicked && (prev === OTHER || networks.some((n) => n.name === prev))) {
+    ui.ssid.value = prev;
+  }
   updateOther();
 }
 
@@ -142,24 +161,67 @@ function chosenSsid() {
   return ui.ssid.value === OTHER ? ui.other.value.trim() : ui.ssid.value;
 }
 
-async function scan() {
-  busy(true);
-  setError('');
-  setStatus(T.scanning);
-  try {
-    fillNetworks(await improv.scan());
-    setStatus(networks.length ? T.pick : T.none);
-  } catch (e) {
-    fillNetworks([]);
-    setStatus(T.scanFailed);
+function setIdleStatus() {
+  ui.status.dataset.busy = 'false';
+  if (improv && improv.state === ImprovSerialCurrentState.PROVISIONED) {
+    setStatus(T.already);
+    setNextPrimary(true);
+  } else if (networks.length) {
+    setStatus(T.pick);
+  } else {
+    setStatus(T.none);
   }
-  busy(false);
+}
+
+// ESPHome's improv_serial geeft bij GET_WIFI_NETWORKS de gecachete scan terug; vlak na
+// het opstarten is die nog leeg. subscribeSSIDs pollt elke 3 s tot de scan klaar is.
+function startScan() {
+  if (!improv || unsubscribeScan) return;
+  setError('');
+  if (!networks.length) {
+    fillNetworks([]);
+    setStatus(T.scanning);
+    ui.status.dataset.busy = 'true';
+    clearTimeout(emptyScanTimer);
+    emptyScanTimer = setTimeout(() => {
+      if (!networks.length && improv) setIdleStatus();
+    }, 12000);
+  }
+  unsubscribeScan = improv.subscribeSSIDs((list) => {
+    if (!improv) return;
+    if (list === null) {
+      clearTimeout(emptyScanTimer);
+      ui.status.dataset.busy = 'false';
+      fillNetworks([]);
+      setStatus(T.scanFailed);
+      return;
+    }
+    if (list.length === 0) {
+      // Nog aan het scannen op de module: blijf wachten tot de eerste resultaten of timeout.
+      return;
+    }
+    clearTimeout(emptyScanTimer);
+    fillNetworks(list);
+    setIdleStatus();
+  });
+}
+
+async function rescan() {
+  if (!improv) return;
+  await stopScan();
+  networks = [];
+  userPicked = false;
+  startScan();
 }
 
 function onDisconnect() {
   if (finished) return;
+  clearTimeout(emptyScanTimer);
+  unsubscribeScan = null;
   improv = null;
   port = null;
+  networks = [];
+  userPicked = false;
   ui.form.hidden = true;
   ui.start.hidden = false;
   busy(false);
@@ -210,13 +272,15 @@ async function connect() {
     return;
   }
 
+  networks = [];
+  userPicked = false;
   ui.start.hidden = true;
   ui.form.hidden = false;
-  await scan();
+  busy(false);
   if (improv && improv.state === ImprovSerialCurrentState.PROVISIONED) {
-    setStatus(T.already);
     setNextPrimary(true);
   }
+  startScan();
   ui.ssid.focus();
 }
 
@@ -243,6 +307,7 @@ async function submit(event) {
 
   busy(true);
   setStatus(T.connecting(ssid));
+  await stopScan();
   try {
     await improv.provision(ssid, password);
   } catch (e) {
@@ -255,6 +320,7 @@ async function submit(event) {
     } else {
       setError(T.other_error(e));
     }
+    startScan();
     return;
   }
 
@@ -277,8 +343,12 @@ if ('serial' in navigator) {
   ui.connect.addEventListener('click', connect);
   if (ui.another) ui.another.addEventListener('click', connect);
   ui.form.addEventListener('submit', submit);
-  ui.rescan.addEventListener('click', scan);
-  ui.ssid.addEventListener('change', updateOther);
+  ui.rescan.addEventListener('click', rescan);
+  ui.ssid.addEventListener('change', () => {
+    userPicked = true;
+    updateOther();
+  });
+  ui.other.addEventListener('input', () => { userPicked = true; });
   ui.show.addEventListener('change', () => {
     ui.password.type = ui.show.checked ? 'text' : 'password';
   });
