@@ -62,8 +62,9 @@
   --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 5%);
 }
 
+/* Donker: volgt het systeem, tenzij de knop rechtsonder (theme.js) iets anders koos. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-background: oklch(0.145 0 0);
     --color-card: oklch(0.185 0 0);
     --color-foreground: oklch(0.985 0 0);
@@ -82,6 +83,25 @@
     --color-highlight: oklch(0.707 0.165 254.624);
     --color-highlight-ink: oklch(0.145 0 0);
   }
+}
+:root[data-theme="dark"] {
+  --color-background: oklch(0.145 0 0);
+  --color-card: oklch(0.185 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.269 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  --color-border: oklch(1 0 0 / 10%);
+  --color-input: oklch(1 0 0 / 22%);
+  --color-primary: oklch(0.922 0 0);
+  --color-primary-foreground: oklch(0.205 0 0);
+  --color-ring: oklch(0.556 0 0);
+  --color-destructive: oklch(0.704 0.191 22.216);
+  --color-destructive-soft: oklch(0.258 0.092 26.042 / 50%);
+  --color-success: oklch(0.792 0.209 151.711);
+  --color-warning: oklch(0.828 0.189 84.429);
+  --color-warning-soft: oklch(0.286 0.066 53.813 / 45%);
+  --color-highlight: oklch(0.707 0.165 254.624);
+  --color-highlight-ink: oklch(0.145 0 0);
 }
 
 * { box-sizing: border-box; }
@@ -553,7 +573,36 @@ footer {
 }
 footer a { color: inherit; }
 
+/* Licht/donker-knop rechtsonder (theme.js). Ruimte onder de footer zodat hij niets afdekt. */
+body { padding-bottom: calc(var(--tap-min) + var(--space-5)); }
+.theme-toggle {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border-radius: 999px;
+  border: var(--border) solid var(--color-input);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow: 0 2px 8px 0 oklch(0 0 0 / 12%);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--color-muted); }
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .button, .agreement, details summary, .lang-switch { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
+  .button, .agreement, details summary, .lang-switch, .theme-toggle { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
   details summary::after { transition: transform 150ms ease-out, margin-top 150ms ease-out; }
 }

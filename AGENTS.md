@@ -157,6 +157,12 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   (donker: wit), randen 1px, radius 0,625rem, gewicht 500/600. Muted-tekst iets donkerder
   dan shadcn (0,47 i.p.v. 0,556) voor 4,5:1. Eén accent (blauw) alleen in de tekeningen.
   Systeemletter bewust (geen webfont: privacy, snel, ook op slechte wifi bij de airco).
+- Licht/donker (wens maker, 2026-12-15): ronde knop rechtsonder (`theme.js`), maan in licht,
+  zon in donker (icoon toont waar je heen gaat), toegankelijke naam per taal. Standaard
+  volgt het systeem; een klik zet `data-theme` op `<html>` en onthoudt dat in localStorage
+  (`open-airco-thema`). Een inline script in de head zet het vóór het tekenen (geen flits).
+  Donkere tokens staan daarom twee keer in `wizard.css` (media query en `[data-theme]`):
+  bij wijzigen beide aanpassen.
 - Eén stap per scherm; de stap staat in de URL (`#stap-3`), zodat je op de telefoon verder
   kunt en de terugknop werkt. JS haalt de sectie-id's weg (anders springt de browser naar
   het anker, voorbij de voortgang); zonder JS staan alle stappen onder elkaar.
