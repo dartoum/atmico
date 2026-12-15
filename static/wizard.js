@@ -122,6 +122,11 @@
     handoffUrl.textContent = url.host + url.pathname.replace(/\/index\.html$/, '/') + url.hash;
   }
 
+  // Waarschuwing op start en stap 1 als deze browser geen Web Serial ondersteunt (bijv. Safari/telefoon).
+  if (!('serial' in navigator)) {
+    document.querySelectorAll('[data-serial-warning]').forEach((el) => { el.hidden = false; });
+  }
+
   window.addEventListener('hashchange', () => show(stepFromHash(), true));
   show(stepFromHash(), false);
   window.scrollTo(0, 0);
