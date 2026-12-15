@@ -220,4 +220,5 @@ Bronnen: README hberntsen/mhi-ac-ctrl-esp32 (officieel getest: SRK25ZS-W, SRK50Z
 en README absalom-muc/MHI-AC-Ctrl (gebruikersmeldingen; daar ook de lijst "Unsupported").
 SRK35ZS-W is door de maker getest. Lijst bijwerken als die READMEs veranderen.
 Web Serial: Chrome/Edge, Firefox vanaf 151; Safari niet (caniuse.com/web-serial).
-Het bordje heeft USB-C; TinyTronics levert geen kabel mee.
+Het bordje heeft USB-C; TinyTronics levert geen kabel mee. Besluit maker 2026-12-15: er gaat
+geen USB-kabel in de doos; de koper gebruikt een eigen kabel (staat bij "Wat je nodig hebt").
