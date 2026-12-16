@@ -1,13 +1,76 @@
-# ESPHome Project Template
+# open-airco
 
-This repo serves as a template for creating a new ESPHome project.
+Control a Mitsubishi Heavy Industries (MHI) air conditioner from Home Assistant, locally,
+through the unit's CNS connector. No cloud, no MHI Wi-Fi adapter.
 
-It includes a GitHub workflow that will automatically build the configuration(s) and then deploys a simple 
-website via GitHub pages that utilises [ESP Web Tools](https://esphome.github.io/esp-web-tools/) for users to 
-easily install your project onto their device.
+**Got a module? Start the setup wizard: <https://dartoum.github.io/open-airco/>**
+(Dutch and English; needs Chrome, Edge or Firefox on a laptop, because it uses Web Serial.)
 
-## Instructions
+## What it is
 
-1. Use this repo template to [generate](https://github.com/esphome/esphome-project-template/generate) your own repository.
-2. Clone your new repository.
-3. Follow the checklist created as an issue in your new repository.
+A small ESPHome module that plugs into the CNS connector on the indoor unit's circuit
+board. Home Assistant discovers it on your network and shows a climate entity (mode and
+setpoint), vane position selects, and sensors such as outdoor temperature and power.
+
+- **Hardware:** TinyTronics Universal Air Conditioning Controller v1.4 (ESP32-S3), with a
+  5-pin JST-XH cable to the CNS connector.
+- **Firmware:** [ESPHome](https://esphome.io) with the
+  [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) component,
+  pinned to a fixed commit.
+- **Setup:** the module ships pre-flashed and tested. The wizard sets up Wi-Fi over USB
+  ([Improv Serial](https://www.improv-wifi.com/serial/)), then you add the module in Home
+  Assistant. Firmware updates appear in Home Assistant as an update entity.
+
+The remote control keeps working. If Home Assistant is gone for more than 15 minutes, the
+module stops sending commands and the unit runs on its own again.
+
+## Does it work with my unit?
+
+- **Tested:** SRK35ZS-W (by the maker of this project); SRK25ZS-W and SRK50ZS-W (by the
+  author of mhi-ac-ctrl-esp32).
+- **Reported working by other users:** the series SRK-ZS-W, SRK-ZS-S, SRK-ZS-WF, SRK-ZR-WF,
+  SRF-ZS-W and SRC-ZS-S. Source: the list in
+  [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl).
+- **Does not work:** SRK71ZEA-S1, SRK35ZC-S and the SRK-ZSPR-S series (except SRK63ZSPR-S),
+  according to the same source.
+
+Model not listed? Then it has not been tested.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `mhi-ac.yaml` | Core ESPHome config. This is what ESPHome Device Builder adopts. |
+| `mhi-ac.factory.yaml` | Factory firmware: the core plus Improv Serial, project info and HTTP updates. |
+| `static/` | The setup wizard (plain HTML/CSS/JS, published with GitHub Pages). |
+| `.github/workflows/` | Build the firmware, draft releases, publish the wizard and the update manifest. |
+| `AGENTS.md` | Design decisions and their reasons (in Dutch). |
+
+## Building it yourself
+
+You need the same board and a 5-pin JST-XH cable, soldered to the inner row of five pads
+(`VIN`, `21`, `48`, `34`, `GND`). Check which wire carries 12 V before you plug it in: it
+must go to `VIN`.
+
+```bash
+pip install esphome
+esphome run mhi-ac.factory.yaml --device /dev/ttyACM0
+```
+
+Opening the unit and connecting anything to it is at your own risk, and may affect the
+manufacturer's warranty. Switch off the unit's circuit breaker first.
+
+## Privacy
+
+The module only talks to your own Home Assistant, and asks this project's GitHub Pages
+site whether a firmware update is available. The wizard runs in your browser; your Wi-Fi
+password goes to the module over the USB cable and nowhere else.
+
+## License and credits
+
+Apache License 2.0, see [LICENSE](LICENSE). Built on ESPHome,
+[hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) and the
+protocol work of [absalom-muc](https://github.com/absalom-muc/MHI-AC-Ctrl). Started from
+the [ESPHome project template](https://github.com/esphome/esphome-project-template).
+
+Not affiliated with or endorsed by Mitsubishi Heavy Industries.
