@@ -20,7 +20,7 @@
 #include <string.h>
 
 #include "driver/gpio.h"
-#include "driver/spi_master.h"
+#include "esp_rom_sys.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -34,8 +34,10 @@ static const char *TAG = "nep-airco";
 #define PIN_LED 14
 
 #define FRAME_LEN 33
-#define FRAME_PERIOD_MS 40   // ~25 frames/s; een echte airco doet er ~20-30
-#define SPI_CLOCK_HZ 31250   // bit van 32 µs, zoals TBit 31,25 µs in SPI.md
+#define FRAME_PERIOD_MS 50   // frame van ~17 ms plus ~33 ms rust, zoals hberntsen beschrijft
+#define HALF_BIT_US 31       // ~16 kbit/s: "about 2 bytes per millisecond" (hberntsen),
+                             // half bit 31,25 µs (TBit in SPI.md). De SPI-driver kan niet
+                             // langzamer dan ~78 kHz, dus de klok wordt hier zelf gemaakt.
 
 // Byteposities (MHI-AC-Ctrl-internal.h)
 enum {
@@ -142,48 +144,49 @@ static void apply_miso(const uint8_t *f) {
   }
 }
 
+// Eén frame uitwisselen als SPI-master, mode 3 (klok rust hoog; data wisselt op de
+// dalende flank, wordt gelezen op de stijgende), LSB eerst.
+static void transfer(const uint8_t *tx, uint8_t *rx) {
+  for (int i = 0; i < FRAME_LEN; i++) {
+    uint8_t in = 0;
+    for (int b = 0; b < 8; b++) {
+      gpio_set_level(PIN_SCK, 0);
+      esp_rom_delay_us(HALF_BIT_US / 2);
+      gpio_set_level(PIN_MOSI, (tx[i] >> b) & 1);  // midden in de lage fase: minste storing
+      esp_rom_delay_us(HALF_BIT_US - HALF_BIT_US / 2);
+      gpio_set_level(PIN_SCK, 1);
+      if (gpio_get_level(PIN_MISO)) in |= 1 << b;
+      esp_rom_delay_us(HALF_BIT_US);
+    }
+    rx[i] = in;
+  }
+}
+
 void app_main(void) {
   gpio_reset_pin(PIN_LED);
   gpio_set_direction(PIN_LED, GPIO_MODE_OUTPUT);
 
-  spi_bus_config_t bus = {
-    .mosi_io_num = PIN_MOSI,
-    .miso_io_num = PIN_MISO,
-    .sclk_io_num = PIN_SCK,
-    .quadwp_io_num = -1,
-    .quadhd_io_num = -1,
-    .max_transfer_sz = FRAME_LEN,
-  };
-  ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO));
-
-  spi_device_interface_config_t dev = {
-    .mode = 3,                        // CPOL=1, CPHA=1
-    .clock_speed_hz = SPI_CLOCK_HZ,
-    .spics_io_num = -1,               // geen chip select, zoals de airco
-    .flags = SPI_DEVICE_BIT_LSBFIRST,
-    .queue_size = 1,
-  };
-  spi_device_handle_t spi;
-  ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev, &spi));
+  gpio_reset_pin(PIN_SCK);
+  gpio_reset_pin(PIN_MOSI);
+  gpio_reset_pin(PIN_MISO);
+  gpio_set_level(PIN_SCK, 1);  // klok rust hoog
+  gpio_set_direction(PIN_SCK, GPIO_MODE_OUTPUT);
+  gpio_set_direction(PIN_MOSI, GPIO_MODE_OUTPUT);
+  gpio_set_direction(PIN_MISO, GPIO_MODE_INPUT);
 
   ESP_LOGI(TAG, "Nep-airco gestart: %s, %s, setpoint %.1f °C, kamer %.2f °C",
            ac.power ? "aan" : "uit", mode_name(ac.mode), ac.setpoint_x2 / 2.0,
            (ac.troom - 61) / 4.0);
 
-  static DMA_ATTR uint8_t tx[FRAME_LEN];
-  static DMA_ATTR uint8_t rx[FRAME_LEN];
+  static uint8_t tx[FRAME_LEN];
+  static uint8_t rx[FRAME_LEN];
   uint32_t frames = 0, valid = 0, inactive = 0, invalid = 0;
   bool was_active = false;
   TickType_t last = xTaskGetTickCount();
 
   while (true) {
     build_mosi(tx);
-    spi_transaction_t t = {
-      .length = FRAME_LEN * 8,
-      .tx_buffer = tx,
-      .rx_buffer = rx,
-    };
-    ESP_ERROR_CHECK(spi_device_transmit(spi, &t));
+    transfer(tx, rx);
     frames++;
 
     bool active = false;
@@ -202,7 +205,7 @@ void app_main(void) {
     }
     gpio_set_level(PIN_LED, active);
 
-    if (frames % 250 == 0) {  // ~elke 10 s
+    if (frames % 200 == 0) {  // elke 10 s
       ESP_LOGI(TAG, "frames %lu: geldig %lu, inactief (0xff) %lu, ongeldig %lu | %s %s %.1f °C",
                frames, valid, inactive, invalid, ac.power ? "aan" : "uit", mode_name(ac.mode),
                ac.setpoint_x2 / 2.0);
