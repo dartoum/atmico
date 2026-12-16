@@ -234,8 +234,9 @@ klokflanken per frame in plaats van 264, bij 78 kHz en bij 16 kHz. Met een vaste
 (MOSFET-omzetter Q3) de klok omhoog; de datalijnen storen die slappe flank. Een extra 1k-pull-up
 naar 5V helpt NIET: met R18 (510 Ω) in de pull-down wordt laag dan ~1,9 V (ESP32-S3 VIL max
 0,825 V). Een 5V-Nano stuurt alle lijnen hard, zoals een echte airco, test ook de niveau-omzetters
-van de dongle en geeft het tweede bordje vrij als dongle. `tester/nep-airco` (ESP-IDF) blijft als
-referentie voor het protocol; de Nano-versie volgt als hij binnen is.
+van de dongle en geeft het tweede bordje vrij als dongle. `tester/nep-airco` is vervangen
+door een Arduino Nano-sketch (`nep-airco.ino` + `README.md`, bouwen/flashen via `arduino-cli`,
+incl. seriële storingsmodus; pinnen GND/D2/D3/D4 naast elkaar voor 5/4/3/2 zonder kruisen).
 Doel: elke dongle vóór verzending testen zonder echte airco. Er bestaat geen MHI-emulator
 (GitHub-zoektocht leeg); MHI-AC-Trace is alleen een meeluisteraar.
 - Schema van het bordje (download van de leverancier, niet in deze repo; vindplaats in de

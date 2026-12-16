@@ -1,2 +1,0 @@
-# Logs via de USB-C-poort (USB-Serial-JTAG), net als de dongle.
-CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
