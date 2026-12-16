@@ -227,6 +227,15 @@ Het bordje heeft USB-C; er zit geen kabel bij. Besluit maker 2026-12-15: er gaat
 geen USB-kabel in de doos; de koper gebruikt een eigen kabel (staat bij "Wat je nodig hebt").
 
 ## Testopstelling: tweede bordje als nep-airco (2026-12-16)
+**Update 2026-12-16: verlaten, nep-airco wordt een 5V Arduino Nano (ATmega328P, USB-C, CH340G).**
+Gemeten met `tester/nep-airco` (ESP-IDF) op een tweede bordje: de dongle telt 272-281
+klokflanken per frame in plaats van 264, bij 78 kHz en bij 16 kHz. Met een vaste MOSI kwam
+264 soms wel voor. Oorzaak volgens het schema: aan de 5V-kant trekt alleen een 10k-pull-up
+(MOSFET-omzetter Q3) de klok omhoog; de datalijnen storen die slappe flank. Een extra 1k-pull-up
+naar 5V helpt NIET: met R18 (510 Ω) in de pull-down wordt laag dan ~1,9 V (ESP32-S3 VIL max
+0,825 V). Een 5V-Nano stuurt alle lijnen hard, zoals een echte airco, test ook de niveau-omzetters
+van de dongle en geeft het tweede bordje vrij als dongle. `tester/nep-airco` (ESP-IDF) blijft als
+referentie voor het protocol; de Nano-versie volgt als hij binnen is.
 Doel: elke dongle vóór verzending testen zonder echte airco. Er bestaat geen MHI-emulator
 (GitHub-zoektocht leeg); MHI-AC-Trace is alleen een meeluisteraar.
 - Schema van het bordje (download van de leverancier, niet in deze repo; vindplaats in de
