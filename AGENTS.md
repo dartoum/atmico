@@ -222,3 +222,18 @@ SRK35ZS-W is door de maker getest. Lijst bijwerken als die READMEs veranderen.
 Web Serial: Chrome/Edge, Firefox vanaf 151; Safari niet (caniuse.com/web-serial).
 Het bordje heeft USB-C; TinyTronics levert geen kabel mee. Besluit maker 2026-12-15: er gaat
 geen USB-kabel in de doos; de koper gebruikt een eigen kabel (staat bij "Wat je nodig hebt").
+
+## Testopstelling: tweede UAC als nep-airco (2026-12-16)
+Doel: elke dongle vóór verzending testen zonder echte airco. Er bestaat geen MHI-emulator
+(GitHub-zoektocht leeg); MHI-AC-Trace is alleen een meeluisteraar.
+- Schema UAC V1.4 (TinyTronics-download, `006708_Schematic_Universal_Airco_Controller.zip`,
+  niet in deze repo): CLK (IO21, via 510 Ω), IO48 en IO34 lopen elk via een AO3400A-mosfet
+  met 10k pull-up naar 3,3V en naar 5V. Dat is een bidirectionele niveau-omzetter (beide
+  kanten kunnen laag trekken), dus een UAC kan de klok en MOSI ook naar buiten sturen.
+  Header H3: 1 VIN, 2 CLK, 3 IO48, 4 IO34, 5 GND. SB1 = extra 2,2k pull-up op IO34-5V-kant.
+- Aansluiten: 2↔2, 3↔3, 4↔4, 5↔5; VIN (1) niet verbinden als beide via USB stroom krijgen.
+- Protocol (absalom-muc/MHI-AC-Trace SPI.md, ZS-S): airco is master, SPI mode 3 (CPOL=1,
+  CPHA=1), geen CS; frame 20 bytes in 10 ms, 40 ms pauze, ~20 frames/s, bit 31,25 µs.
+  Lange frames (`use_long_frame: true`) staan daar niet; nog uitzoeken in de broncode.
+- Wat het niet test: echt aircogedrag, de 12V-voeding via VIN (apart met een 12V-adapter).
+
