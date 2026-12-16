@@ -29,6 +29,7 @@ const T = EN ? {
   timeout: 'The module did not answer. Please try again.',
   other_error: (e) => `Something went wrong (${e}). Please try again.`,
   done: (s) => `Connected to ${s}. Unplug the USB cable.`,
+  namePrefix: 'In Home Assistant your module is called ',
 } : {
   weak: (n) => `${n} (zwak signaal)`,
   other: 'Ander netwerk…',
@@ -50,6 +51,7 @@ const T = EN ? {
   timeout: 'De module gaf geen antwoord. Probeer het opnieuw.',
   other_error: (e) => `Er ging iets mis (${e}). Probeer het opnieuw.`,
   done: (s) => `Verbonden met ${s}. Haal de USB-kabel los.`,
+  namePrefix: 'In Home Assistant heet je module ',
 };
 
 const OTHER = '__other__';
@@ -78,6 +80,7 @@ const ui = {
   rescan: el('wifi-rescan'),
   done: el('wifi-done'),
   doneText: el('wifi-done-text'),
+  name: el('wifi-name'),
   again: el('wifi-again'),
   another: el('wifi-another'),
   next: el('wifi-next'),
@@ -326,11 +329,26 @@ async function submit(event) {
   }
 
   finished = true;
+  // Improv "device info" geeft de hostnaam (mhi-ac-df3b60). HA toont de friendly_name met
+  // hetzelfde MAC-stukje erachter ("MHI airco df3b60", ESPHome application.h). Zo herken je
+  // de module in HA, ook als er meer zijn. Andere vorm: toon de naam zoals hij is.
+  const rawName = improv && improv.info && improv.info.name;
+  const suffix = rawName && /^mhi-ac-([0-9a-f]{6})$/.exec(rawName);
+  const moduleName = suffix ? `MHI airco ${suffix[1]}` : rawName;
   await closePort();
   ui.form.hidden = true;
   setStatus('');
   (ui.doneText || ui.done).textContent = T.done(ssid);
   ui.done.hidden = false;
+  if (ui.name) {
+    ui.name.replaceChildren();
+    if (moduleName) {
+      const strong = document.createElement('strong');
+      strong.textContent = moduleName; // tekst, nooit HTML
+      ui.name.append(T.namePrefix, strong, '.');
+    }
+    ui.name.hidden = !moduleName;
+  }
   if (ui.again) ui.again.hidden = false;
   setNextPrimary(true);
   busy(false);

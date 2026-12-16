@@ -240,3 +240,12 @@ Doel: elke dongle vóór verzending testen zonder echte airco. Er bestaat geen M
   Lange frames (`use_long_frame: true`) staan daar niet; nog uitzoeken in de broncode.
 - Wat het niet test: echt aircogedrag, de 12V-voeding via VIN (apart met een 12V-adapter).
 
+## Modulenaam in de wizard (2026-12-16)
+Wens maker: de module makkelijk terugvinden in HA. Een eigen naam instellen kan niet zonder
+eigen component: Improv heeft "Set Device Name" (0x06), maar ESPHome's improv_serial doet er
+niets mee (alleen `next_url`, `uart_id`), en `name`/`friendly_name` liggen vast bij het bouwen.
+Daarom: na "Verbonden" toont wifi.js de naam die HA ziet. Improv "device info" geeft de
+hostnaam (`mhi-ac-df3b60`, gemeten op het bordje); ESPHome zet hetzelfde MAC-stukje achter de
+friendly_name (esphome/core/application.h), dus de wizard toont "MHI airco df3b60". Stap 4:
+"MHI airco met de code uit stap 2" toevoegen, daarna in HA een naam en ruimte geven.
+
