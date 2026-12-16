@@ -57,7 +57,7 @@ const OTHER = '__other__';
 const WEAK_RSSI = -75;
 // De ESP32-S3 herstart als de poort opengaat; de firmware heeft een paar seconden nodig.
 const DETECT_TIMEOUT_MS = 15000;
-// Espressif USB Vendor ID (gemeten op TinyTronics UAC v1.4: 0x303a / PID 0x1001).
+// Espressif USB Vendor ID (gemeten op het bordje: 0x303a / PID 0x1001).
 // Filtert Bluetooth en andere niet-Espressif-poorten uit de browserlijst.
 const ESPRESSIF_VID = 0x303a;
 

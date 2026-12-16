@@ -12,7 +12,7 @@ A small ESPHome module that plugs into the CNS connector on the indoor unit's ci
 board. Home Assistant discovers it on your network and shows a climate entity (mode and
 setpoint), vane position selects, and sensors such as outdoor temperature and power.
 
-- **Hardware:** TinyTronics Universal Air Conditioning Controller v1.4 (ESP32-S3), with a
+- **Hardware:** an ESP32-S3 module with 3.3 V/5 V level shifting on the CNS lines, with a
   5-pin JST-XH cable to the CNS connector.
 - **Firmware:** [ESPHome](https://esphome.io) with the
   [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) component,
@@ -48,9 +48,10 @@ Model not listed? Then it has not been tested.
 
 ## Building it yourself
 
-You need the same board and a 5-pin JST-XH cable, soldered to the inner row of five pads
-(`VIN`, `21`, `48`, `34`, `GND`). Check which wire carries 12 V before you plug it in: it
-must go to `VIN`.
+The config expects an ESP32-S3 with 5 V level shifting on the CNS lines: clock on GPIO21,
+MOSI on GPIO48, MISO on GPIO34 (see `mhi-ac.yaml`), and a 5-pin JST-XH cable in the order
+`VIN`, clock, MOSI, MISO, `GND`. The CNS connector supplies 12 V on pin 1: check which wire
+carries it before you plug anything in.
 
 ```bash
 pip install esphome

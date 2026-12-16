@@ -1,7 +1,7 @@
 # open-airco
 
 Browser-installatie en stap-voor-stap-wizard voor ESPHome op MHI-airco's
-(Mitsubishi Heavy Industries), met de TinyTronics Universal Airco Controller V1.4.
+(Mitsubishi Heavy Industries), met een ESP32-S3-module op de CNS-poort.
 Aangemaakt op 2026-12-11 vanuit `esphome/esphome-project-template`.
 
 ## Werkregel (maker, 2026-12-15)
@@ -22,7 +22,7 @@ op 2026-12-15 is dat teruggedraaid. Het Matter-werk staat alleen nog in de git-h
   élke lokale oplossing iets thuis (HomePod/Apple TV, Nest-hub, of HA plus Home
   Assistant Cloud of een eigen tunnel), dus dat was geen argument voor of tegen.
 - Verkoop: de maker soldeert, flasht en zet de dongle in een PETG-behuizing; kant-en-klaar
-  geleverd, via via. Geen support (zoals TinyTronics: je koopt het en zoekt het zelf uit).
+  geleverd, via via. Geen support (je koopt het en zoekt het zelf uit).
   Geen persoonsgegevens van klanten opslaan.
 - Juridisch (onderzocht 2026-12-15, niet afgerond): wie het eindproduct op de markt
   brengt is fabrikant onder de RED en maakt een eigen conformiteitsverklaring; de
@@ -72,11 +72,15 @@ Doel van de pilot: de wizard testen met echte gebruikers.
 - Eén firmware voor alle bordjes: `name_add_mac_suffix: true`, geen secrets in de
   firmware, `project` + `dashboard_import` voor adoptie in HA/ESPHome Device Builder.
 - Licentie: Apache-2.0 (uit het template). hberntsens component is MIT; dat past.
-- Naam en teksten: geen "TinyTronics" of Mitsubishi-logo's gebruiken op een manier die
-  suggereert dat het hun product is.
+- Naam en teksten: geen merknamen of logo's van de leverancier van het bordje of van
+  Mitsubishi gebruiken op een manier die suggereert dat het hun product is.
+- Besluit maker 2026-12-16: merk en type van het bordje noemen we in deze repo niet (ook niet
+  in code-opmerkingen); hier heet het "het bordje" of "ESP32-S3-module". Die details staan in
+  de privé-aantekeningen van de maker. Oude commits bevatten de naam nog (bewust niet
+  herschreven).
 
 ## Hardware (getest bij de maker, SRK35ZS-W)
-- Bordje: TinyTronics Universal Airco Controller V1.4, ESP32-S3.
+- Bordje: ESP32-S3-module met een niveau-omzetter (3,3V/5V) op de CNS-lijnen.
 - Binnenste rij van 5 pads: `VIN (5-24V DC)`, `21`, `48`, `34`, `GND`
   = VIN, SCK, MOSI, MISO, GND. De buitenste rij van 4 is voor een ander merk.
 - CNS-poort op de MHI-print (5-polig, JST-XH): pin 1 = +12V, dan SCL, MOSI, MISO, GND.
@@ -84,7 +88,7 @@ Doel van de pilot: de wizard testen met echte gebruikers.
 - Grootste installatierisico: een DuPont-stekker past twee kanten op (12V op GND).
   Plan: een JST-XH-header met nok op het bordje (2,50 mm tegen 2,54 mm pads; over 5 pinnen
   0,16 mm, eerst proberen) plus een kabel met XH aan beide kanten.
-- SB1 (extra 2,2 kΩ pull-up op MISO): volgens TinyTronics meestal niet nodig. Bij de maker
+- SB1 (extra 2,2 kΩ pull-up op MISO): volgens de leverancier meestal niet nodig. Bij de maker
   werkt een SRK35ZS-W met SB1 open (0 frame-fouten, setpoint binnen 0,5 s bevestigd).
   Standaard open laten; de zelftest moet aangeven wanneer SB1 alsnog nodig is.
 - Testen vóór verzenden (als de maker soldeert): geen kortsluiting tussen naburige pinnen,
@@ -115,9 +119,8 @@ setpoint +1 °C zonder de airco aan te zetten, wachten tot de airco het terugmel
 eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome past.
 
 ## Open punten
-- Is het TinyTronics-bordje zelf CE-gemarkeerd? Bepaalt of verkoop van gesoldeerde
-  bordjes haalbaar is (RED/GPSR). Navragen bij TinyTronics, daarna KvK-adviseur.
-- Mogelijk later: TinyTronics benaderen met behuizing + installatiepagina als pakket.
+- Is het bordje zelf CE-gemarkeerd? Bepaalt of verkoop van gesoldeerde bordjes haalbaar is
+  (RED/GPSR). Navragen bij de leverancier, daarna KvK-adviseur.
 - Andere merken (bijv. Mitsubishi Electric via CN105, ESPHome-component
   `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
 
@@ -220,16 +223,16 @@ Bronnen: README hberntsen/mhi-ac-ctrl-esp32 (officieel getest: SRK25ZS-W, SRK50Z
 en README absalom-muc/MHI-AC-Ctrl (gebruikersmeldingen; daar ook de lijst "Unsupported").
 SRK35ZS-W is door de maker getest. Lijst bijwerken als die READMEs veranderen.
 Web Serial: Chrome/Edge, Firefox vanaf 151; Safari niet (caniuse.com/web-serial).
-Het bordje heeft USB-C; TinyTronics levert geen kabel mee. Besluit maker 2026-12-15: er gaat
+Het bordje heeft USB-C; er zit geen kabel bij. Besluit maker 2026-12-15: er gaat
 geen USB-kabel in de doos; de koper gebruikt een eigen kabel (staat bij "Wat je nodig hebt").
 
-## Testopstelling: tweede UAC als nep-airco (2026-12-16)
+## Testopstelling: tweede bordje als nep-airco (2026-12-16)
 Doel: elke dongle vóór verzending testen zonder echte airco. Er bestaat geen MHI-emulator
 (GitHub-zoektocht leeg); MHI-AC-Trace is alleen een meeluisteraar.
-- Schema UAC V1.4 (TinyTronics-download, `006708_Schematic_Universal_Airco_Controller.zip`,
-  niet in deze repo): CLK (IO21, via 510 Ω), IO48 en IO34 lopen elk via een AO3400A-mosfet
+- Schema van het bordje (download van de leverancier, niet in deze repo; vindplaats in de
+  privé-aantekeningen): CLK (IO21, via 510 Ω), IO48 en IO34 lopen elk via een AO3400A-mosfet
   met 10k pull-up naar 3,3V en naar 5V. Dat is een bidirectionele niveau-omzetter (beide
-  kanten kunnen laag trekken), dus een UAC kan de klok en MOSI ook naar buiten sturen.
+  kanten kunnen laag trekken), dus een tweede bordje kan de klok en MOSI ook naar buiten sturen.
   Header H3: 1 VIN, 2 CLK, 3 IO48, 4 IO34, 5 GND. SB1 = extra 2,2k pull-up op IO34-5V-kant.
 - Aansluiten: 2↔2, 3↔3, 4↔4, 5↔5; VIN (1) niet verbinden als beide via USB stroom krijgen.
 - Protocol (absalom-muc/MHI-AC-Trace SPI.md, ZS-S): airco is master, SPI mode 3 (CPOL=1,

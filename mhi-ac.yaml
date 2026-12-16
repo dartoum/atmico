@@ -1,5 +1,5 @@
 # ESPHome-config voor een MHI-airco (Mitsubishi Heavy Industries) met de
-# TinyTronics Universal Airco Controller V1.4 (ESP32-S3) op de CNS-poort.
+# een ESP32-S3-module (niveau-omzetter naar 5V) op de CNS-poort.
 # Component: hberntsen/mhi-ac-ctrl-esp32 (hardware-SPI).
 #
 # Dit is de kern die Home Assistant / ESPHome Device Builder adopteert. De extra's
