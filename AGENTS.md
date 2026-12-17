@@ -114,11 +114,18 @@ Doel van de pilot: de wizard testen met echte gebruikers.
   Zonder airco aangesloten is "No SPI clock detected" elke 10 s normaal.
 - Meetlat: frame-fouten onder ~10 per dag.
 
-## Zelftest (nog te bouwen)
-Een MISO-probleem geeft geen frame-fouten, maar genegeerde commando's. Test daarom:
-setpoint +1 °C zonder de airco aan te zetten, wachten tot de airco het terugmeldt
-(max ~15 s), terugzetten. Lukt dat niet terwijl lezen wel werkt: MISO-spanning meten en
-eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome past.
+## Zelftest (gebouwd en getest 2026-12-17)
+Een MISO-probleem geeft geen frame-fouten, maar genegeerde commando's. In `atmico.yaml`
+staan nu een knop `Zelftest` (`self_test_button`) en een tekstsensor `Zelftest resultaat`
+(`self_test_result`), beide `entity_category: diagnostic`, gekoppeld aan `script: self_test`
+(`mode: single`). De test controleert `has_received_data()` en `active_mode_get()`, wijzigt
+alleen `target_temperature` (+1 °C, of −1 °C bij 30 °C) zonder de airco aan te zetten, wacht
+max. 15 s op echte terugmelding via MOSI, zet terug en telt nieuwe fouten rechtstreeks via
+`mhi_ac::frame_errors_get()` (zonder de 1-minuut throttle van de sensor).
+Getest in Home Assistant tegen de 5V Arduino Nano nep-airco: normaal (`OK (0.1 s, 0 frame-fouten)`),
+actieve modus uit (`Mislukt: zet Actieve modus eerst aan`), MISO genegeerd (`Mislukt: geen reactie
+op commando (MISO/SB1)` bij 0 fouten), en foute checksum (`Mislukt: frame-fouten (+594)`).
+Bij een MISO/SB1-melding op een echte airco: MISO-spanning meten en eventueel SB1 dichtsolderen.
 
 ## Open punten
 - Is het bordje zelf CE-gemarkeerd? Bepaalt of verkoop van gesoldeerde bordjes haalbaar is
@@ -216,8 +223,8 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
    "GitHub Actions"; eerste release 26.12.1 gepubliceerd, wizard live op
    https://dartoum.github.io/atmico/ (voorheen open-airco). Nieuwe release: concept nakijken (notes
    komen in het manifest), dan Actions → Release.
-2. ~~Wizard-pagina~~ (eerste versie 2026-12-11). Open: tekeningen op foto's baseren,
-   zelftest (stap 5) bouwen.
+2. ~~Wizard-pagina~~ (eerste versie 2026-12-11) en ~~zelftest~~ (2026-12-17). Open:
+   tekeningen op foto's baseren.
 3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.
 
 ## Werkende modellen (startscherm, 2026-12-15)

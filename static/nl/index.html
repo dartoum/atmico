@@ -651,7 +651,6 @@
     <!-- Stap 5: testen -->
     <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
       <h1 class="step-title" id="stap-5-titel" tabindex="-1">Testen</h1>
-      <!-- Automatische zelftest nog te bouwen (zie AGENTS.md). -->
 
       <ol class="frames">
         <li class="frame">
@@ -679,12 +678,12 @@
                 <path class="d-on-signal" d="M290 128v-8M285 123l5-5 5 5"/>
               </svg>
             </div>
-            <figcaption>Zet de airco aan vanuit Home Assistant en zet de temperatuur een graad hoger. Binnen een paar seconden piept de airco of gaat de klep open, en toont Home Assistant de nieuwe temperatuur.</figcaption>
+            <figcaption>Open de apparaatpagina van Atmico in Home Assistant en druk onder <strong>Diagnose</strong> op <strong>Zelftest</strong>. De module past de temperatuur kort met 1 °C aan (zonder de airco aan te zetten), wacht op bevestiging van de airco en zet hem direct terug. Binnen een paar seconden staat er <strong>OK</strong> bij <strong>Zelftest resultaat</strong>.</figcaption>
           </figure>
         </li>
       </ol>
 
-      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Werkt dat? Dan ben je klaar. Je airco staat in Home Assistant.</span></p>
+      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Staat er OK met 0 frame-fouten? Dan ben je klaar. Je airco staat in Home Assistant.</span></p>
 
       <p class="note"><strong>Later ander wifi-wachtwoord?</strong> Haal de module (met de groep
         uit) uit de airco, sluit hem aan op je laptop en doorloop stap 2 opnieuw.</p>
@@ -692,9 +691,13 @@
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-        <p><strong>Home Assistant toont de airco, maar hij reageert niet.</strong> Kijk bij de module
-          naar <strong>Frame-fouten</strong>. Loopt dat getal snel op, of verandert de temperatuur
-          niet op de airco, haal de module er dan weer uit en meld het op
+        <p><strong>Geen signaal van airco.</strong> Zet de groep uit en controleer of de stekker
+          helemaal in de CNS-aansluiting zit.</p>
+        <p><strong>Zet Actieve modus eerst aan.</strong> Zet op dezelfde apparaatpagina
+          <strong>Actieve modus</strong> aan en druk opnieuw op <strong>Zelftest</strong>.</p>
+        <p><strong>Geen reactie op commando (MISO/SB1) of veel frame-fouten.</strong> De module
+          leest de airco niet goed uit of commando's komen niet aan. Haal de module (met de groep
+          uit) weer uit de airco en meld het resultaat op
           <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
       </div>
       </details>

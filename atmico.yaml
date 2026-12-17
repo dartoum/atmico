@@ -41,6 +41,28 @@ api:
   on_client_disconnected:
     - script.execute: turn_off_delayed
 
+globals:
+  - id: selftest_orig_temp
+    type: float
+    restore_value: no
+    initial_value: 'NAN'
+  - id: selftest_test_temp
+    type: float
+    restore_value: no
+    initial_value: 'NAN'
+  - id: selftest_err_before
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: selftest_start_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: selftest_step1_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+
 script:
   - id: turn_off_delayed
     mode: single
@@ -53,6 +75,100 @@ script:
                 state_subscription_only: true
           then:
             - switch.turn_off: active_mode
+
+  # Zelftest voor MISO/commando's (zonder de airco aan te zetten): wijzigt het setpoint
+  # met 1 °C, wacht op terugmelding van de airco via MOSI (max 15 s) en zet het terug.
+  # Een MISO/SB1-probleem geeft 0 frame-fouten maar wel genegeerde commando's.
+  - id: self_test
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: 'return !mhi_ac::spi_state.has_received_data() || std::isnan(id(airco).target_temperature);'
+          then:
+            - text_sensor.template.publish:
+                id: self_test_result
+                state: "Mislukt: geen signaal van airco"
+            - logger.log:
+                level: WARN
+                tag: selftest
+                format: "Mislukt: geen signaal van airco"
+            - script.stop
+      - if:
+          condition:
+            lambda: 'return !mhi_ac::active_mode_get();'
+          then:
+            - text_sensor.template.publish:
+                id: self_test_result
+                state: "Mislukt: zet Actieve modus eerst aan"
+            - logger.log:
+                level: WARN
+                tag: selftest
+                format: "Mislukt: actieve modus staat uit"
+            - script.stop
+      - lambda: |-
+          id(selftest_orig_temp) = id(airco).target_temperature;
+          id(selftest_test_temp) = (id(selftest_orig_temp) >= 30.0f)
+            ? (id(selftest_orig_temp) - 1.0f)
+            : (id(selftest_orig_temp) + 1.0f);
+          id(selftest_err_before) = mhi_ac::frame_errors_get();
+          id(selftest_start_ms) = millis();
+          id(self_test_result).publish_state("Bezig...");
+          ESP_LOGI("selftest", "Start: setpoint %.1f -> %.1f C (fouten vooraf: %u)",
+                   id(selftest_orig_temp), id(selftest_test_temp),
+                   (unsigned) id(selftest_err_before));
+          auto call = id(airco).make_call();
+          call.set_target_temperature(id(selftest_test_temp));
+          call.perform();
+      - wait_until:
+          condition:
+            lambda: 'return fabsf(id(airco).target_temperature - id(selftest_test_temp)) < 0.25f;'
+          timeout: 15s
+      - if:
+          condition:
+            lambda: 'return fabsf(id(airco).target_temperature - id(selftest_test_temp)) >= 0.25f;'
+          then:
+            - lambda: |-
+                uint32_t err_delta = mhi_ac::frame_errors_get() - id(selftest_err_before);
+                char buf[96];
+                if (err_delta > 0) {
+                  snprintf(buf, sizeof(buf), "Mislukt: frame-fouten (+%u)", (unsigned) err_delta);
+                } else {
+                  snprintf(buf, sizeof(buf), "Mislukt: geen reactie op commando (MISO/SB1)");
+                }
+                id(self_test_result).publish_state(buf);
+                ESP_LOGW("selftest", "%s", buf);
+            - script.stop
+      - lambda: |-
+          id(selftest_step1_ms) = millis() - id(selftest_start_ms);
+          ESP_LOGI("selftest", "Setpoint bevestigd na %u ms, terugzetten naar %.1f C",
+                   (unsigned) id(selftest_step1_ms), id(selftest_orig_temp));
+          auto call = id(airco).make_call();
+          call.set_target_temperature(id(selftest_orig_temp));
+          call.perform();
+      - wait_until:
+          condition:
+            lambda: 'return fabsf(id(airco).target_temperature - id(selftest_orig_temp)) < 0.25f;'
+          timeout: 15s
+      - lambda: |-
+          uint32_t err_delta = mhi_ac::frame_errors_get() - id(selftest_err_before);
+          char buf[96];
+          if (fabsf(id(airco).target_temperature - id(selftest_orig_temp)) >= 0.25f) {
+            snprintf(buf, sizeof(buf), "Mislukt: terugzetten niet bevestigd (fouten +%u)",
+                     (unsigned) err_delta);
+            id(self_test_result).publish_state(buf);
+            ESP_LOGW("selftest", "%s", buf);
+          } else if (err_delta > 0) {
+            snprintf(buf, sizeof(buf), "Waarschuwing: gelukt in %.1f s, maar +%u frame-fouten",
+                     id(selftest_step1_ms) / 1000.0f, (unsigned) err_delta);
+            id(self_test_result).publish_state(buf);
+            ESP_LOGW("selftest", "%s", buf);
+          } else {
+            snprintf(buf, sizeof(buf), "OK (%.1f s, 0 frame-fouten)",
+                     id(selftest_step1_ms) / 1000.0f);
+            id(self_test_result).publish_state(buf);
+            ESP_LOGI("selftest", "%s", buf);
+          }
 
 # Draadloze updates. Na het koppelen zijn die versleuteld met de api-sleutel.
 ota:
@@ -130,3 +246,18 @@ sensor:
     # Verbruik volgens de airco zelf, in stappen van 0,25 kWh.
     energy_used:
       name: "Energieverbruik"
+
+button:
+  - platform: template
+    id: self_test_button
+    name: "Zelftest"
+    entity_category: diagnostic
+    on_press:
+      - script.execute: self_test
+
+text_sensor:
+  - platform: template
+    id: self_test_result
+    name: "Zelftest resultaat"
+    entity_category: diagnostic
+    update_interval: never

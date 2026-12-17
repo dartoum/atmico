@@ -605,7 +605,6 @@
     <!-- Step 5: testing -->
     <section class="step" id="stap-5" data-step="5" aria-labelledby="stap-5-titel">
       <h1 class="step-title" id="stap-5-titel" tabindex="-1">Test</h1>
-      <!-- Automatic self-test still to be built (see AGENTS.md). -->
 
       <ol class="frames">
         <li class="frame">
@@ -626,12 +625,12 @@
                 <path class="d-on-signal" d="M290 128v-8M285 123l5-5 5 5"/>
               </svg>
             </div>
-            <figcaption>Turn the air conditioner on from Home Assistant and raise the temperature by one degree. Within a few seconds the unit beeps or opens its flap, and Home Assistant shows the new temperature.</figcaption>
+            <figcaption>Open the Atmico device page in Home Assistant and press <strong>Zelftest</strong> (self-test) under <strong>Diagnostic</strong>. The module briefly changes the setpoint by 1 °C (without turning the unit on), waits for the air conditioner to confirm, and restores it. Within a few seconds <strong>Zelftest resultaat</strong> (self-test result) shows <strong>OK</strong>.</figcaption>
           </figure>
         </li>
       </ol>
 
-      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Does that work? Then you are done. Your air conditioner is in Home Assistant.</span></p>
+      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Does it show OK with 0 frame errors? Then you are done. Your air conditioner is in Home Assistant.</span></p>
 
       <p class="note"><strong>Changed your Wi-Fi password later?</strong> Remove the module (with
         the circuit breaker off), connect it to your laptop and repeat step 2.</p>
@@ -639,10 +638,14 @@
       <details>
         <summary>Not working?</summary>
         <div class="details-body">
-        <p><strong>Home Assistant shows the air conditioner, but it does not respond.</strong> Look at
-          <strong>Frame-fouten</strong> (frame errors) on the module. If that number rises fast, or
-          the temperature on the unit does not change, take the module out again and report it on
-          <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+        <p><strong>No signal from air conditioner (geen signaal van airco).</strong> Switch off the
+          circuit breaker and check that the plug is pushed all the way into the CNS connector.</p>
+        <p><strong>Active mode is off (zet Actieve modus eerst aan).</strong> Turn on
+          <strong>Actieve modus</strong> (active mode) on the same device page and press
+          <strong>Zelftest</strong> again.</p>
+        <p><strong>No response to command (MISO/SB1) or frame errors.</strong> The module is not
+          communicating cleanly with the unit. Remove the module (with the circuit breaker off) and
+          report the result on <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
       </div>
       </details>
 
