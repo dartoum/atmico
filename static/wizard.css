@@ -1,4 +1,4 @@
-/* Wizard voor de MHI-airco-module.
+/* Wizard voor Atmico (MHI-airco-module).
    Geen designsysteem als library (één statische pagina, geen build): de tokens volgen het
    standaardthema "neutral" van shadcn/ui (ui.shadcn.com/docs/theming), in gewone CSS.
    Componenten gebruiken alleen deze variabelen. Richting: neutraal, strak, één accent

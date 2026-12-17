@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taal kiezen · Choose language – MHI airco</title>
+  <title>Taal kiezen · Choose language – Atmico</title>
   <link rel="alternate" hreflang="nl" href="nl/">
   <link rel="alternate" hreflang="en" href="en/">
   <script>
@@ -11,18 +11,18 @@
     // Zelfde sleutel als in wizard.js.
     (function () {
       var lang = null;
-      try { lang = localStorage.getItem('open-airco-taal'); } catch (e) { /* privémodus */ }
+      try { lang = localStorage.getItem('atmico-taal'); } catch (e) { /* privémodus */ }
       if (lang === 'nl' || lang === 'en') location.replace(lang + '/' + location.hash);
     })();
   </script>
-  <script>try{var t=localStorage.getItem("open-airco-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("atmico-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="wizard.css">
   <script src="theme.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
-      <p class="product">MHI airco · Home Assistant</p>
+      <p class="product">Atmico</p>
     </div>
   </header>
 

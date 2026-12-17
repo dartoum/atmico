@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connect an MHI air conditioner to Home Assistant</title>
+  <title>Atmico – Connect an MHI air conditioner to Home Assistant</title>
   <meta name="description" content="Install the air conditioner module in five steps: terms, Wi-Fi, fitting, adding to Home Assistant and testing.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="alternate" hreflang="nl" href="../nl/">
   <link rel="alternate" hreflang="en" href="./">
-  <script>try{var t=localStorage.getItem("open-airco-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("atmico-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="../wizard.css">
   <script src="../theme.js" defer></script>
   <script type="module" src="../wifi.js"></script>
@@ -50,7 +50,7 @@
   <header class="topbar">
     <div class="wrap">
       <div class="topbar-row">
-        <p class="product">Connect an MHI air conditioner to Home Assistant</p>
+        <p class="product">Atmico</p>
         <a class="lang-switch" id="lang-switch" href="../nl/" hreflang="nl" lang="nl">Nederlands</a>
       </div>
       <div class="progress" id="progress" hidden>
@@ -528,7 +528,7 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant with a discovered device MHI airco and a button to add it">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant with a discovered device Atmico and a button to add it">
                 <rect class="d-soft" x="48" y="22" width="268" height="148" rx="10"/>
                 <rect class="d-body" x="44" y="18" width="268" height="148" rx="10"/>
                 <path class="d-soft" d="M46 28a8 8 0 0 1 8-8h42v144H54a8 8 0 0 1-8-8z"/>
@@ -540,13 +540,13 @@
                 <rect class="d-signal-soft" x="114" y="56" width="178" height="88" rx="8"/>
                 <circle class="d-body" cx="138" cy="84" r="12"/>
                 <path class="d-thin" d="M132 85l6-5 6 5M134 84v6h8v-6"/>
-                <text class="d-text" x="158" y="83">MHI airco</text>
+                <text class="d-text" x="158" y="83">Atmico</text>
                 <rect class="d-soft" x="158" y="90" width="72" height="6" rx="3"/>
                 <rect class="d-signal-fill" x="218" y="110" width="60" height="22" rx="5"/>
                 <path class="d-on-signal" d="M248 115v12M242 121h12"/>
               </svg>
             </div>
-            <figcaption>Go to <strong>Settings → Devices &amp; services</strong>. Under <strong>Discovered</strong> you will see <strong>MHI airco</strong> followed by the code from step 2. Click <strong>Add</strong>.</figcaption>
+            <figcaption>Go to <strong>Settings → Devices &amp; services</strong>. Under <strong>Discovered</strong> you will see <strong>Atmico</strong> followed by the code from step 2. Click <strong>Add</strong>.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -574,12 +574,12 @@
       <details>
         <summary>Not working?</summary>
         <div class="details-body">
-        <p><strong>MHI airco is not under Discovered.</strong> Check that Home Assistant and the
+        <p><strong>Atmico is not under Discovered.</strong> Check that Home Assistant and the
           module are on the same Wi-Fi network, and wait a few minutes. If the Wi-Fi at the air
           conditioner is weak, Home Assistant will not find the module; an access point closer to the
           unit helps.</p>
         <p><strong>Home Assistant asks for a key.</strong> That should not happen. Report it on
-          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+          <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
       </div>
       </details>
 
@@ -629,7 +629,7 @@
         <p><strong>Home Assistant shows the air conditioner, but it does not respond.</strong> Look at
           <strong>Frame-fouten</strong> (frame errors) on the module. If that number rises fast, or
           the temperature on the unit does not change, take the module out again and report it on
-          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+          <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
       </div>
       </details>
 
@@ -641,7 +641,7 @@
 
   <footer>
     <div class="wrap">
-      <p>Open source: <a href="https://github.com/dartoum/open-airco">source code on GitHub</a>,
+      <p>Open source: <a href="https://github.com/dartoum/atmico">source code on GitHub</a>,
         built with <a href="https://esphome.io">ESPHome</a> and
         <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>.
         Not affiliated with Mitsubishi Heavy Industries.</p>

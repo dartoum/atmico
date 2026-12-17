@@ -1,9 +1,9 @@
-# open-airco
+# Atmico
 
 Control a Mitsubishi Heavy Industries (MHI) air conditioner from Home Assistant, locally,
 through the unit's CNS connector. No cloud, no MHI Wi-Fi adapter.
 
-**Got a module? Start the setup wizard: <https://dartoum.github.io/open-airco/>**
+**Got a module? Start the setup wizard: <https://dartoum.github.io/atmico/>**
 (Dutch and English; needs Chrome, Edge or Firefox on a laptop, because it uses Web Serial.)
 
 ## What it is
@@ -40,8 +40,8 @@ Model not listed? Then it has not been tested.
 
 | Path | What |
 |---|---|
-| `mhi-ac.yaml` | Core ESPHome config. This is what ESPHome Device Builder adopts. |
-| `mhi-ac.factory.yaml` | Factory firmware: the core plus Improv Serial, project info and HTTP updates. |
+| `atmico-mhi.yaml` | Core ESPHome config. This is what ESPHome Device Builder adopts. |
+| `atmico-mhi.factory.yaml` | Factory firmware: the core plus Improv Serial, project info and HTTP updates. |
 | `static/` | The setup wizard (plain HTML/CSS/JS, published with GitHub Pages). |
 | `.github/workflows/` | Build the firmware, draft releases, publish the wizard and the update manifest. |
 | `AGENTS.md` | Design decisions and their reasons (in Dutch). |
@@ -49,13 +49,13 @@ Model not listed? Then it has not been tested.
 ## Building it yourself
 
 The config expects an ESP32-S3 with 5 V level shifting on the CNS lines: clock on GPIO21,
-MOSI on GPIO48, MISO on GPIO34 (see `mhi-ac.yaml`), and a 5-pin JST-XH cable in the order
+MOSI on GPIO48, MISO on GPIO34 (see `atmico-mhi.yaml`), and a 5-pin JST-XH cable in the order
 `VIN`, clock, MOSI, MISO, `GND`. The CNS connector supplies 12 V on pin 1: check which wire
 carries it before you plug anything in.
 
 ```bash
 pip install esphome
-esphome run mhi-ac.factory.yaml --device /dev/ttyACM0
+esphome run atmico-mhi.factory.yaml --device /dev/ttyACM0
 ```
 
 Opening the unit and connecting anything to it is at your own risk, and may affect the

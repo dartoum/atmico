@@ -1,8 +1,10 @@
-# open-airco
+# Atmico (voorheen open-airco)
 
 Browser-installatie en stap-voor-stap-wizard voor ESPHome op MHI-airco's
 (Mitsubishi Heavy Industries), met een ESP32-S3-module op de CNS-poort.
 Aangemaakt op 2026-12-11 vanuit `esphome/esphome-project-template`.
+Hernoemd naar **Atmico** op 2026-12-17 (vóór uitlevering van klantbordjes; geen conflicten
+gevonden in smart home, HVAC, Homey App Store of GitHub; BOIP/EUIPO nog onbevestigd).
 
 ## Werkregel (maker, 2026-12-15)
 Alles opzoeken, geen aannames en niet alleen op eigen kennis werken. Elke bewering over
@@ -125,9 +127,9 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
 
 ## Firmware in deze repo
-- `mhi-ac.yaml` = kern die HA/Device Builder adopteert; `mhi-ac.factory.yaml` = wat de
+- `atmico-mhi.yaml` = kern die HA/Device Builder adopteert; `atmico-mhi.factory.yaml` = wat de
   pagina flasht (improv_serial, project, dashboard_import, update via http_request).
-  Manifest: `firmware/mhi-ac.manifest.json` (geen combined-name, één chip).
+  Manifest: `firmware/atmico.manifest.json` (geen combined-name, één chip).
 - `api: encryption:` zonder sleutel: HA stelt hem in bij het koppelen. OTA-encryptie
   is daarom niet verplicht gemaakt in de firmware (er is bij het bouwen geen sleutel).
 - Bewust weggelaten t.o.v. het template: `esp32_improv` (BLE, `authorizer: none`) — wifi
@@ -163,7 +165,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - Licht/donker (wens maker, 2026-12-15): ronde knop rechtsonder (`theme.js`), maan in licht,
   zon in donker (icoon toont waar je heen gaat), toegankelijke naam per taal. Standaard
   volgt het systeem; een klik zet `data-theme` op `<html>` en onthoudt dat in localStorage
-  (`open-airco-thema`). Een inline script in de head zet het vóór het tekenen (geen flits).
+  (`atmico-thema`). Een inline script in de head zet het vóór het tekenen (geen flits).
   Donkere tokens staan daarom twee keer in `wizard.css` (media query en `[data-theme]`):
   bij wijzigen beide aanpassen.
 - Eén stap per scherm; de stap staat in de URL (`#stap-3`), zodat je op de telefoon verder
@@ -174,7 +176,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   adres van stap 3 voor wie op de telefoon verder wil.
 - Voorwaarden: "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel: geen vooraf
   uitgeschakelde knop). Ontbreekt een vinkje: foutsamenvatting met focus, en per vinkje
-  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 3 sinds 2026-12-15: alleen
+  "Nog niet aangevinkt". Akkoord staat in localStorage (`atmico-voorwaarden`, versie 3 sinds 2026-12-15: alleen
   nog HA, groep uit, eigen risico; garantie en geen helpdesk staan wel in de volledige
   voorwaarden);
   `#stap-2` zonder akkoord stuurt terug naar stap 1. Bij een inhoudelijke wijziging van de
@@ -194,7 +196,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   `en/index.html`, delen css/js. `index.html` is een taalkeuzescherm (wens maker: eerst de
   taal kiezen). W3C i18n en NN/g raden een verplicht keuzescherm af en adviseren de taal van
   de browser als standaard; compromis: één keer kiezen, de browsertaal staat bovenaan als
-  primaire knop, keuze in localStorage (`open-airco-taal`), daarna stuurt `/` meteen door
+  primaire knop, keuze in localStorage (`atmico-taal`), daarna stuurt `/` meteen door
   met de stap uit de URL (`/#stap-3` → `/nl/#stap-3`). De wizard slaat de taal ook op bij
   openen, dus de taalwissel rechtsboven telt als nieuwe keuze. Scripts kiezen tekst op `<html lang>`. Taalkeuze rechts
   in de kop als link in de eigen taal ("English"/"Nederlands", geen vlag), houdt `#stap-N`
@@ -203,8 +205,8 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   vertaling erbij.
 - Privacy: korte regel op het startscherm (wachtwoord via de kabel, alleen eigen HA, maker
   ontvangt niets). De volledige voorwaarden noemen GitHub (IP-adres).
-- Projectnaam `MHI-airco.module` (ESPHome eist een punt). Niet meer wijzigen zodra er
-  bordjes in gebruik zijn.
+- Projectnaam `Atmico.mhi` (ESPHome eist een punt; voorheen `MHI-airco.module`). Niet meer
+  wijzigen zodra er bordjes in gebruik zijn.
 - Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
 - Nog te controleren bij de pilot: teksten in HA bij het koppelen, en of HA de api-sleutel
   instelt zonder handeling van de gebruiker. Mogelijk later: QR-code naar stap 3.
@@ -212,7 +214,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 ## Volgende stappen
 1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Pages staat op
    "GitHub Actions"; eerste release 26.12.1 gepubliceerd, wizard live op
-   https://dartoum.github.io/open-airco/. Nieuwe release: concept nakijken (notes
+   https://dartoum.github.io/atmico/ (voorheen open-airco). Nieuwe release: concept nakijken (notes
    komen in het manifest), dan Actions → Release.
 2. ~~Wizard-pagina~~ (eerste versie 2026-12-11). Open: tekeningen op foto's baseren,
    zelftest (stap 5) bouwen.
@@ -255,7 +257,7 @@ Wens maker: de module makkelijk terugvinden in HA. Een eigen naam instellen kan 
 eigen component: Improv heeft "Set Device Name" (0x06), maar ESPHome's improv_serial doet er
 niets mee (alleen `next_url`, `uart_id`), en `name`/`friendly_name` liggen vast bij het bouwen.
 Daarom: na "Verbonden" toont wifi.js de naam die HA ziet. Improv "device info" geeft de
-hostnaam (`mhi-ac-df3b60`, gemeten op het bordje); ESPHome zet hetzelfde MAC-stukje achter de
-friendly_name (esphome/core/application.h), dus de wizard toont "MHI airco df3b60". Stap 4:
-"MHI airco met de code uit stap 2" toevoegen, daarna in HA een naam en ruimte geven.
+hostnaam (`atmico-df3b60`, voorheen `mhi-ac-df3b60`); ESPHome zet hetzelfde MAC-stukje achter de
+friendly_name (esphome/core/application.h), dus de wizard toont "Atmico df3b60". Stap 4:
+"Atmico met de code uit stap 2" toevoegen, daarna in HA een naam en ruimte geven.
 

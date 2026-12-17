@@ -3,9 +3,9 @@
 // Zonder JavaScript staan alle stappen gewoon onder elkaar.
 (function () {
   const TOTAL = 5;
-  const STORAGE_KEY = 'mhi-ac-voorwaarden';
+  const STORAGE_KEY = 'atmico-voorwaarden';
   const AGREEMENT_VERSION = '3'; // 3: garantie- en helpdeskvinkje eruit (2026-12-15)
-  const LANG_KEY = 'open-airco-taal'; // ook in index.html (keuzescherm)
+  const LANG_KEY = 'atmico-taal'; // ook in index.html (keuzescherm)
   // Tweetalig: index.html (nl) en en/index.html (en) delen dit script.
   const EN = document.documentElement.lang.startsWith('en');
   const T = EN ? {
@@ -59,7 +59,7 @@
     progressItems.forEach((li, i) => {
       li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
     });
-    document.title = `${step.querySelector('.step-title').textContent} – ${EN ? 'MHI air conditioner' : 'MHI airco'}`;
+    document.title = `${step.querySelector('.step-title').textContent} – Atmico`;
 
     if (moveFocus) {
       window.scrollTo(0, 0);

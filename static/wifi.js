@@ -329,12 +329,12 @@ async function submit(event) {
   }
 
   finished = true;
-  // Improv "device info" geeft de hostnaam (mhi-ac-df3b60). HA toont de friendly_name met
-  // hetzelfde MAC-stukje erachter ("MHI airco df3b60", ESPHome application.h). Zo herken je
+  // Improv "device info" geeft de hostnaam (atmico-df3b60). HA toont de friendly_name met
+  // hetzelfde MAC-stukje erachter ("Atmico df3b60", ESPHome application.h). Zo herken je
   // de module in HA, ook als er meer zijn. Andere vorm: toon de naam zoals hij is.
   const rawName = improv && improv.info && improv.info.name;
-  const suffix = rawName && /^mhi-ac-([0-9a-f]{6})$/.exec(rawName);
-  const moduleName = suffix ? `MHI airco ${suffix[1]}` : rawName;
+  const suffix = rawName && /^atmico-([0-9a-f]{6})$/.exec(rawName);
+  const moduleName = suffix ? `Atmico ${suffix[1]}` : rawName;
   await closePort();
   ui.form.hidden = true;
   setStatus('');

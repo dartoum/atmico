@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MHI airco koppelen aan Home Assistant</title>
+  <title>Atmico – MHI airco koppelen aan Home Assistant</title>
   <meta name="description" content="Installeer de airco-module in vijf stappen: voorwaarden, wifi, inbouwen, koppelen en controleren.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="alternate" hreflang="nl" href="./">
   <link rel="alternate" hreflang="en" href="../en/">
-  <script>try{var t=localStorage.getItem("open-airco-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("atmico-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="../wizard.css">
   <script src="../theme.js" defer></script>
   <script type="module" src="../wifi.js"></script>
@@ -50,7 +50,7 @@
   <header class="topbar">
     <div class="wrap">
       <div class="topbar-row">
-        <p class="product">MHI airco koppelen aan Home Assistant</p>
+        <p class="product">Atmico</p>
         <a class="lang-switch" id="lang-switch" href="../en/" hreflang="en" lang="en">English</a>
       </div>
       <div class="progress" id="progress" hidden>
@@ -565,7 +565,7 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant met een ontdekt apparaat MHI airco en een knop om toe te voegen">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant met een ontdekt apparaat Atmico en een knop om toe te voegen">
                 <!-- App-venster -->
                 <rect class="d-soft" x="48" y="22" width="268" height="148" rx="10"/>
                 <rect class="d-body" x="44" y="18" width="268" height="148" rx="10"/>
@@ -581,14 +581,14 @@
                 <rect class="d-signal-soft" x="114" y="56" width="178" height="88" rx="8"/>
                 <circle class="d-body" cx="138" cy="84" r="12"/>
                 <path class="d-thin" d="M132 85l6-5 6 5M134 84v6h8v-6"/>
-                <text class="d-text" x="158" y="83">MHI airco</text>
+                <text class="d-text" x="158" y="83">Atmico</text>
                 <rect class="d-soft" x="158" y="90" width="72" height="6" rx="3"/>
                 <!-- Knop Toevoegen -->
                 <rect class="d-signal-fill" x="218" y="110" width="60" height="22" rx="5"/>
                 <path class="d-on-signal" d="M248 115v12M242 121h12"/>
               </svg>
             </div>
-            <figcaption>Ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>. Bij <strong>Ontdekt</strong> staat <strong>MHI airco</strong> met de code uit stap 2 erachter. Klik op <strong>Toevoegen</strong>.</figcaption>
+            <figcaption>Ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>. Bij <strong>Ontdekt</strong> staat <strong>Atmico</strong> met de code uit stap 2 erachter. Klik op <strong>Toevoegen</strong>.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -620,12 +620,12 @@
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-        <p><strong>MHI airco staat niet bij Ontdekt.</strong> Controleer dat Home Assistant en de
+        <p><strong>Atmico staat niet bij Ontdekt.</strong> Controleer dat Home Assistant en de
           module op hetzelfde wifi-netwerk zitten, en wacht een paar minuten. Is de wifi bij de
           airco zwak, dan vindt Home Assistant de module niet; een access point dichter bij de airco
           helpt.</p>
         <p><strong>Home Assistant vraagt om een sleutel.</strong> Dat hoort niet te gebeuren. Meld
-          het op <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+          het op <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
       </div>
       </details>
 
@@ -682,7 +682,7 @@
         <p><strong>Home Assistant toont de airco, maar hij reageert niet.</strong> Kijk bij de module
           naar <strong>Frame-fouten</strong>. Loopt dat getal snel op, of verandert de temperatuur
           niet op de airco, haal de module er dan weer uit en meld het op
-          <a href="https://github.com/dartoum/open-airco/issues">GitHub</a>.</p>
+          <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
       </div>
       </details>
 
@@ -694,7 +694,7 @@
 
   <footer>
     <div class="wrap">
-      <p>Open-source: <a href="https://github.com/dartoum/open-airco">broncode op GitHub</a>,
+      <p>Open-source: <a href="https://github.com/dartoum/atmico">broncode op GitHub</a>,
         gebouwd met <a href="https://esphome.io">ESPHome</a> en
         <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>.
         Niet gelieerd aan Mitsubishi Heavy Industries.</p>

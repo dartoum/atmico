@@ -1,17 +1,17 @@
-# Fabrieksfirmware: wat de maker vóór verzending flasht. Laadt de kern (mhi-ac.yaml)
+# Fabrieksfirmware: wat de maker vóór verzending flasht. Laadt de kern (atmico-mhi.yaml)
 # en voegt toe wat alleen voor de eerste installatie en updates nodig is.
 packages:
-  core: !include mhi-ac.yaml
+  core: !include atmico-mhi.yaml
 
 esphome:
   # Projectherkenning voor adoptie en updates.
   project:
-    name: MHI-airco.module
+    name: Atmico.mhi
     version: dev  # De GitHub-workflows vervangen dit door de releaseversie.
 
 # Bij adoptie in ESPHome Device Builder komt alleen de kern mee, zonder deze extra's.
 dashboard_import:
-  package_import_url: github://dartoum/open-airco/mhi-ac.yaml@main
+  package_import_url: github://dartoum/atmico/atmico-mhi.yaml@main
 
 # Wifi instellen via USB vanuit de wizard (static/wifi.js, Improv Serial).
 improv_serial:
@@ -25,4 +25,4 @@ ota:
 update:
   - platform: http_request
     name: Firmware
-    source: https://dartoum.github.io/open-airco/firmware/mhi-ac.manifest.json
+    source: https://dartoum.github.io/atmico/firmware/atmico.manifest.json

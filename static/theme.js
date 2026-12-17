@@ -3,7 +3,7 @@
 // data-theme wordt al in de <head> gezet, zodat de pagina niet eerst in de verkeerde
 // kleur flitst. De iconen zijn vaste SVG (geen invoer van buiten).
 (function () {
-  const KEY = 'open-airco-thema';
+  const KEY = 'atmico-thema';
   const root = document.documentElement;
   const EN = root.lang.startsWith('en');
   const media = window.matchMedia('(prefers-color-scheme: dark)');

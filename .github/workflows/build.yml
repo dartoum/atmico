@@ -28,7 +28,7 @@ jobs:
       #### Modify below here to match your project ####
       # Every *.factory.yaml in the repo is discovered automatically. There is
       # only one (ESP32-S3), so no combined-name: the manifest is named after
-      # esphome -> name, i.e. firmware/mhi-ac.manifest.json.
+      # esphome -> name, i.e. firmware/atmico.manifest.json.
       # Same version as tested on hardware; encrypted OTA needs >= 2026.9.0.
       esphome-version: 2026.11.2
       #### Modify above here to match your project ####
