@@ -1,7 +1,7 @@
-# Fabrieksfirmware: wat de maker vóór verzending flasht. Laadt de kern (atmico-mhi.yaml)
+# Fabrieksfirmware: wat de maker vóór verzending flasht. Laadt de kern (atmico.yaml)
 # en voegt toe wat alleen voor de eerste installatie en updates nodig is.
 packages:
-  core: !include atmico-mhi.yaml
+  core: !include atmico.yaml
 
 esphome:
   # Projectherkenning voor adoptie en updates.
@@ -11,7 +11,7 @@ esphome:
 
 # Bij adoptie in ESPHome Device Builder komt alleen de kern mee, zonder deze extra's.
 dashboard_import:
-  package_import_url: github://dartoum/atmico/atmico-mhi.yaml@main
+  package_import_url: github://dartoum/atmico/atmico.yaml@main
 
 # Wifi instellen via USB vanuit de wizard (static/wifi.js, Improv Serial).
 improv_serial:

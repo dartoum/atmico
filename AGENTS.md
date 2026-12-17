@@ -127,7 +127,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
 
 ## Firmware in deze repo
-- `atmico-mhi.yaml` = kern die HA/Device Builder adopteert; `atmico-mhi.factory.yaml` = wat de
+- `atmico.yaml` = kern die HA/Device Builder adopteert; `atmico.factory.yaml` = wat de
   pagina flasht (improv_serial, project, dashboard_import, update via http_request).
   Manifest: `firmware/atmico.manifest.json` (geen combined-name, één chip).
 - `api: encryption:` zonder sleutel: HA stelt hem in bij het koppelen. OTA-encryptie

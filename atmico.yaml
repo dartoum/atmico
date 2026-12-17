@@ -4,7 +4,7 @@
 #
 # Dit is de kern die Home Assistant / ESPHome Device Builder adopteert. De extra's
 # voor de eerste installatie (improv_serial, project, updates) staan in
-# atmico-mhi.factory.yaml. Eén firmware voor alle bordjes: geen secrets, en de naam
+# atmico.factory.yaml. Eén firmware voor alle bordjes: geen secrets, en de naam
 # krijgt automatisch een stukje van het MAC-adres erachter.
 
 esphome:
