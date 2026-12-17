@@ -69,9 +69,16 @@ password goes to the module over the USB cable and nowhere else.
 
 ## License and credits
 
-Apache License 2.0, see [LICENSE](LICENSE). Built on ESPHome,
-[hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) and the
-protocol work of [absalom-muc](https://github.com/absalom-muc/MHI-AC-Ctrl). Started from
-the [ESPHome project template](https://github.com/esphome/esphome-project-template).
+This repository uses a split license (see [LICENSE](LICENSE)):
+
+- **Firmware config, workflows and test tools** (`atmico.yaml`, `atmico.factory.yaml`,
+  `.github/`, `tester/`): Apache License 2.0 ([LICENSE-APACHE](LICENSE-APACHE)).
+  Compiled firmware builds on [ESPHome](https://esphome.io) (MIT / GPLv3 C++ runtime),
+  [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32) (MIT) and
+  the protocol work of [absalom-muc](https://github.com/absalom-muc/MHI-AC-Ctrl). Started
+  from the [ESPHome project template](https://github.com/esphome/esphome-project-template).
+- **Setup wizard, copy, illustrations and branding** (`static/`, excluding
+  `static/lib/improv-serial/`): All Rights Reserved ([static/LICENSE](static/LICENSE)).
+  The **Atmico** name and logo are not licensed for reuse.
 
 Not affiliated with or endorsed by Mitsubishi Heavy Industries.

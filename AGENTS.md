@@ -73,7 +73,11 @@ Doel van de pilot: de wizard testen met echte gebruikers.
   Later eventueel een eigen subdomein via een CNAME, zonder verder iets te veranderen.
 - Eén firmware voor alle bordjes: `name_add_mac_suffix: true`, geen secrets in de
   firmware, `project` + `dashboard_import` voor adoptie in HA/ESPHome Device Builder.
-- Licentie: Apache-2.0 (uit het template). hberntsens component is MIT; dat past.
+- Licentie (gesplitst op 2026-12-17, zie `LICENSE`): firmware-config (`atmico*.yaml`),
+  workflows en `tester/` zijn Apache-2.0 (`LICENSE-APACHE`; hberntsen is MIT, ESPHome's
+  C++-runtime is GPLv3). De setup-wizard (`static/`, m.u.v. `static/lib/improv-serial/`
+  dat Apache-2.0 blijft), eigen teksten, illustraties, foto's en de naam/het logo Atmico
+  zijn All Rights Reserved (`static/LICENSE`).
 - Naam en teksten: geen merknamen of logo's van de leverancier van het bordje of van
   Mitsubishi gebruiken op een manier die suggereert dat het hun product is.
 - Besluit maker 2026-12-16: merk en type van het bordje noemen we in deze repo niet (ook niet

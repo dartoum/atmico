@@ -1,0 +1,14 @@
+Copyright (c) 2026 Atmico (dartoum). All rights reserved.
+
+The setup wizard files in this directory (`static/`), including HTML, CSS,
+JavaScript, text copy, SVG illustrations, photographs, and the Atmico name
+and logo, are proprietary and NOT open source.
+
+You may view and use the published wizard to set up your own Atmico module.
+You may NOT copy, modify, host, redistribute, or use any part of these
+files, illustrations, or branding in another product or service without
+prior written permission from the copyright holder.
+
+Exception: the third-party library in `static/lib/improv-serial/`
+(`@improv-wifi/serial-sdk`) is licensed under the Apache License 2.0 by its
+original authors and retains its own license.
