@@ -137,6 +137,23 @@ Bij een MISO/SB1-melding op een echte airco: MISO-spanning meten en eventueel SB
 - Andere merken (bijv. Mitsubishi Electric via CN105, ESPHome-component
   `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
 
+## Homey (gepland, 2026-12-17)
+Wens maker: de dongle moet ook naadloos werken met Homey (Pro / Self-Hosted Server), met
+dezelfde functionaliteit als in Home Assistant, via een eigen Homey-app (SDK v3, Node.js) in
+een **aparte privé-repo** (`atmico-homey`, All Rights Reserved).
+- Zelfde ESPHome-firmware (`atmico.yaml`): Homey-app ontdekt de dongle via mDNS
+  (`_esphomelib._tcp`, filter op `Atmico.mhi` / `atmico-*`) en praat lokaal via de ESPHome
+  Native API (`@2colors/esphome-native-api`, bron: `homey.app` / `npmjs.com`).
+- Ontwikkelen en live testen zonder eigen Homey Pro kan via **Homey Self-Hosted Server**
+  (`ghcr.io/athombv/homey-shs`, 30 dagen gratis proef zonder creditcard, ondersteunt LAN en
+  `homey app run`; daarna betaald abonnement of licentie, bron: `homey.app`). Proefmaand pas
+  starten zodra de basis van `atmico-homey` staat.
+- Nog uit te zoeken (onbevestigd): (1) of `@2colors/esphome-native-api` automatische
+  Noise-sleutelprovisioning (`NoiseEncryptionSetKeyRequest`) ondersteunt voor lege
+  `api: encryption:`; (2) of de ESPHome `update`-entiteit via de client aanstuurbaar is voor
+  firmware-updates vanuit Homey.
+- Wizard (`static/`) te zijner tijd uitbreiden met een Homey-route bij stap 1, 4 en 5.
+
 ## Firmware in deze repo
 - `atmico.yaml` = kern die HA/Device Builder adopteert; `atmico.factory.yaml` = wat de
   pagina flasht (improv_serial, project, dashboard_import, update via http_request).
