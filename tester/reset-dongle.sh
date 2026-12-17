@@ -37,7 +37,7 @@ fi
 echo "Poort:    $PORT"
 echo "Firmware: $FIRMWARE ($(date -r "$FIRMWARE" '+%Y-%m-%d %H:%M'))"
 
-mac=$("$ESPTOOL" --chip esp32s3 -p "$PORT" --after no-reset read-mac | awk '/^MAC:/ {print $2; exit}')
+mac=$("$ESPTOOL" --chip esp32s3 -p "$PORT" --after no-reset read-mac | awk '/^MAC:/ && !n++ {print $2}')
 echo "MAC:      $mac"
 
 echo "Wissen..."
