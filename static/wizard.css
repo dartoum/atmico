@@ -1,0 +1,553 @@
+/* Handleiding voor Atmico (MHI-airco-module).
+   Geen designsysteem als library (één statische pagina, geen build): de tokens volgen het
+   standaardthema "neutral" van shadcn/ui (ui.shadcn.com/docs/theming), in gewone CSS.
+   Componenten gebruiken alleen deze variabelen. Richting: neutraal, strak, één accent
+   (blauw) alleen in de tekeningen om "hier" aan te wijzen. */
+:root {
+  /* Kleur: rollen (shadcn neutral, licht) */
+  --color-background: oklch(0.985 0 0);
+  --color-card: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.47 0 0);   /* iets donkerder dan shadcn 0.556: 4,5:1 op wit */
+  --color-border: oklch(0.922 0 0);
+  --color-input: oklch(0.87 0 0);              /* veldrand: 3:1-richting voor invoer (1.4.11) */
+  --color-primary: oklch(0.205 0 0);
+  --color-primary-foreground: oklch(0.985 0 0);
+  --color-ring: oklch(0.556 0 0);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-soft: oklch(0.971 0.013 17.38);
+  --color-success: oklch(0.527 0.154 150.069);
+  --color-warning: oklch(0.666 0.179 58.318);
+  --color-warning-soft: oklch(0.987 0.022 95.277);
+  --color-highlight: oklch(0.546 0.245 262.881); /* alleen tekeningen: "hier" */
+  --color-highlight-ink: oklch(1 0 0);
+
+  /* Tekeningen */
+  --drawing-stroke: var(--color-foreground);
+  --drawing-fill: var(--color-card);
+  --drawing-shade: var(--color-muted);
+  --drawing-stroke-width: 1.75;
+  --drawing-max-height: 13.5rem;
+
+  /* Typografie: systeemletter, bewust; geen webfont (privacy, offline, snel op de trap) */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-step: 1.5rem;
+  --font-size-title: 0.9375rem;
+  --line-height-body: 1.6;
+  --line-height-tight: 1.25;
+  --tracking-tight: -0.025em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+
+  /* Ruimte en vorm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius: 0.625rem;
+  --radius-small: calc(var(--radius) * 0.8);
+  --border: 1px;
+  --focus-width: 3px;
+  --content-width: 40rem;
+  --control-height: 2.5rem;
+  --tap-min: 2.75rem;
+  --chevron-size: 0.45rem;
+  --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 5%);
+}
+
+/* Donker: volgt het systeem, tenzij de knop rechtsonder (theme.js) iets anders koos. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-background: oklch(0.145 0 0);
+    --color-card: oklch(0.185 0 0);
+    --color-foreground: oklch(0.985 0 0);
+    --color-muted: oklch(0.269 0 0);
+    --color-muted-foreground: oklch(0.708 0 0);
+    --color-border: oklch(1 0 0 / 10%);
+    --color-input: oklch(1 0 0 / 22%);
+    --color-primary: oklch(0.922 0 0);
+    --color-primary-foreground: oklch(0.205 0 0);
+    --color-ring: oklch(0.556 0 0);
+    --color-destructive: oklch(0.704 0.191 22.216);
+    --color-destructive-soft: oklch(0.258 0.092 26.042 / 50%);
+    --color-success: oklch(0.792 0.209 151.711);
+    --color-warning: oklch(0.828 0.189 84.429);
+    --color-warning-soft: oklch(0.286 0.066 53.813 / 45%);
+    --color-highlight: oklch(0.707 0.165 254.624);
+    --color-highlight-ink: oklch(0.145 0 0);
+  }
+}
+:root[data-theme="dark"] {
+  --color-background: oklch(0.145 0 0);
+  --color-card: oklch(0.185 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.269 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  --color-border: oklch(1 0 0 / 10%);
+  --color-input: oklch(1 0 0 / 22%);
+  --color-primary: oklch(0.922 0 0);
+  --color-primary-foreground: oklch(0.205 0 0);
+  --color-ring: oklch(0.556 0 0);
+  --color-destructive: oklch(0.704 0.191 22.216);
+  --color-destructive-soft: oklch(0.258 0.092 26.042 / 50%);
+  --color-success: oklch(0.792 0.209 151.711);
+  --color-warning: oklch(0.828 0.189 84.429);
+  --color-warning-soft: oklch(0.286 0.066 53.813 / 45%);
+  --color-highlight: oklch(0.707 0.165 254.624);
+  --color-highlight-ink: oklch(0.145 0 0);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+p, ul, ol { margin: 0 0 var(--space-4); }
+a {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-muted-foreground);
+}
+a:hover { text-decoration-color: var(--color-foreground); }
+strong { font-weight: var(--weight-strong); }
+
+:focus-visible {
+  outline: var(--focus-width) solid color-mix(in oklch, var(--color-ring) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* Inline code (hotspotnaam, IP-adres, entiteiten) */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  background: var(--color-muted);
+  border-radius: 4px;
+  color: var(--color-foreground);
+}
+
+/* Kop */
+.topbar {
+  border-bottom: var(--border) solid var(--color-border);
+  background: var(--color-background);
+}
+.topbar .wrap {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.product {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-title);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tight);
+}
+.product .logo {
+  display: block;
+  height: 1.35rem;
+  width: auto;
+  fill: currentColor;
+}
+/* Taalkeuze: de taal in die taal zelf, geen vlag (W3C i18n, NN/g). */
+.lang-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  margin-right: calc(var(--space-3) * -1);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted-foreground);
+  text-decoration: none;
+}
+.lang-switch:hover { background: var(--color-muted); color: var(--color-foreground); }
+
+/* Taalkeuzescherm (index.html) */
+.lang-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.lang-choice .button { width: 100%; }
+
+/* Intro & secties (handleiding) */
+.step { padding: var(--space-6) 0 var(--space-7); }
+.guide-header { padding: var(--space-6) 0 var(--space-5); }
+.guide-section {
+  padding: var(--space-6) 0;
+  border-top: var(--border) solid var(--color-border);
+  scroll-margin-top: var(--space-5);
+}
+.guide-section > :last-child { margin-bottom: 0; }
+.guide-section h2 {
+  font-size: var(--font-size-step);
+  line-height: var(--line-height-tight);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-3);
+}
+.guide-section h3 {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tight);
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.step-title {
+  font-size: var(--font-size-step);
+  line-height: var(--line-height-tight);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-2);
+}
+.step-title:focus { outline: none; }
+.step-intro { color: var(--color-muted-foreground); }
+
+h2 {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tight);
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+/* Inhoudsopgave */
+.toc {
+  background: var(--color-card);
+  border: var(--border) solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-2) var(--space-4);
+  margin: var(--space-5) 0 0;
+}
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: toc;
+}
+.toc li {
+  counter-increment: toc;
+  border-bottom: var(--border) solid var(--color-border);
+}
+.toc li:last-child { border-bottom: 0; }
+.toc a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: var(--space-1) 0;
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  color: var(--color-foreground);
+}
+.toc a::before {
+  content: counter(toc);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: var(--border) solid var(--color-border);
+  background: var(--color-background);
+  font-size: 0.75rem;
+  font-weight: var(--weight-strong);
+  color: var(--color-muted-foreground);
+}
+.toc a:hover { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Kaart (frame, details): één vorm */
+.frame, details {
+  background: var(--color-card);
+  border: var(--border) solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Handelingen: plaatje boven, één zin eronder */
+.frames {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+  counter-reset: frame;
+}
+.frame { counter-increment: frame; overflow: hidden; }
+.frame figure { margin: 0; }
+.frame .drawing {
+  position: relative;
+  padding: var(--space-5) 0 var(--space-2);
+  background: var(--color-background);
+  border-bottom: var(--border) solid var(--color-border);
+}
+.frame .drawing::before {
+  content: counter(frame);
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: var(--border) solid var(--color-border);
+  background: var(--color-card);
+  font-size: 0.75rem;
+  font-weight: var(--weight-strong);
+  line-height: 1;
+}
+.frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: var(--drawing-max-height);
+}
+.frame figcaption { padding: var(--space-3) var(--space-4) var(--space-4); }
+.frame-action {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4) var(--space-5);
+}
+.frame.is-wrong { border-color: color-mix(in oklch, var(--color-destructive) 45%, transparent); }
+.frame.is-wrong figcaption strong { color: var(--color-destructive); }
+.frame.is-unnumbered { counter-increment: none; }
+.frame.is-unnumbered .drawing::before { content: none; }
+
+/* Tekeningen: kleuren via tokens zodat licht en donker kloppen */
+.d-line { fill: none; stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
+.d-thin { fill: none; stroke: var(--drawing-stroke); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-muted { fill: none; stroke: var(--color-muted-foreground); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-soft { fill: var(--color-muted); stroke: none; }
+.d-body { fill: var(--drawing-fill); stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
+.d-shade { fill: var(--drawing-shade); stroke: var(--drawing-stroke); stroke-width: var(--drawing-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
+.d-ink { fill: var(--drawing-stroke); }
+.d-muted-fill { fill: var(--color-muted-foreground); }
+.d-signal { fill: none; stroke: var(--color-highlight); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-signal-soft { fill: color-mix(in oklch, var(--color-highlight) 12%, transparent); stroke: var(--color-highlight); stroke-width: 1.75; stroke-linejoin: round; }
+.d-signal-fill { fill: var(--color-highlight); }
+.d-dash { fill: none; stroke: var(--color-highlight); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linecap: round; }
+.d-danger { fill: none; stroke: var(--color-destructive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.d-danger-soft { fill: var(--color-destructive-soft); stroke: var(--color-destructive); stroke-width: 1.75; }
+.d-ok { fill: none; stroke: var(--color-success); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.d-ok-soft { fill: color-mix(in oklch, var(--color-success) 14%, transparent); stroke: var(--color-success); stroke-width: 1.75; }
+.d-on-signal { fill: none; stroke: var(--color-highlight-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.d-text { fill: var(--drawing-stroke); font: var(--weight-strong) 13px var(--font-body); }
+.d-text-small { fill: var(--drawing-stroke); font: var(--weight-medium) 11.5px var(--font-body); }
+.d-text-muted { fill: var(--color-muted-foreground); font: var(--weight-medium) 10.5px var(--font-body); }
+.d-text-signal { fill: var(--color-highlight); font: var(--weight-strong) 14px var(--font-body); }
+
+/* Meldingen (shadcn Alert: rand, geen vlak in de hoofdkleur) */
+.callout, .note {
+  border: var(--border) solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-small);
+}
+.callout > :last-child, .note > :last-child { margin-bottom: 0; }
+.callout {
+  border-color: color-mix(in oklch, var(--color-warning) 45%, transparent);
+  background: var(--color-warning-soft);
+}
+.note { background: var(--color-card); color: var(--color-muted-foreground); }
+.note strong { color: var(--color-foreground); }
+
+/* Benodigdheden */
+.needs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+  border-top: var(--border) solid var(--color-border);
+}
+.needs li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: var(--border) solid var(--color-border);
+}
+.needs svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-muted-foreground); }
+
+.route {
+  padding-left: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.route li { margin-bottom: var(--space-1); }
+.route li::marker { color: var(--color-muted-foreground); }
+
+.info-list {
+  padding-left: var(--space-5);
+  margin: 0 0 var(--space-5);
+}
+.info-list li { margin-bottom: var(--space-2); }
+
+/* Uitklapper: hele rij klikbaar, chevron rechts die omdraait bij openen.
+   Bron: NN/g "Accordion Icons" (2020): de caret is het duidelijkste teken voor uitklappen. */
+details { margin: 0 0 var(--space-5); }
+details summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius);
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "";
+  flex: none;
+  width: var(--chevron-size);
+  height: var(--chevron-size);
+  margin-top: calc(var(--chevron-size) / -3);
+  border-right: 1.5px solid var(--color-muted-foreground);
+  border-bottom: 1.5px solid var(--color-muted-foreground);
+  transform: rotate(45deg);
+}
+details[open] summary::after {
+  margin-top: calc(var(--chevron-size) / 3);
+  transform: rotate(-135deg);
+}
+details summary:hover { background: var(--color-muted); }
+details[open] summary {
+  border-bottom: var(--border) solid var(--color-border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.details-body {
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  font-size: var(--font-size-small);
+}
+
+/* Knoppen (shadcn Button: default en outline) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: var(--border) solid var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+.button-primary:hover { background: color-mix(in oklch, var(--color-primary) 90%, var(--color-background)); }
+.button-secondary {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  border: var(--border) solid var(--color-input);
+  box-shadow: var(--shadow-sm);
+}
+.button-secondary:hover { background: var(--color-muted); }
+.button:disabled { opacity: 0.5; cursor: progress; }
+
+/* Het hidden-attribuut wint altijd, ook van display in een component. */
+[hidden] { display: none !important; }
+
+.done {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font-size: var(--font-size-small);
+  font-weight: var(--weight-medium);
+  color: var(--color-foreground);
+  margin: 0 0 var(--space-4);
+}
+.done svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  color: var(--color-success);
+}
+
+footer {
+  border-top: var(--border) solid var(--color-border);
+  padding: var(--space-5) 0 var(--space-7);
+  font-size: var(--font-size-small);
+  color: var(--color-muted-foreground);
+}
+footer a { color: inherit; }
+
+/* Licht/donker-knop rechtsonder (theme.js). Ruimte onder de footer zodat hij niets afdekt. */
+html { scroll-padding-bottom: calc(var(--tap-min) + var(--space-5)); }
+body { padding-bottom: calc(var(--tap-min) + var(--space-5)); }
+.theme-toggle {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border-radius: 999px;
+  border: var(--border) solid var(--color-input);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow: 0 2px 8px 0 oklch(0 0 0 / 12%);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--color-muted); }
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, details summary, .lang-switch, .theme-toggle { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
+  details summary::after { transition: transform 150ms ease-out, margin-top 150ms ease-out; }
+}

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atmico – Manual MHI air conditioner in your smart home</title>
+  <meta name="description" content="Manual for the Atmico module: fitting, Wi-Fi setup via hotspot, adding to your smart home (Home Assistant or Homey), self-test, resetting and troubleshooting.">
+  <link rel="alternate" hreflang="nl" href="../nl/">
+  <link rel="alternate" hreflang="en" href="./">
+  <script>try{var t=localStorage.getItem("atmico-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="../wizard.css">
+  <script src="../theme.js" defer></script>
+  <script src="../lang.js" defer></script>
+</head>
+<body>
+  <!-- Reusable Lucide icons (ISC, lucide.dev; decorative: the text next to them says it) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2" width="12" height="20" rx="2"/>
+      <path d="M12 18h.01"/>
+    </symbol>
+    <symbol id="icon-module" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/>
+      <path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/>
+      <path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/>
+      <path d="M7 20v2"/><path d="M7 2v2"/>
+      <rect x="4" y="4" width="16" height="16" rx="2"/>
+      <rect x="8" y="8" width="8" height="8" rx="1"/>
+    </symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>
+    </symbol>
+    <symbol id="icon-ha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="m16 9-5.5 5.5L8 12"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-row">
+        <p class="product">
+          <svg class="logo" viewBox="0 0 1519 344" role="img" aria-label="Atmico" fill="currentColor">
+            <g transform="matrix(1,0,0,1,-264.55891,-1002.341667)">
+              <g transform="matrix(1.397282,0,0,1,-372.306099,-381)">
+                <path d="M516.686,1722.333C476.088,1722.333 455.788,1694.706 455.788,1639.45L455.788,1587.083L579.308,1579.133L579.308,1568.983C579.308,1560.3 577.782,1553.715 574.731,1549.229C571.679,1544.743 566.885,1542.5 560.349,1542.5L473.74,1542.5L473.74,1487.667L563.408,1487.667C604.007,1487.667 624.306,1516.031 624.306,1572.758L624.306,1722.333L516.686,1722.333ZM498.944,1645.367C498.944,1661.117 504.578,1668.992 515.845,1668.992L580.143,1668.992L580.143,1623.4L498.944,1629.033L498.944,1645.367Z"/>
+                <path d="M721.094,1722.333C682.571,1722.333 663.309,1695.422 663.309,1641.6L663.309,1418.333L708.14,1418.333L708.14,1487.667L775.533,1487.667L775.533,1545.275L708.14,1545.275L708.14,1645.633C708.14,1651.278 709.29,1655.51 711.588,1658.329C713.886,1661.149 717.055,1662.558 721.094,1662.558L775.533,1662.558L775.533,1722.333L721.094,1722.333Z"/>
+                <path d="M807.536,1722.333L807.536,1487.667L990.582,1487.667C1031.96,1487.667 1052.649,1516.572 1052.649,1574.383L1052.649,1722.333L1006.977,1722.333L1006.977,1568.308C1006.977,1551.903 1001.512,1543.7 990.582,1543.7L952.091,1543.7L952.091,1722.333L908.095,1722.333L908.095,1543.7L853.208,1543.7L853.208,1722.333L807.536,1722.333Z"/>
+                <path d="M1098.425,1722.333L1098.425,1488.958L1144.091,1488.958L1144.091,1722.333L1098.425,1722.333ZM1121.261,1455.383C1114.104,1455.383 1108.031,1451.831 1103.041,1444.725C1098.051,1437.619 1095.556,1429.144 1095.556,1419.3C1095.556,1409.139 1098.051,1400.606 1103.041,1393.7C1108.031,1386.794 1114.104,1383.342 1121.261,1383.342C1128.422,1383.342 1134.501,1386.794 1139.499,1393.7C1144.496,1400.606 1146.995,1409.139 1146.995,1419.3C1146.995,1429.144 1144.496,1437.619 1139.499,1444.725C1134.501,1451.831 1128.422,1455.383 1121.261,1455.383Z"/>
+                <path d="M1248.988,1722.333C1207.614,1722.333 1186.927,1693.428 1186.927,1635.617L1186.927,1574.383C1186.927,1516.572 1207.614,1487.667 1248.988,1487.667L1336.879,1487.667L1336.879,1547.442L1248.988,1547.442C1238.058,1547.442 1232.593,1555.642 1232.593,1572.042L1232.593,1637.958C1232.593,1654.358 1238.058,1662.558 1248.988,1662.558L1336.879,1662.558L1336.879,1722.333L1248.988,1722.333Z"/>
+                <path d="M1434.814,1726.6C1393.44,1726.6 1372.753,1697.694 1372.753,1639.883L1372.753,1570.117C1372.753,1512.306 1393.44,1483.4 1434.814,1483.4L1480.319,1483.4C1521.956,1483.4 1542.774,1512.306 1542.774,1570.117L1542.774,1639.883C1542.774,1697.694 1522.085,1726.6 1480.707,1726.6L1434.814,1726.6ZM1433.812,1667.167L1481.715,1667.167C1492.645,1667.167 1498.11,1658.964 1498.11,1642.558L1498.11,1567.442C1498.11,1551.036 1492.516,1542.833 1481.327,1542.833L1433.812,1542.833C1422.878,1542.833 1417.411,1551.036 1417.411,1567.442L1417.411,1642.558C1417.411,1658.964 1422.878,1667.167 1433.812,1667.167Z"/>
+              </g>
+            </g>
+          </svg>
+        </p>
+        <a class="lang-switch" id="lang-switch" href="../nl/" hreflang="nl" lang="nl">Nederlands</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="guide-header">
+      <h1 class="step-title">Control your air conditioner locally from your smart home</h1>
+      <p class="step-intro">The module ships pre-flashed and tested. Fit it inside the indoor
+        unit, connect it to Wi-Fi through its own hotspot, and add it to your smart home (Home
+        Assistant or Homey). Allow about half an hour; your remote control keeps working
+        afterwards.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#prepare">Preparation</a></li>
+          <li><a href="#install">Fitting in the air conditioner</a></li>
+          <li><a href="#wifi">Set up Wi-Fi via hotspot</a></li>
+          <li><a href="#pair">Add to your smart home</a></li>
+          <li><a href="#test">Test</a></li>
+          <li><a href="#reset">Reset &amp; later changes</a></li>
+          <li><a href="#terms">Terms &amp; privacy</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- 1. Preparation -->
+    <section class="guide-section" id="prepare" aria-labelledby="prepare-titel">
+      <h2 id="prepare-titel">Preparation</h2>
+
+      <ul class="needs">
+        <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant or Homey (Pro / Self-Hosted Server) on your home network</li>
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The Atmico module (with cable)</li>
+        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> A phone, tablet or laptop with Wi-Fi (any browser works)</li>
+        <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your 2.4 GHz Wi-Fi</li>
+      </ul>
+
+      <p class="note"><strong>Free CNS connector required.</strong> The module uses the CNS port
+        on the indoor unit's circuit board. If an official MHI Wi-Fi adapter (WF-RAC) or a wired
+        wall controller is already connected there, you cannot use both at the same time.</p>
+
+      <details>
+        <summary>Does it work with my air conditioner?</summary>
+        <div class="details-body">
+          <p><strong>Tested:</strong> SRK35ZS-W and SRK50ZS-W (by the maker), SRK25ZS-W and SRK50ZS-W
+            (by the author of the software).</p>
+          <p><strong>Reported working by other users:</strong> the Mitsubishi Heavy Industries
+            series SRK-ZS-W, SRK-ZS-S, SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W and SRC-ZS-S.</p>
+          <p><strong>Does not work:</strong> SRK71ZEA-S1, SRK35ZC-S and the SRK-ZSPR-S series
+            (except SRK63ZSPR-S).</p>
+          <p>Model not listed? Then it has not been tested.</p>
+        </div>
+      </details>
+
+      <p class="note"><strong>Privacy.</strong> You enter your Wi-Fi password directly on the
+        module's own hotspot. The module only talks locally to your own smart home; the maker
+        receives nothing from you.</p>
+    </section>
+
+    <!-- 2. Fitting -->
+    <section class="guide-section" id="install" aria-labelledby="install-titel">
+      <h2 id="install-titel">Fitting in the air conditioner</h2>
+
+      <div class="callout" role="note">
+        <p><strong>Power off first.</strong> Switch off the air conditioner's circuit breaker
+          before opening the indoor unit. If the unit no longer responds to its remote control,
+          power is off.</p>
+      </div>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Consumer unit with one circuit breaker switched down (off)">
+                <rect class="d-soft" x="62" y="24" width="212" height="142" rx="10"/>
+                <rect class="d-body" x="58" y="20" width="212" height="142" rx="10"/>
+                <rect class="d-soft" x="72" y="48" width="184" height="86" rx="4"/>
+                <g>
+                  <rect class="d-body" x="78" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="85" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="92" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="114" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="121" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="128" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-signal-soft" x="146" y="48" width="36" height="86" rx="6"/>
+                  <rect class="d-body" x="150" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-signal-fill" x="157" y="96" width="14" height="18" rx="2"/>
+                  <text class="d-text-muted" x="160" y="72">0</text>
+                </g>
+                <g>
+                  <rect class="d-body" x="186" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="193" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="200" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="222" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="229" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="236" cy="116" r="2.5"/>
+                </g>
+                <path class="d-signal" d="M298 66v56M288 112l10 10 10-10"/>
+              </svg>
+            </div>
+            <figcaption>Switch off the circuit breaker for the air conditioner. Check with the remote control that the unit no longer responds.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit with its front cover open and a close-up of the CNS connector on the board">
+                <rect class="d-body" x="24" y="78" width="212" height="62" rx="12"/>
+                <path class="d-muted" d="M40 122h180M46 130h168"/>
+                <path class="d-shade" d="M36 78h188l-14-44H50z"/>
+                <path class="d-signal" d="M34 114c-14-18-12-46 6-64M30 48l11-2-2 11"/>
+                <rect class="d-signal-soft" x="176" y="88" width="44" height="28" rx="4"/>
+                <path class="d-dash" d="M220 96l34-26M220 112l34 14"/>
+                <circle class="d-body" cx="296" cy="96" r="46"/>
+                <rect class="d-soft" x="266" y="76" width="60" height="44" rx="4"/>
+                <text class="d-text-signal" x="281" y="71">CNS</text>
+                <rect class="d-body" x="272" y="86" width="48" height="22" rx="2"/>
+                <rect class="d-ink" x="278" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="286" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="294" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="302" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="310" y="94" width="4" height="6"/>
+              </svg>
+            </div>
+            <figcaption>Open the front of the indoor unit. Find the connector labelled <strong>CNS</strong> on the circuit board (5 pins).</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="5-pin plug going straight into the CNS connector with its tab aligned with the slot">
+                <rect class="d-soft" x="62" y="20" width="184" height="60" rx="6"/>
+                <text class="d-text" x="72" y="38">CNS</text>
+                <path class="d-body" d="M84 42h140v34h-58v-6h-24v6H84z"/>
+                <rect class="d-ink" x="98" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="124" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="150" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="176" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="202" y="53" width="8" height="10" rx="1"/>
+                <path class="d-dash" d="M154 78v30"/>
+                <path class="d-signal" d="M154 106V86M146 94l8-8 8 8"/>
+                <rect class="d-shade" x="90" y="118" width="128" height="32" rx="4"/>
+                <rect class="d-signal-fill" x="142" y="110" width="24" height="9" rx="1.5"/>
+                <path class="d-thin" d="M102 150v26M128 150v26M154 150v26M180 150v26M206 150v26"/>
+                <circle class="d-ok-soft" cx="304" cy="96" r="24"/>
+                <path class="d-ok" d="M293 96l8 8 15-16"/>
+              </svg>
+            </div>
+            <figcaption>Push the plug straight into the connector with its tab in the slot. It only fits one way.</figcaption>
+          </figure>
+        </li>
+        <li class="frame is-wrong is-unnumbered">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="5-pin plug the wrong way round with the tab on the wrong side, marked with a red cross">
+                <rect class="d-soft" x="62" y="20" width="184" height="60" rx="6"/>
+                <text class="d-text" x="72" y="38">CNS</text>
+                <path class="d-body" d="M84 42h140v34h-58v-6h-24v6H84z"/>
+                <rect class="d-ink" x="98" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="124" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="150" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="176" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-ink" x="202" y="53" width="8" height="10" rx="1"/>
+                <rect class="d-shade" x="90" y="108" width="128" height="32" rx="4"/>
+                <rect class="d-ink" x="142" y="140" width="24" height="9" rx="1.5"/>
+                <path class="d-thin" d="M102 140v34M128 140v34M154 149v25M180 140v34M206 140v34"/>
+                <circle class="d-danger-soft" cx="304" cy="96" r="24"/>
+                <path class="d-danger" d="M294 86l20 20M314 86l-20 20"/>
+              </svg>
+            </div>
+            <figcaption><strong>Not like this.</strong> Never turn it round and never force it. If it resists, check the tab again.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Consumer unit with the circuit breaker switched back up (on)">
+                <rect class="d-soft" x="62" y="24" width="212" height="142" rx="10"/>
+                <rect class="d-body" x="58" y="20" width="212" height="142" rx="10"/>
+                <rect class="d-soft" x="72" y="48" width="184" height="86" rx="4"/>
+                <g>
+                  <rect class="d-body" x="78" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="85" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="92" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="114" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="121" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="128" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-signal-soft" x="146" y="48" width="36" height="86" rx="6"/>
+                  <rect class="d-body" x="150" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-signal-fill" x="157" y="66" width="14" height="18" rx="2"/>
+                  <text class="d-text-muted" x="162" y="114">1</text>
+                </g>
+                <g>
+                  <rect class="d-body" x="186" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="193" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="200" cy="116" r="2.5"/>
+                </g>
+                <g>
+                  <rect class="d-body" x="222" y="54" width="28" height="74" rx="3"/>
+                  <rect class="d-ink" x="229" y="66" width="14" height="18" rx="2"/>
+                  <circle class="d-muted-fill" cx="236" cy="116" r="2.5"/>
+                </g>
+                <path class="d-signal" d="M298 122V66M288 76l10-10 10 10"/>
+              </svg>
+            </div>
+            <figcaption>Route the cable so it cannot get pinched, close the cover, and switch the breaker back on.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note"><strong>Tip: take a photo of the label first.</strong> The bottom of the module
+        shows its unique hotspot name, for example <code>atmico-df3b60</code>. Take a photo before
+        closing the cover; you will need this code next (and if you have multiple modules, it tells
+        you which one is where).</p>
+
+      <p class="note">Once powered on, the LED on the module blinks slowly until Home Assistant or
+        Homey is connected. That is normal. The drawings are schematic: your unit may look
+        different.</p>
+
+      <details>
+        <summary>Something not working?</summary>
+        <div class="details-body">
+          <p><strong>I am not sure which breaker feeds the air conditioner.</strong> Stop here and
+            do not open the unit. Ask an installer or someone familiar with the breaker box.</p>
+          <p><strong>I cannot find the CNS connector, or the board looks different.</strong> Stop
+            here and close the unit. Do not unplug any other cables.</p>
+          <p><strong>The CNS port is already occupied.</strong> Another adapter (for example an
+            MHI Wi-Fi module) is already plugged in. The Atmico module cannot be connected alongside
+            it.</p>
+          <p><strong>The plug does not fit.</strong> Do not turn it round and do not push harder.
+            Stop here and close the unit.</p>
+          <p><strong>The cover is hard to close.</strong> Try repositioning the module so the cable
+            is not pinched or sharply bent. Do not force the cover.</p>
+          <p><strong>The LED stays completely off after switching power back on.</strong> The module
+            has no power. Switch the breaker off again and check that the plug is pushed all the way
+            in at both ends. If it stays off, report it on
+            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. Wi-Fi setup -->
+    <section class="guide-section" id="wifi" aria-labelledby="wifi-titel">
+      <h2 id="wifi-titel">Set up Wi-Fi via hotspot</h2>
+      <p class="step-intro">When powered on without saved Wi-Fi credentials, the module creates its
+        own Wi-Fi hotspot: <code>atmico-xxxxxx</code> (the code on the label). This works from any
+        phone, tablet or laptop.</p>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Phone Wi-Fi settings with the atmico-xxxxxx network selected">
+                <rect class="d-soft" x="122" y="16" width="120" height="160" rx="16"/>
+                <rect class="d-body" x="118" y="12" width="120" height="160" rx="16"/>
+                <rect class="d-soft" x="158" y="20" width="40" height="5" rx="2.5"/>
+                <text class="d-text-small" x="134" y="44">Wi-Fi</text>
+                <rect class="d-signal-soft" x="128" y="54" width="100" height="32" rx="6"/>
+                <circle class="d-signal-fill" cx="140" cy="70" r="3.5"/>
+                <text class="d-text-small" x="150" y="74">atmico-…</text>
+                <rect class="d-body" x="128" y="94" width="100" height="24" rx="5"/>
+                <rect class="d-soft" x="138" y="103" width="56" height="6" rx="3"/>
+                <rect class="d-body" x="128" y="124" width="100" height="24" rx="5"/>
+                <rect class="d-soft" x="138" y="133" width="46" height="6" rx="3"/>
+                <path class="d-signal" d="M84 70h26M98 62l12 8-12 8"/>
+              </svg>
+            </div>
+            <figcaption>Open your phone's Wi-Fi settings and connect to <strong><code>atmico-xxxxxx</code></strong>. If your phone warns there is no internet, stay connected anyway.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Phone screen showing 192.168.4.1 to pick a Wi-Fi network and enter the password">
+                <rect class="d-soft" x="112" y="16" width="140" height="160" rx="16"/>
+                <rect class="d-body" x="108" y="12" width="140" height="160" rx="16"/>
+                <rect class="d-soft" x="120" y="24" width="116" height="18" rx="5"/>
+                <text class="d-text-muted" x="142" y="37">192.168.4.1</text>
+                <rect class="d-body" x="120" y="54" width="116" height="24" rx="5"/>
+                <rect class="d-soft" x="130" y="63" width="64" height="6" rx="3"/>
+                <path class="d-muted" d="M222 64l4 4 4-4"/>
+                <rect class="d-body" x="120" y="86" width="116" height="24" rx="5"/>
+                <circle class="d-muted-fill" cx="132" cy="98" r="2"/>
+                <circle class="d-muted-fill" cx="141" cy="98" r="2"/>
+                <circle class="d-muted-fill" cx="150" cy="98" r="2"/>
+                <circle class="d-muted-fill" cx="159" cy="98" r="2"/>
+                <circle class="d-muted-fill" cx="168" cy="98" r="2"/>
+                <rect class="d-signal-fill" x="120" y="122" width="116" height="26" rx="6"/>
+                <path class="d-on-signal" d="M160 135h36"/>
+              </svg>
+            </div>
+            <figcaption>The setup page opens automatically (if not, go to <code>http://192.168.4.1</code>). Choose your <strong>2.4 GHz network</strong>, enter the password and save. The hotspot drops right away — that means the module is now joining your home Wi-Fi.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <details>
+        <summary>Something not working?</summary>
+        <div class="details-body">
+          <p><strong>The <code>atmico-xxxxxx</code> hotspot does not appear.</strong> Wait up to 2
+            minutes after switching power on. If it still does not appear, check whether the LED on
+            the module blinks. If it stays off, it has no power. If it blinks, press and hold the
+            button inside the pinhole for 5 seconds to reset (see
+            <a href="#reset">Reset &amp; later changes</a>).</p>
+          <p><strong>The setup page does not open automatically.</strong> Phones sometimes switch
+            back to mobile data because the hotspot has no internet. Turn mobile data off briefly,
+            make sure you are still on <code>atmico-xxxxxx</code>, and open
+            <code>http://192.168.4.1</code> in your browser (use <code>http://</code>, not
+            <code>https://</code>).</p>
+          <p><strong>My home network is not listed.</strong> The module only supports
+            <strong>2.4 GHz Wi-Fi</strong> (5 GHz networks are not shown). For a hidden SSID, enter
+            the name manually. If the network appears intermittently, the signal at the indoor unit
+            is too weak.</p>
+          <p><strong>I entered the wrong password.</strong> Wait about 2 minutes: if connecting
+            fails, the module switches back to the <code>atmico-xxxxxx</code> hotspot automatically
+            so you can try again.</p>
+          <p><strong>I accidentally picked the wrong network (e.g. a guest network).</strong> While
+            that network is reachable, the module stays connected and the hotspot will not return on
+            its own. Turn that network off for 2 minutes (so the hotspot starts again), or press and
+            hold the pinhole button for 5 seconds (see
+            <a href="#reset">Reset &amp; later changes</a>).</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. Add to smart home -->
+    <section class="guide-section" id="pair" aria-labelledby="pair-titel">
+      <h2 id="pair-titel">Add to your smart home</h2>
+      <h3>Home Assistant</h3>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant showing a discovered Atmico device with an Add button">
+                <rect class="d-soft" x="48" y="22" width="268" height="148" rx="10"/>
+                <rect class="d-body" x="44" y="18" width="268" height="148" rx="10"/>
+                <path class="d-soft" d="M46 28a8 8 0 0 1 8-8h42v144H54a8 8 0 0 1-8-8z"/>
+                <path class="d-muted" d="M96 18v148"/>
+                <rect class="d-muted-fill" x="56" y="34" width="28" height="5" rx="2.5"/>
+                <rect class="d-muted-fill" x="56" y="48" width="22" height="5" rx="2.5"/>
+                <rect class="d-muted-fill" x="56" y="62" width="26" height="5" rx="2.5"/>
+                <rect class="d-soft" x="114" y="34" width="76" height="8" rx="4"/>
+                <rect class="d-signal-soft" x="114" y="56" width="178" height="88" rx="8"/>
+                <circle class="d-body" cx="138" cy="84" r="12"/>
+                <path class="d-thin" d="M132 85l6-5 6 5M134 84v6h8v-6"/>
+                <text class="d-text" x="158" y="83">Atmico</text>
+                <rect class="d-soft" x="158" y="90" width="72" height="6" rx="3"/>
+                <rect class="d-signal-fill" x="218" y="110" width="60" height="22" rx="5"/>
+                <path class="d-on-signal" d="M248 115v12M242 121h12"/>
+              </svg>
+            </div>
+            <figcaption>In Home Assistant, go to <strong>Settings → Devices &amp; services</strong>. Under <strong>Discovered</strong> you will see <strong>Atmico</strong> with the code from the label. Click <strong>Add</strong>.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Floor plan with one room highlighted for the air conditioner">
+                <rect class="d-soft" x="68" y="28" width="228" height="136" rx="6"/>
+                <rect class="d-body" x="64" y="24" width="228" height="136" rx="6"/>
+                <path class="d-line" d="M174 24v46M174 96v64M64 96h78M164 96h128"/>
+                <rect class="d-signal-soft" x="180" y="30" width="106" height="60" rx="4"/>
+                <rect class="d-body" x="206" y="36" width="54" height="16" rx="4"/>
+                <path class="d-muted" d="M214 48h38"/>
+                <path class="d-signal" d="M222 60v10M233 60v14M244 60v10"/>
+              </svg>
+            </div>
+            <figcaption>Give it a name, for example <strong>Bedroom AC</strong>, and pick its area. You can also do this later on the device page.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note">Once Home Assistant or Homey connects, the LED on the module turns off and
+        <strong>Actieve modus</strong> (Active mode) turns on. If your smart home is away for more
+        than 15 minutes, it turns off automatically and the unit switches itself off about 5 minutes
+        later. The remote control always keeps working.</p>
+
+      <h3>Homey</h3>
+      <p class="note">The Atmico app for Homey is still in development and not yet in the Homey
+        App Store. Until then, a test version is available for the pilot.</p>
+      <ol class="route">
+        <li>Install the <strong>Atmico</strong> app from the Homey App Store on your Homey (Pro or Self-Hosted Server).</li>
+        <li>Go to <strong>Devices → + → Atmico → Atmico (MHI)</strong>.</li>
+        <li>Select <strong>Atmico</strong> with the code from the label and add it. Homey sets up
+          the encrypted connection automatically (no key needed on a fresh module).</li>
+      </ol>
+
+      <details>
+        <summary>Something not working?</summary>
+        <div class="details-body">
+          <p><strong>Atmico is not discovered automatically.</strong> Wait a few minutes and reload
+            the page. If you use a separate IoT network or VLAN, automatic discovery (mDNS) is often
+            blocked. Make sure the module and Home Assistant or Homey are on the same network; in
+            Home Assistant you can also add it manually via <strong>Add integration → ESPHome</strong>
+            using <code>atmico-xxxxxx.local</code> or the module's IP address from your router.</p>
+          <p><strong>I have multiple modules.</strong> Set them up one at a time. Each module's
+            label shows a unique 6-character code (<code>atmico-xxxxxx</code>) that also appears
+            in Home Assistant and Homey.</p>
+          <p><strong>Home Assistant or Homey asks for an encryption key.</strong> An old key is
+            still stored on the module (for example from a previous setup). Reset the module for
+            5 seconds via the pinhole (see <a href="#reset">Reset &amp; later changes</a>) and set
+            up Wi-Fi again. If it still happens, report it on
+            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 5. Test -->
+    <section class="guide-section" id="test" aria-labelledby="test-titel">
+      <h2 id="test-titel">Test</h2>
+
+      <ol class="frames">
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit responding next to a Home Assistant card raising the temperature by one degree">
+                <rect class="d-body" x="26" y="46" width="184" height="56" rx="12"/>
+                <path class="d-muted" d="M42 86h152"/>
+                <path class="d-shade" d="M44 92h148l-6 10H50z"/>
+                <circle class="d-signal-fill" cx="190" cy="68" r="3"/>
+                <path class="d-signal" d="M216 56a12 12 0 0 1 0 16M223 50a20 20 0 0 1 0 28"/>
+                <path class="d-muted" d="M68 118c8 6 16-6 24 0s16 6 24 0M116 134c8 6 16-6 24 0s16 6 24 0"/>
+                <rect class="d-soft" x="252" y="38" width="84" height="114" rx="10"/>
+                <rect class="d-body" x="248" y="34" width="84" height="114" rx="10"/>
+                <circle class="d-signal-soft" cx="290" cy="78" r="24"/>
+                <text class="d-text-signal" x="278" y="83">22°</text>
+                <rect class="d-signal-fill" x="272" y="114" width="36" height="20" rx="5"/>
+                <path class="d-on-signal" d="M290 128v-8M285 123l5-5 5 5"/>
+              </svg>
+            </div>
+            <figcaption>Open the Atmico device page in Home Assistant and press <strong>Zelftest</strong> (Self-test) under Diagnostic. The module nudges the target temperature by 1 °C (without turning the unit on), waits for confirmation from the unit, and sets it straight back.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <p class="note"><strong>Using Homey?</strong> Open the device in Homey and choose
+        <strong>Settings → Maintenance → Run self-test</strong>.</p>
+
+      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Does it show <code>OK</code> with 0 frame errors? Then you are done.</span></p>
+
+      <details>
+        <summary>Self-test error messages explained</summary>
+        <div class="details-body">
+          <p>Entity messages are in Dutch, matching the firmware:</p>
+          <p><strong>Mislukt: geen signaal van airco</strong> (no signal from unit). The module is
+            not receiving data from the board. Switch off the breaker and check that the plug is
+            fully seated on both ends and in the CNS connector.</p>
+          <p><strong>Mislukt: zet Actieve modus eerst aan</strong> (turn on Active mode first). Turn
+            on <strong>Actieve modus</strong> (Active mode) on the same device page and run
+            <strong>Zelftest</strong> again.</p>
+          <p><strong>Mislukt: geen reactie op commando (MISO/SB1)</strong> (no response to command).
+            The module reads the unit, but commands are ignored. An extra pull-up (SB1) may be
+            needed, or this model may not support control over CNS. Remove the module (breaker off)
+            and report the result on
+            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+          <p><strong>Mislukt / Waarschuwing: frame-fouten (+N)</strong> (frame errors). There is
+            noise on the connection or a loose contact. Switch off the breaker, check the plugs, and
+            keep the cable away from mains wiring. A few stray errors per day are normal; many
+            during the self-test are not.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 6. Reset & later changes -->
+    <section class="guide-section" id="reset" aria-labelledby="reset-titel">
+      <h2 id="reset-titel">Reset &amp; later changes</h2>
+
+      <ul class="info-list">
+        <li><strong>New router or changed Wi-Fi password:</strong> once the old network is gone, the
+          module restarts its <code>atmico-xxxxxx</code> hotspot automatically after about 90
+          seconds. Connect to it and enter your new Wi-Fi details.</li>
+        <li><strong>Switching Wi-Fi while the old network is still on, moving to a new smart home
+          setup (Home Assistant or Homey), or selling/giving it away:</strong> press
+          <strong>Fabrieksinstellingen</strong> (Factory reset) under Diagnostic on the Home
+          Assistant device page, or use the pinhole button below. This clears Wi-Fi credentials and
+          the API key and reboots into the hotspot.</li>
+        <li><strong>Resetting without an app (pinhole):</strong> gently press the button
+          inside the small pinhole in the enclosure with a paperclip and hold it for
+          <strong>5 seconds</strong> <em>while the module is already powered on</em>. Release once
+          it restarts; shortly after, the <code>atmico-xxxxxx</code> hotspot reappears.</li>
+        <li><strong>Firmware updates:</strong> new versions appear automatically as the
+          <strong>Firmware</strong> update entity in Home Assistant, or via
+          <strong>Settings → Maintenance → Install firmware update</strong> in Homey.</li>
+        <li><strong>Power outage:</strong> if your router takes longer than 90 seconds to come back
+          after a power cut, the <code>atmico-xxxxxx</code> hotspot turns on temporarily until your
+          Wi-Fi returns and the module reconnects.</li>
+      </ul>
+
+      <div class="callout" role="note">
+        <p><strong>Careful with the pinhole button.</strong> Do <em>not</em> hold it while turning
+          power on: that boots the module into flashing mode instead of normal operation. Power the
+          module on first, wait a few seconds, then hold the button for 5 seconds.</p>
+      </div>
+    </section>
+
+    <!-- 7. Terms & privacy -->
+    <section class="guide-section" id="terms" aria-labelledby="terms-titel">
+      <h2 id="terms-titel">Terms &amp; privacy</h2>
+      <p>You connect this module to your air conditioner's circuit board yourself, at your own risk,
+        and always with the circuit breaker switched off. There is no helpdesk: this page is the
+        manual; bugs can be reported on
+        <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+
+      <details>
+        <summary>Read the full terms</summary>
+        <div class="details-body">
+          <!-- Draft text. Still to be reviewed legally (see AGENTS.md). -->
+          <p><strong>What this is.</strong> A home-built module (ESP32 running open-source software:
+            ESPHome and the mhi-ac-ctrl-esp32 component) that talks to your air conditioner over its
+            CNS connector. It is not a product of Mitsubishi Heavy Industries or the board's
+            manufacturer, and they are not involved.</p>
+          <p><strong>No helpdesk.</strong> The module has been tested on an SRK35ZS-W. There is no
+            support or helpdesk; this page is the manual. Your statutory rights as a buyer still
+            apply.</p>
+          <p><strong>Your responsibility.</strong> You follow the steps on this page, turn off the
+            power to the air conditioner before opening it, and stop if anything looks different
+            from what is described. If in doubt, have an installer take a look.</p>
+          <p><strong>Air conditioner warranty.</strong> Manufacturers and installers may refuse
+            warranty claims if a third-party device has been connected to the unit. Removing the
+            module leaves the unit as it was; that does not guarantee the warranty remains valid.</p>
+          <p><strong>Liability.</strong> The maker is not liable for damage caused by fitting or
+            using the module, as far as the law allows.</p>
+          <p><strong>Data.</strong> You enter your Wi-Fi password directly on the module's own
+            hotspot. The module only talks to your own smart home (Home Assistant or Homey) on your
+            own network, and periodically checks this website for updates. The maker receives no
+            data and no analytics. This website and the updates are hosted on GitHub. Like any
+            website, GitHub sees your IP address. Only your own browser remembers your language
+            choice and theme.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Firmware built with <a href="https://esphome.io">ESPHome</a> and
+        <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>
+        (<a href="https://github.com/dartoum/atmico/blob/main/THIRD-PARTY-NOTICES.md">licenses</a>).
+        Source code of the open-source parts available on request via
+        <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.
+        Not affiliated with Mitsubishi Heavy Industries.</p>
+    </div>
+  </footer>
+</body>
+</html>

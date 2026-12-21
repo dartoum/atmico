@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taal kiezen · Choose language – Atmico</title>
+  <link rel="alternate" hreflang="nl" href="nl/">
+  <link rel="alternate" hreflang="en" href="en/">
+  <script>
+    // Eén keer kiezen: wie al gekozen heeft, gaat meteen door (sectie-anker in de URL blijft staan).
+    // Zelfde sleutel als in lang.js.
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem('atmico-taal'); } catch (e) { /* privémodus */ }
+      if (lang === 'nl' || lang === 'en') location.replace(lang + '/' + location.hash);
+    })();
+  </script>
+  <script>try{var t=localStorage.getItem("atmico-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="wizard.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <p class="product">
+        <svg class="logo" viewBox="0 0 1519 344" role="img" aria-label="Atmico" fill="currentColor">
+          <g transform="matrix(1,0,0,1,-264.55891,-1002.341667)">
+            <g transform="matrix(1.397282,0,0,1,-372.306099,-381)">
+              <path d="M516.686,1722.333C476.088,1722.333 455.788,1694.706 455.788,1639.45L455.788,1587.083L579.308,1579.133L579.308,1568.983C579.308,1560.3 577.782,1553.715 574.731,1549.229C571.679,1544.743 566.885,1542.5 560.349,1542.5L473.74,1542.5L473.74,1487.667L563.408,1487.667C604.007,1487.667 624.306,1516.031 624.306,1572.758L624.306,1722.333L516.686,1722.333ZM498.944,1645.367C498.944,1661.117 504.578,1668.992 515.845,1668.992L580.143,1668.992L580.143,1623.4L498.944,1629.033L498.944,1645.367Z"/>
+              <path d="M721.094,1722.333C682.571,1722.333 663.309,1695.422 663.309,1641.6L663.309,1418.333L708.14,1418.333L708.14,1487.667L775.533,1487.667L775.533,1545.275L708.14,1545.275L708.14,1645.633C708.14,1651.278 709.29,1655.51 711.588,1658.329C713.886,1661.149 717.055,1662.558 721.094,1662.558L775.533,1662.558L775.533,1722.333L721.094,1722.333Z"/>
+              <path d="M807.536,1722.333L807.536,1487.667L990.582,1487.667C1031.96,1487.667 1052.649,1516.572 1052.649,1574.383L1052.649,1722.333L1006.977,1722.333L1006.977,1568.308C1006.977,1551.903 1001.512,1543.7 990.582,1543.7L952.091,1543.7L952.091,1722.333L908.095,1722.333L908.095,1543.7L853.208,1543.7L853.208,1722.333L807.536,1722.333Z"/>
+              <path d="M1098.425,1722.333L1098.425,1488.958L1144.091,1488.958L1144.091,1722.333L1098.425,1722.333ZM1121.261,1455.383C1114.104,1455.383 1108.031,1451.831 1103.041,1444.725C1098.051,1437.619 1095.556,1429.144 1095.556,1419.3C1095.556,1409.139 1098.051,1400.606 1103.041,1393.7C1108.031,1386.794 1114.104,1383.342 1121.261,1383.342C1128.422,1383.342 1134.501,1386.794 1139.499,1393.7C1144.496,1400.606 1146.995,1409.139 1146.995,1419.3C1146.995,1429.144 1144.496,1437.619 1139.499,1444.725C1134.501,1451.831 1128.422,1455.383 1121.261,1455.383Z"/>
+              <path d="M1248.988,1722.333C1207.614,1722.333 1186.927,1693.428 1186.927,1635.617L1186.927,1574.383C1186.927,1516.572 1207.614,1487.667 1248.988,1487.667L1336.879,1487.667L1336.879,1547.442L1248.988,1547.442C1238.058,1547.442 1232.593,1555.642 1232.593,1572.042L1232.593,1637.958C1232.593,1654.358 1238.058,1662.558 1248.988,1662.558L1336.879,1662.558L1336.879,1722.333L1248.988,1722.333Z"/>
+              <path d="M1434.814,1726.6C1393.44,1726.6 1372.753,1697.694 1372.753,1639.883L1372.753,1570.117C1372.753,1512.306 1393.44,1483.4 1434.814,1483.4L1480.319,1483.4C1521.956,1483.4 1542.774,1512.306 1542.774,1570.117L1542.774,1639.883C1542.774,1697.694 1522.085,1726.6 1480.707,1726.6L1434.814,1726.6ZM1433.812,1667.167L1481.715,1667.167C1492.645,1667.167 1498.11,1658.964 1498.11,1642.558L1498.11,1567.442C1498.11,1551.036 1492.516,1542.833 1481.327,1542.833L1433.812,1542.833C1422.878,1542.833 1417.411,1551.036 1417.411,1567.442L1417.411,1642.558C1417.411,1658.964 1422.878,1667.167 1433.812,1667.167Z"/>
+            </g>
+          </g>
+        </svg>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="step is-current" aria-labelledby="taal-titel">
+      <h1 class="step-title" id="taal-titel"><span lang="nl">Kies je taal</span> ·
+        <span lang="en">Choose your language</span></h1>
+      <!-- Taalnamen in de eigen taal, geen vlaggen (W3C i18n, NN/g). De taal van de browser
+           komt bovenaan als primaire knop; zonder JS staat Nederlands bovenaan. -->
+      <ul class="lang-choice" id="lang-choice">
+        <li><a class="button button-primary" href="nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li>
+        <li><a class="button button-secondary" href="en/" hreflang="en" lang="en" data-lang="en">English</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var list = document.getElementById('lang-choice');
+      var links = Array.prototype.slice.call(list.querySelectorAll('a'));
+      var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      var first = /^nl\b/i.test(browser) ? 'nl' : 'en';
+      links.forEach(function (a) {
+        var isFirst = a.dataset.lang === first;
+        a.className = 'button ' + (isFirst ? 'button-primary' : 'button-secondary');
+        if (isFirst) list.insertBefore(a.parentNode, list.firstChild);
+        a.href = a.dataset.lang + '/' + location.hash;
+      });
+    })();
+  </script>
+</body>
+</html>
