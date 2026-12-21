@@ -3,6 +3,8 @@ name: Publish Pages
 # Publiceert de handleiding (static/) plus de firmware uit de laatste release van deze repo.
 # De firmware wordt gebouwd in de privé-repo atmico-firmware en daar met
 # tools/publish-release.sh als release in deze repo gezet (alleen .bin + manifest, geen .elf).
+# Dat script start daarna deze workflow op main (workflow_dispatch). Geen release-trigger:
+# die draait op de tag, en de github-pages-omgeving staat alleen deploys vanaf main toe.
 
 on:
   push:
@@ -11,9 +13,6 @@ on:
     paths:
       - 'static/**'
       - '.github/workflows/publish-pages.yml'
-  release:
-    types:
-      - published
   pull_request:
     paths:
       - 'static/**'
