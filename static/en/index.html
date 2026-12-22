@@ -77,7 +77,7 @@
           <li><a href="#wifi">Set up Wi-Fi</a></li>
           <li><a href="#pair">Add to your smart home</a></li>
           <li><a href="#test">Test</a></li>
-          <li><a href="#reset">Reset and later changes</a></li>
+          <li><a href="#reset">Changes and reset</a></li>
           <li><a href="#terms">Terms and privacy</a></li>
         </ol>
       </nav>
@@ -324,11 +324,11 @@
       <details>
         <summary>Something not working?</summary>
         <div class="details-body">
-          <p><strong>The hotspot does not appear.</strong> Wait 2 minutes after switching the power on. Still nothing? Switch off the breaker and check that the plug is fully seated in the CNS connector. If that does not help, reset the module (see <a href="#reset">Reset</a>).</p>
+          <p><strong>The hotspot does not appear.</strong> Wait 2 minutes after switching the power on. Still nothing? Switch off the breaker and check that the plug is fully seated in the CNS connector. If that does not help, reset the module (see <a href="#factory-reset">Reset</a>).</p>
           <p><strong>The page does not open by itself.</strong> Turn off mobile data for a moment, check that you are still connected to <code>atmico-xxxxxx</code> and open <code>http://192.168.4.1</code> in your browser.</p>
           <p><strong>My network is not listed.</strong> The module only works with 2.4 GHz Wi-Fi. For a hidden network, enter the name yourself.</p>
           <p><strong>I entered the wrong password.</strong> Wait about 2 minutes. The hotspot comes back and you can try again.</p>
-          <p><strong>I chose the wrong network.</strong> Turn that network off for 2 minutes and the hotspot comes back. If you cannot, reset the module (see <a href="#reset">Reset</a>).</p>
+          <p><strong>I chose the wrong network.</strong> Turn that network off for 2 minutes and the hotspot comes back. If you cannot, reset the module (see <a href="#factory-reset">Reset</a>).</p>
         </div>
       </details>
     </section>
@@ -343,8 +343,6 @@
         <li>Give it a name, for example <strong>Bedroom air conditioner</strong>, and choose the area.</li>
       </ol>
       <h3><img class="brand" src="../images/homey.png" width="135" height="56" alt="Homey"></h3>
-      <!-- Weghalen zodra de app in de Homey App Store staat. -->
-      <p class="note">The Atmico app is coming to the Homey App Store soon.</p>
       <ol class="route">
         <li>Install the <strong>Atmico</strong> app from the Homey App Store.</li>
         <li>Add a device and choose <strong>Atmico → Atmico (MHI)</strong>.</li>
@@ -356,7 +354,7 @@
         <summary>Something not working?</summary>
         <div class="details-body">
           <p><strong>Atmico is not found.</strong> Wait a few minutes and check that the module is on the same network as Home Assistant or Homey, not on a guest or separate IoT network. You can also add it yourself. In Home Assistant: <strong>Add integration → ESPHome</strong>, with <code>atmico-xxxxxx.local</code> or the IP address from your router as host. In Homey, enter the same address when it finds nothing.</p>
-          <p><strong>You are asked for a key.</strong> The module has been paired before. If you already use it in Homey, you will find the key in the device settings under <strong>API encryption key</strong>. If you do not have the key, reset the module (see <a href="#reset">Reset</a>). A new module does not ask for a key.</p>
+          <p><strong>You are asked for a key.</strong> The module has been paired before. If you already use it in Homey, you will find the key in the device settings under <strong>API encryption key</strong>. If you do not have the key, reset the module (see <a href="#factory-reset">Reset</a>). A new module does not ask for a key.</p>
         </div>
       </details>
     </section>
@@ -387,13 +385,13 @@
     </section>
 
     <section class="guide-section" id="reset" aria-labelledby="reset-titel">
-      <h2 id="reset-titel">Reset and later changes</h2>
+      <h2 id="reset-titel">Changes and reset</h2>
 
-      <ul class="info-list">
-        <li><strong>New router or password:</strong> when the module can no longer find the old network, the <code>atmico-xxxxxx</code> hotspot comes back after about 90 seconds. Set up the new Wi-Fi there. The hotspot may also appear briefly after a power cut, until your router is back.</li>
-        <li><strong>Updates:</strong> Home Assistant notifies you of a new version. In Homey, choose <strong>Maintenance → Install firmware update</strong> in the device settings.</li>
-      </ul>
-      <h3>Reset</h3>
+      <h3>New router or password</h3>
+      <p>When the module can no longer find the old network, the <code>atmico-xxxxxx</code> hotspot comes back after about 90 seconds. Set up the new Wi-Fi there. The hotspot may also appear briefly after a power cut, until your router is back.</p>
+      <h3>Updates</h3>
+      <p>Home Assistant notifies you of a new version. In Homey, choose <strong>Maintenance → Install firmware update</strong> in the device settings.</p>
+      <h3 id="factory-reset">Reset</h3>
       <p>Needed when you give the module away, or want to move to another Wi-Fi network while the old one is still on. A reset clears the Wi-Fi password and the pairing. After that, set up Wi-Fi again.</p>
       <p><strong>In Home Assistant:</strong> open the Atmico device and press <strong>Fabrieksinstellingen</strong> (factory reset) under <strong>Diagnostic</strong>.</p>
       <p><strong>With the button on the module:</strong></p>

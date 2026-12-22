@@ -77,7 +77,7 @@
           <li><a href="#wifi">Wifi instellen</a></li>
           <li><a href="#pair">Koppelen</a></li>
           <li><a href="#test">Testen</a></li>
-          <li><a href="#reset">Resetten en later wijzigen</a></li>
+          <li><a href="#reset">Wijzigen en resetten</a></li>
           <li><a href="#terms">Voorwaarden en privacy</a></li>
         </ol>
       </nav>
@@ -324,11 +324,11 @@
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-          <p><strong>De hotspot verschijnt niet.</strong> Wacht 2 minuten nadat de stroom aan is. Nog steeds niets? Zet de groep uit en controleer of de stekker goed in de CNS-aansluiting zit. Helpt dat niet, reset de module dan (zie <a href="#reset">Resetten</a>).</p>
+          <p><strong>De hotspot verschijnt niet.</strong> Wacht 2 minuten nadat de stroom aan is. Nog steeds niets? Zet de groep uit en controleer of de stekker goed in de CNS-aansluiting zit. Helpt dat niet, reset de module dan (zie <a href="#factory-reset">Resetten</a>).</p>
           <p><strong>De pagina opent niet vanzelf.</strong> Zet mobiele data even uit, controleer dat je nog met <code>atmico-xxxxxx</code> verbonden bent en open <code>http://192.168.4.1</code> in je browser.</p>
           <p><strong>Mijn netwerk staat niet in de lijst.</strong> De module werkt alleen met 2,4 GHz-wifi. Een verborgen netwerk vul je zelf in.</p>
           <p><strong>Ik heb een verkeerd wachtwoord ingevuld.</strong> Wacht ongeveer 2 minuten. De hotspot komt dan terug en je kunt het opnieuw proberen.</p>
-          <p><strong>Ik heb het verkeerde netwerk gekozen.</strong> Zet dat netwerk 2 minuten uit, dan komt de hotspot terug. Kan dat niet, reset de module dan (zie <a href="#reset">Resetten</a>).</p>
+          <p><strong>Ik heb het verkeerde netwerk gekozen.</strong> Zet dat netwerk 2 minuten uit, dan komt de hotspot terug. Kan dat niet, reset de module dan (zie <a href="#factory-reset">Resetten</a>).</p>
         </div>
       </details>
     </section>
@@ -343,8 +343,6 @@
         <li>Geef hem een naam, bijvoorbeeld <strong>Airco slaapkamer</strong>, en kies de ruimte.</li>
       </ol>
       <h3><img class="brand" src="../images/homey.png" width="135" height="56" alt="Homey"></h3>
-      <!-- Weghalen zodra de app in de Homey App Store staat. -->
-      <p class="note">De Atmico-app komt binnenkort in de Homey App Store.</p>
       <ol class="route">
         <li>Installeer de app <strong>Atmico</strong> uit de Homey App Store.</li>
         <li>Voeg een apparaat toe en kies <strong>Atmico → Atmico (MHI)</strong>.</li>
@@ -356,7 +354,7 @@
         <summary>Lukt het niet?</summary>
         <div class="details-body">
           <p><strong>Atmico wordt niet gevonden.</strong> Wacht een paar minuten en controleer of de module op hetzelfde netwerk zit als Home Assistant of Homey, dus niet op een gastnetwerk of apart IoT-netwerk. Je kunt hem ook zelf toevoegen. In Home Assistant: <strong>Integratie toevoegen → ESPHome</strong>, met als host <code>atmico-xxxxxx.local</code> of het IP-adres uit je router. In Homey vul je hetzelfde adres in als hij niets vindt.</p>
-          <p><strong>Er wordt om een sleutel gevraagd.</strong> De module is dan al eerder gekoppeld. Gebruik je hem al in Homey, dan staat de sleutel daar in de apparaatinstellingen onder <strong>API-sleutel</strong>. Heb je de sleutel niet, reset de module dan (zie <a href="#reset">Resetten</a>). Bij een nieuwe module hoef je geen sleutel in te vullen.</p>
+          <p><strong>Er wordt om een sleutel gevraagd.</strong> De module is dan al eerder gekoppeld. Gebruik je hem al in Homey, dan staat de sleutel daar in de apparaatinstellingen onder <strong>API-sleutel</strong>. Heb je de sleutel niet, reset de module dan (zie <a href="#factory-reset">Resetten</a>). Bij een nieuwe module hoef je geen sleutel in te vullen.</p>
         </div>
       </details>
     </section>
@@ -387,13 +385,13 @@
     </section>
 
     <section class="guide-section" id="reset" aria-labelledby="reset-titel">
-      <h2 id="reset-titel">Resetten en later wijzigen</h2>
+      <h2 id="reset-titel">Wijzigen en resetten</h2>
 
-      <ul class="info-list">
-        <li><strong>Nieuwe router of ander wachtwoord:</strong> vindt de module het oude netwerk niet meer, dan komt na ongeveer 90 seconden de hotspot <code>atmico-xxxxxx</code> terug. Stel daar het nieuwe wifi in. Na een stroomstoring kan de hotspot ook even verschijnen, tot je router weer aan is.</li>
-        <li><strong>Updates:</strong> Home Assistant meldt een nieuwe versie vanzelf. In Homey kies je <strong>Onderhoud → Firmware-update installeren</strong> in de apparaatinstellingen.</li>
-      </ul>
-      <h3>Resetten</h3>
+      <h3>Nieuwe router of ander wachtwoord</h3>
+      <p>Vindt de module het oude netwerk niet meer, dan komt na ongeveer 90 seconden de hotspot <code>atmico-xxxxxx</code> terug. Stel daar het nieuwe wifi in. Na een stroomstoring kan de hotspot ook even verschijnen, tot je router weer aan is.</p>
+      <h3>Updates</h3>
+      <p>Home Assistant meldt een nieuwe versie vanzelf. In Homey kies je <strong>Onderhoud → Firmware-update installeren</strong> in de apparaatinstellingen.</p>
+      <h3 id="factory-reset">Resetten</h3>
       <p>Nodig als je de module weggeeft, of naar een ander wifi-netwerk wilt terwijl het oude nog aan staat. Resetten wist het wifi-wachtwoord en de koppeling. Daarna stel je wifi opnieuw in.</p>
       <p><strong>In Home Assistant:</strong> open het apparaat Atmico en druk onder <strong>Diagnose</strong> op <strong>Fabrieksinstellingen</strong>.</p>
       <p><strong>Met het knopje op de module:</strong></p>
