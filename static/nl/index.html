@@ -34,6 +34,9 @@
       <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
       <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
     </symbol>
+    <symbol id="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>
+    </symbol>
     <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/>
       <path d="m16 9-5.5 5.5L8 12"/>
@@ -65,7 +68,7 @@
   <main class="wrap">
     <div class="guide-header">
       <h1 class="step-title">Atmico installeren</h1>
-      <p class="step-intro">In ongeveer een half uur bedien je je airco vanuit Home Assistant of Homey. De afstandsbediening blijft gewoon werken.</p>
+      <p class="step-intro">In ongeveer een half uur bedien je je airco vanuit Home Assistant of Homey. De afstandsbediening blijft werken.</p>
 
       <nav class="toc" aria-label="Inhoudsopgave">
         <ol>
@@ -97,6 +100,7 @@
         <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant of Homey (Pro of Self-Hosted Server)</li>
         <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> Een telefoon, tablet of laptop</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> De naam en het wachtwoord van je 2,4 GHz-wifi</li>
+        <li><svg aria-hidden="true"><use href="#icon-tool"/></svg> Een schroevendraaier en een stukje dubbelzijdig tape</li>
       </ul>
       <p class="note"><strong>Meer modules?</strong> Doe ze één voor één: inbouwen, wifi instellen en koppelen, en dan pas de volgende. Zo weet je welke module bij welke airco hoort.</p>
     </section>
@@ -150,27 +154,28 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit van voren met de print aan de rechterkant, en een detail van de CNS-aansluiting">
-                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
-                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
-                <path class="d-line" d="M180 52v78"/>
-                <rect class="d-signal-soft" x="186" y="58" width="42" height="66" rx="4"/>
-                <rect class="d-body" x="192" y="66" width="12" height="7" rx="1"/>
-                <rect class="d-body" x="192" y="80" width="12" height="7" rx="1"/>
-                <rect class="d-body" x="210" y="66" width="12" height="16" rx="1"/>
-                <rect class="d-signal-fill" x="192" y="104" width="16" height="9" rx="1"/>
-                <path class="d-dash" d="M208 104l54-38M208 113l50 14"/>
-                <circle class="d-body" cx="300" cy="96" r="46"/>
-                <text class="d-text-signal" x="285" y="78">CNS</text>
-                <rect class="d-body" x="276" y="88" width="48" height="22" rx="2"/>
-                <rect class="d-ink" x="282" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="290" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="298" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="306" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="314" y="96" width="4" height="6"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit van voren met een pijl naar de rechter zijkant. Daar zit de print, met een detail van de CNS-aansluiting">
+                <rect class="d-body" x="10" y="58" width="112" height="42" rx="8"/>
+                <path class="d-muted" d="M20 88h84"/>
+                <path class="d-signal" d="M122 64v30M134 79h22M148 71l8 8-8 8"/>
+                <rect class="d-body" x="168" y="18" width="92" height="116" rx="6"/>
+                <rect class="d-soft" x="178" y="28" width="72" height="96" rx="3"/>
+                <rect class="d-body" x="184" y="34" width="16" height="9" rx="1"/>
+                <circle class="d-body" cx="232" cy="44" r="9"/>
+                <rect class="d-body" x="210" y="58" width="22" height="13" rx="1"/>
+                <rect class="d-signal-fill" x="192" y="84" width="18" height="9" rx="1"/>
+                <path class="d-dash" d="M210 84l58-22M210 93l66 34"/>
+                <circle class="d-body" cx="308" cy="92" r="42"/>
+                <text class="d-text-signal" x="293" y="76">CNS</text>
+                <rect class="d-body" x="284" y="86" width="48" height="22" rx="2"/>
+                <rect class="d-ink" x="290" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="298" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="306" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="314" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="322" y="94" width="4" height="6"/>
               </svg>
             </div>
-            <figcaption>Open de binnenunit. De print zit aan de <strong>rechterkant</strong>. Zoek daar de aansluiting met het opschrift <strong>CNS</strong> (5 pinnen).</figcaption>
+            <figcaption>Haal de kap van de binnenunit. De print zit aan de <strong>rechter zijkant</strong>, achter een afdekkapje. Zoek daar de aansluiting met het opschrift <strong>CNS</strong> (5 pinnen).</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -200,18 +205,21 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit met de module en een ruim liggende kabel aan de rechterkant">
-                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
-                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
-                <path class="d-line" d="M180 52v78"/>
-                <rect class="d-soft" x="186" y="58" width="42" height="66" rx="4"/>
-                <rect class="d-ink" x="192" y="104" width="16" height="9" rx="1"/>
-                <path class="d-signal" d="M200 113c0 34 26 32 34 14s16-20 24-20"/>
-                <rect class="d-signal-soft" x="258" y="92" width="74" height="30" rx="5"/>
-                <text class="d-text-small" x="274" y="111">atmico</text>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Rechter zijkant van de binnenunit. De module zit op de kunststof rand onder de print; de kabel loopt weg van de dikke stroomkabel">
+                <path class="d-muted" d="M112 30v112c0 16 6 24 18 32M119 30v110c0 14 6 22 18 30"/>
+                <rect class="d-body" x="134" y="18" width="92" height="116" rx="6"/>
+                <rect class="d-soft" x="144" y="28" width="72" height="96" rx="3"/>
+                <rect class="d-body" x="150" y="34" width="16" height="9" rx="1"/>
+                <circle class="d-body" cx="198" cy="44" r="9"/>
+                <rect class="d-body" x="176" y="58" width="22" height="13" rx="1"/>
+                <rect class="d-ink" x="158" y="84" width="18" height="9" rx="1"/>
+                <path class="d-shade" d="M146 162h112l-10 9H156z"/>
+                <path class="d-signal" d="M176 88c30 0 34 8 34 30v24"/>
+                <rect class="d-signal-soft" x="172" y="142" width="70" height="20" rx="4"/>
+                <text class="d-text-small" x="188" y="156">atmico</text>
               </svg>
             </div>
-            <figcaption>Plaats de module zo dat de kabel nergens klem zit. Sluit daarna de airco.</figcaption>
+            <figcaption>Plak de module met dubbelzijdig tape op de kunststof rand onder de print. Houd hem en de kabel weg van de dikke stroomkabel. Zorg dat er niets klem zit en sluit de airco.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -257,7 +265,7 @@
       <div class="callout" role="note">
         <p><strong>Eerst dicht, dan stroom.</strong> Wifi instellen, koppelen en testen gaat draadloos, met de airco dicht. Moet je er toch nog bij? Zet dan eerst de groep weer uit.</p>
       </div>
-      <p class="note">De tekeningen zijn schematisch. Hoe de kap opengaat, verschilt per model en staat in de installatiehandleiding van je airco.</p>
+      <p class="note">De tekeningen zijn schematisch. Hoe de kap loskomt, verschilt per model en staat in de installatiehandleiding van je airco. Er kan een beetje water uit de unit lopen.</p>
     </section>
 
     <section class="guide-section" id="wifi" aria-labelledby="wifi-titel">
@@ -343,7 +351,8 @@
         <li>Voeg een apparaat toe en kies <strong>Atmico → Atmico (MHI)</strong>.</li>
         <li>Kies je module. Homey beveiligt de verbinding vanzelf.</li>
       </ol>
-      <p class="note"><strong>Valt je smarthome uit?</strong> De afstandsbediening blijft altijd werken. Heeft de module 15 minuten geen verbinding met Home Assistant of Homey, dan zet de airco zichzelf ongeveer 5 minuten later uit. Zo blijft hij niet ongemerkt aanstaan. Aanzetten kan gewoon weer met de afstandsbediening.</p>
+      <p class="note"><strong>Valt je smarthome uit?</strong> Staat Home Assistant of Homey langer dan 15 minuten uit, dan gaat de airco ongeveer 5 minuten later vanzelf uit. Zo blijft hij niet onbedoeld doordraaien. Met de afstandsbediening zet je hem gewoon weer aan. Is je smarthome terug, dan verbindt de module vanzelf; de airco blijft uit tot jij of een automatisering hem aanzet.</p>
+      <p class="note"><strong>Afstandsbediening.</strong> Die blijft werken, behalve de timer: de airco schakelt die uit zolang de module verbonden is. Gebruik in plaats daarvan een automatisering of Flow.</p>
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">

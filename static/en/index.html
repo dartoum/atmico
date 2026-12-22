@@ -34,6 +34,9 @@
       <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
       <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
     </symbol>
+    <symbol id="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>
+    </symbol>
     <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/>
       <path d="m16 9-5.5 5.5L8 12"/>
@@ -97,6 +100,7 @@
         <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant or Homey (Pro or Self-Hosted Server)</li>
         <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> A phone, tablet or laptop</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your 2.4 GHz Wi-Fi</li>
+        <li><svg aria-hidden="true"><use href="#icon-tool"/></svg> A screwdriver and a piece of double-sided tape</li>
       </ul>
       <p class="note"><strong>More than one module?</strong> Do them one at a time: fit it, set up Wi-Fi and add it before you start the next. That way you know which module belongs to which unit.</p>
     </section>
@@ -150,27 +154,28 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Front of the indoor unit with the circuit board on the right, and a detail of the CNS connector">
-                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
-                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
-                <path class="d-line" d="M180 52v78"/>
-                <rect class="d-signal-soft" x="186" y="58" width="42" height="66" rx="4"/>
-                <rect class="d-body" x="192" y="66" width="12" height="7" rx="1"/>
-                <rect class="d-body" x="192" y="80" width="12" height="7" rx="1"/>
-                <rect class="d-body" x="210" y="66" width="12" height="16" rx="1"/>
-                <rect class="d-signal-fill" x="192" y="104" width="16" height="9" rx="1"/>
-                <path class="d-dash" d="M208 104l54-38M208 113l50 14"/>
-                <circle class="d-body" cx="300" cy="96" r="46"/>
-                <text class="d-text-signal" x="285" y="78">CNS</text>
-                <rect class="d-body" x="276" y="88" width="48" height="22" rx="2"/>
-                <rect class="d-ink" x="282" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="290" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="298" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="306" y="96" width="4" height="6"/>
-                <rect class="d-ink" x="314" y="96" width="4" height="6"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Front of the indoor unit with an arrow to its right-hand end. The circuit board is there, with a detail of the CNS connector">
+                <rect class="d-body" x="10" y="58" width="112" height="42" rx="8"/>
+                <path class="d-muted" d="M20 88h84"/>
+                <path class="d-signal" d="M122 64v30M134 79h22M148 71l8 8-8 8"/>
+                <rect class="d-body" x="168" y="18" width="92" height="116" rx="6"/>
+                <rect class="d-soft" x="178" y="28" width="72" height="96" rx="3"/>
+                <rect class="d-body" x="184" y="34" width="16" height="9" rx="1"/>
+                <circle class="d-body" cx="232" cy="44" r="9"/>
+                <rect class="d-body" x="210" y="58" width="22" height="13" rx="1"/>
+                <rect class="d-signal-fill" x="192" y="84" width="18" height="9" rx="1"/>
+                <path class="d-dash" d="M210 84l58-22M210 93l66 34"/>
+                <circle class="d-body" cx="308" cy="92" r="42"/>
+                <text class="d-text-signal" x="293" y="76">CNS</text>
+                <rect class="d-body" x="284" y="86" width="48" height="22" rx="2"/>
+                <rect class="d-ink" x="290" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="298" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="306" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="314" y="94" width="4" height="6"/>
+                <rect class="d-ink" x="322" y="94" width="4" height="6"/>
               </svg>
             </div>
-            <figcaption>Open the indoor unit. The circuit board is on the <strong>right-hand side</strong>. Find the connector marked <strong>CNS</strong> (5 pins).</figcaption>
+            <figcaption>Take the cover off the indoor unit. The circuit board is on the <strong>right-hand end</strong>, behind a small cover. Find the connector marked <strong>CNS</strong> (5 pins).</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -200,18 +205,21 @@
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit with the module and a loosely routed cable on the right">
-                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
-                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
-                <path class="d-line" d="M180 52v78"/>
-                <rect class="d-soft" x="186" y="58" width="42" height="66" rx="4"/>
-                <rect class="d-ink" x="192" y="104" width="16" height="9" rx="1"/>
-                <path class="d-signal" d="M200 113c0 34 26 32 34 14s16-20 24-20"/>
-                <rect class="d-signal-soft" x="258" y="92" width="74" height="30" rx="5"/>
-                <text class="d-text-small" x="274" y="111">atmico</text>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Right-hand end of the indoor unit. The module sits on the plastic ledge below the circuit board; its cable runs away from the thick power cable">
+                <path class="d-muted" d="M112 30v112c0 16 6 24 18 32M119 30v110c0 14 6 22 18 30"/>
+                <rect class="d-body" x="134" y="18" width="92" height="116" rx="6"/>
+                <rect class="d-soft" x="144" y="28" width="72" height="96" rx="3"/>
+                <rect class="d-body" x="150" y="34" width="16" height="9" rx="1"/>
+                <circle class="d-body" cx="198" cy="44" r="9"/>
+                <rect class="d-body" x="176" y="58" width="22" height="13" rx="1"/>
+                <rect class="d-ink" x="158" y="84" width="18" height="9" rx="1"/>
+                <path class="d-shade" d="M146 162h112l-10 9H156z"/>
+                <path class="d-signal" d="M176 88c30 0 34 8 34 30v24"/>
+                <rect class="d-signal-soft" x="172" y="142" width="70" height="20" rx="4"/>
+                <text class="d-text-small" x="188" y="156">atmico</text>
               </svg>
             </div>
-            <figcaption>Place the module so that the cable is not pinched anywhere. Then close the unit.</figcaption>
+            <figcaption>Stick the module to the plastic ledge below the circuit board with double-sided tape. Keep it and its cable away from the thick power cable. Make sure nothing is pinched and close the unit.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -257,7 +265,7 @@
       <div class="callout" role="note">
         <p><strong>Close it first, then power on.</strong> Setting up Wi-Fi, pairing and testing are all wireless, with the unit closed. Need to get back in? Switch off the breaker again first.</p>
       </div>
-      <p class="note">The drawings are schematic. How the cover opens differs per model and is described in the installation manual of your unit.</p>
+      <p class="note">The drawings are schematic. How the cover comes off differs per model and is described in the installation manual of your unit. A little water may run out of the unit.</p>
     </section>
 
     <section class="guide-section" id="wifi" aria-labelledby="wifi-titel">
@@ -343,7 +351,8 @@
         <li>Add a device and choose <strong>Atmico → Atmico (MHI)</strong>.</li>
         <li>Choose your module. Homey secures the connection by itself.</li>
       </ol>
-      <p class="note"><strong>What if your smart home goes down?</strong> The remote control always keeps working. If the module has no connection to Home Assistant or Homey for 15 minutes, the air conditioner switches itself off about 5 minutes later, so it does not keep running unnoticed. You can switch it back on with the remote control.</p>
+      <p class="note"><strong>What if your smart home goes down?</strong> If Home Assistant or Homey is off for more than 15 minutes, the air conditioner switches itself off about 5 minutes later, so it does not keep running unintentionally. You can switch it back on with the remote control. When your smart home is back, the module reconnects by itself; the unit stays off until you or an automation switches it on.</p>
+      <p class="note"><strong>Remote control.</strong> It keeps working, except for the timer: the unit disables it while the module is connected. Use an automation or Flow instead.</p>
       <details>
         <summary>Something not working?</summary>
         <div class="details-body">

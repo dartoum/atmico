@@ -42,7 +42,7 @@ Atmico werkt volledig lokaal met **Home Assistant** en **Homey** (Pro en Self-Ho
 - Stille buitenunit
 - Automatiseringen, tijdschema's en Flows via Home Assistant of Homey (bijv. op basis van zonne-overschot, aanwezigheid of een open raam)
 
-De gewone afstandsbediening blijft altijd werken.
+De gewone afstandsbediening blijft werken, behalve de timer.
 
 ### Ondersteunde MHI-modellen
 
@@ -98,7 +98,7 @@ Atmico works fully locally with **Home Assistant** and **Homey** (Pro and Self-H
 - Silent outdoor unit
 - Automations, schedules and Flows via Home Assistant or Homey (e.g. based on solar surplus, presence, or an open window)
 
-Your regular remote control always keeps working.
+Your regular remote control keeps working, except for its timer.
 
 ### Supported MHI models
 
