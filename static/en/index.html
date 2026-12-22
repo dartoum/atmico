@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atmico – Manual MHI air conditioner in your smart home</title>
+  <title>Install Atmico – manual</title>
   <meta name="description" content="Manual for the Atmico module: fitting, Wi-Fi setup via hotspot, adding to your smart home (Home Assistant or Homey), self-test, resetting and troubleshooting.">
   <link rel="alternate" hreflang="nl" href="../nl/">
   <link rel="alternate" hreflang="en" href="./">
@@ -64,68 +64,49 @@
 
   <main class="wrap">
     <div class="guide-header">
-      <h1 class="step-title">Control your air conditioner locally from your smart home</h1>
-      <p class="step-intro">The module ships pre-flashed and tested. Fit it inside the indoor
-        unit, connect it to Wi-Fi through its own hotspot, and add it to your smart home (Home
-        Assistant or Homey). Allow about half an hour; your remote control keeps working
-        afterwards.</p>
+      <h1 class="step-title">Install Atmico</h1>
+      <p class="step-intro">In about half an hour you control your air conditioner from Home Assistant or Homey. The remote control keeps working.</p>
 
       <nav class="toc" aria-label="Contents">
         <ol>
           <li><a href="#prepare">Preparation</a></li>
-          <li><a href="#install">Fitting in the air conditioner</a></li>
-          <li><a href="#wifi">Set up Wi-Fi via hotspot</a></li>
+          <li><a href="#install">Fitting</a></li>
+          <li><a href="#wifi">Set up Wi-Fi</a></li>
           <li><a href="#pair">Add to your smart home</a></li>
           <li><a href="#test">Test</a></li>
-          <li><a href="#reset">Reset &amp; later changes</a></li>
-          <li><a href="#terms">Terms &amp; privacy</a></li>
+          <li><a href="#reset">Reset and later changes</a></li>
+          <li><a href="#terms">Terms and privacy</a></li>
         </ol>
       </nav>
     </div>
 
-    <!-- 1. Preparation -->
     <section class="guide-section" id="prepare" aria-labelledby="prepare-titel">
       <h2 id="prepare-titel">Preparation</h2>
 
+      <h3>Does it work with my air conditioner?</h3>
+      <ul class="info-list">
+        <li><strong>Tested with Atmico:</strong> SRK35ZS-W and SRK50ZS-W.</li>
+        <li><strong>Reported working by other users:</strong> the series SRK-ZS-W, SRK-ZS-S, SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W and SRC-ZS-S.</li>
+        <li><strong>Does not work:</strong> SRK71ZEA-S1, SRK35ZC-S and the SRK-ZSPR-S series (except SRK63ZSPR-S).</li>
+        <li><strong>Model not listed?</strong> Then it has not been tested.</li>
+      </ul>
+      <p class="note"><strong>The CNS connector must be free.</strong> If an MHI Wi-Fi adapter (WF-RAC) or a wired wall controller already uses it, Atmico cannot be added.</p>
+      <h3>What you need</h3>
       <ul class="needs">
-        <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant or Homey (Pro / Self-Hosted Server) on your home network</li>
-        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The Atmico module (with cable)</li>
-        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> A phone, tablet or laptop with Wi-Fi (any browser works)</li>
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> The Atmico module with its attached cable</li>
+        <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant or Homey (Pro or Self-Hosted Server)</li>
+        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> A phone, tablet or laptop</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> The name and password of your 2.4 GHz Wi-Fi</li>
       </ul>
-
-      <p class="note"><strong>Free CNS connector required.</strong> The module uses the CNS port
-        on the indoor unit's circuit board. If an official MHI Wi-Fi adapter (WF-RAC) or a wired
-        wall controller is already connected there, you cannot use both at the same time.</p>
-
-      <details>
-        <summary>Does it work with my air conditioner?</summary>
-        <div class="details-body">
-          <p><strong>Tested:</strong> SRK35ZS-W and SRK50ZS-W (by the maker), SRK25ZS-W and SRK50ZS-W
-            (by the author of the software).</p>
-          <p><strong>Reported working by other users:</strong> the Mitsubishi Heavy Industries
-            series SRK-ZS-W, SRK-ZS-S, SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W and SRC-ZS-S.</p>
-          <p><strong>Does not work:</strong> SRK71ZEA-S1, SRK35ZC-S and the SRK-ZSPR-S series
-            (except SRK63ZSPR-S).</p>
-          <p>Model not listed? Then it has not been tested.</p>
-        </div>
-      </details>
-
-      <p class="note"><strong>Privacy.</strong> You enter your Wi-Fi password directly on the
-        module's own hotspot. The module only talks locally to your own smart home; the maker
-        receives nothing from you.</p>
+      <p class="note"><strong>More than one module?</strong> Do them one at a time: fit it, set up Wi-Fi and add it before you start the next. That way you know which module belongs to which unit.</p>
     </section>
 
-    <!-- 2. Fitting -->
     <section class="guide-section" id="install" aria-labelledby="install-titel">
-      <h2 id="install-titel">Fitting in the air conditioner</h2>
+      <h2 id="install-titel">Fitting</h2>
 
       <div class="callout" role="note">
-        <p><strong>Power off first.</strong> Switch off the air conditioner's circuit breaker
-          before opening the indoor unit. If the unit no longer responds to its remote control,
-          power is off.</p>
+        <p><strong>Only work with the power off.</strong> There is mains voltage inside the indoor unit. Not sure which breaker belongs to the unit, or does it look different from what you see here? Stop and ask an installer.</p>
       </div>
-
       <ol class="frames">
         <li class="frame">
           <figure>
@@ -163,31 +144,33 @@
                 <path class="d-signal" d="M298 66v56M288 112l10 10 10-10"/>
               </svg>
             </div>
-            <figcaption>Switch off the circuit breaker for the air conditioner. Check with the remote control that the unit no longer responds.</figcaption>
+            <figcaption>First check that the unit responds to the remote control. Then switch off the breaker and check that it <strong>no longer</strong> responds.</figcaption>
           </figure>
         </li>
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit with its front cover open and a close-up of the CNS connector on the board">
-                <rect class="d-body" x="24" y="78" width="212" height="62" rx="12"/>
-                <path class="d-muted" d="M40 122h180M46 130h168"/>
-                <path class="d-shade" d="M36 78h188l-14-44H50z"/>
-                <path class="d-signal" d="M34 114c-14-18-12-46 6-64M30 48l11-2-2 11"/>
-                <rect class="d-signal-soft" x="176" y="88" width="44" height="28" rx="4"/>
-                <path class="d-dash" d="M220 96l34-26M220 112l34 14"/>
-                <circle class="d-body" cx="296" cy="96" r="46"/>
-                <rect class="d-soft" x="266" y="76" width="60" height="44" rx="4"/>
-                <text class="d-text-signal" x="281" y="71">CNS</text>
-                <rect class="d-body" x="272" y="86" width="48" height="22" rx="2"/>
-                <rect class="d-ink" x="278" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="286" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="294" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="302" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="310" y="94" width="4" height="6"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Front of the indoor unit with the circuit board on the right, and a detail of the CNS connector">
+                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
+                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
+                <path class="d-line" d="M180 52v78"/>
+                <rect class="d-signal-soft" x="186" y="58" width="42" height="66" rx="4"/>
+                <rect class="d-body" x="192" y="66" width="12" height="7" rx="1"/>
+                <rect class="d-body" x="192" y="80" width="12" height="7" rx="1"/>
+                <rect class="d-body" x="210" y="66" width="12" height="16" rx="1"/>
+                <rect class="d-signal-fill" x="192" y="104" width="16" height="9" rx="1"/>
+                <path class="d-dash" d="M208 104l54-38M208 113l50 14"/>
+                <circle class="d-body" cx="300" cy="96" r="46"/>
+                <text class="d-text-signal" x="285" y="78">CNS</text>
+                <rect class="d-body" x="276" y="88" width="48" height="22" rx="2"/>
+                <rect class="d-ink" x="282" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="290" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="298" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="306" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="314" y="96" width="4" height="6"/>
               </svg>
             </div>
-            <figcaption>Open the front of the indoor unit. Find the connector labelled <strong>CNS</strong> on the circuit board (5 pins).</figcaption>
+            <figcaption>Open the indoor unit. The circuit board is on the <strong>right-hand side</strong>. Find the connector marked <strong>CNS</strong> (5 pins).</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -211,29 +194,24 @@
                 <path class="d-ok" d="M293 96l8 8 15-16"/>
               </svg>
             </div>
-            <figcaption>Push the plug straight into the connector with its tab in the slot. It only fits one way.</figcaption>
+            <figcaption>Push the plug straight into the connector, with the tab in the notch. It only fits one way.</figcaption>
           </figure>
         </li>
-        <li class="frame is-wrong is-unnumbered">
+        <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="5-pin plug the wrong way round with the tab on the wrong side, marked with a red cross">
-                <rect class="d-soft" x="62" y="20" width="184" height="60" rx="6"/>
-                <text class="d-text" x="72" y="38">CNS</text>
-                <path class="d-body" d="M84 42h140v34h-58v-6h-24v6H84z"/>
-                <rect class="d-ink" x="98" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="124" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="150" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="176" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="202" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-shade" x="90" y="108" width="128" height="32" rx="4"/>
-                <rect class="d-ink" x="142" y="140" width="24" height="9" rx="1.5"/>
-                <path class="d-thin" d="M102 140v34M128 140v34M154 149v25M180 140v34M206 140v34"/>
-                <circle class="d-danger-soft" cx="304" cy="96" r="24"/>
-                <path class="d-danger" d="M294 86l20 20M314 86l-20 20"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit with the module and a loosely routed cable on the right">
+                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
+                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
+                <path class="d-line" d="M180 52v78"/>
+                <rect class="d-soft" x="186" y="58" width="42" height="66" rx="4"/>
+                <rect class="d-ink" x="192" y="104" width="16" height="9" rx="1"/>
+                <path class="d-signal" d="M200 113c0 34 26 32 34 14s16-20 24-20"/>
+                <rect class="d-signal-soft" x="258" y="92" width="74" height="30" rx="5"/>
+                <text class="d-text-small" x="274" y="111">atmico</text>
               </svg>
             </div>
-            <figcaption><strong>Not like this.</strong> Never turn it round and never force it. If it resists, check the tab again.</figcaption>
+            <figcaption>Place the module so that the cable is not pinched anywhere. Then close the unit.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -272,48 +250,20 @@
                 <path class="d-signal" d="M298 122V66M288 76l10-10 10 10"/>
               </svg>
             </div>
-            <figcaption>Route the cable so it cannot get pinched, close the cover, and switch the breaker back on.</figcaption>
+            <figcaption>Switch the breaker back on.</figcaption>
           </figure>
         </li>
       </ol>
-
-      <p class="note"><strong>Tip: take a photo of the label first.</strong> The bottom of the module
-        shows its unique hotspot name, for example <code>atmico-df3b60</code>. Take a photo before
-        closing the cover; you will need this code next (and if you have multiple modules, it tells
-        you which one is where).</p>
-
-      <p class="note">Once powered on, the LED on the module blinks slowly until Home Assistant or
-        Homey is connected. That is normal. The drawings are schematic: your unit may look
-        different.</p>
-
-      <details>
-        <summary>Something not working?</summary>
-        <div class="details-body">
-          <p><strong>I am not sure which breaker feeds the air conditioner.</strong> Stop here and
-            do not open the unit. Ask an installer or someone familiar with the breaker box.</p>
-          <p><strong>I cannot find the CNS connector, or the board looks different.</strong> Stop
-            here and close the unit. Do not unplug any other cables.</p>
-          <p><strong>The CNS port is already occupied.</strong> Another adapter (for example an
-            MHI Wi-Fi module) is already plugged in. The Atmico module cannot be connected alongside
-            it.</p>
-          <p><strong>The plug does not fit.</strong> Do not turn it round and do not push harder.
-            Stop here and close the unit.</p>
-          <p><strong>The cover is hard to close.</strong> Try repositioning the module so the cable
-            is not pinched or sharply bent. Do not force the cover.</p>
-          <p><strong>The LED stays completely off after switching power back on.</strong> The module
-            has no power. Switch the breaker off again and check that the plug is pushed all the way
-            in at both ends. If it stays off, report it on
-            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
-        </div>
-      </details>
+      <div class="callout" role="note">
+        <p><strong>Close it first, then power on.</strong> Setting up Wi-Fi, pairing and testing are all wireless, with the unit closed. Need to get back in? Switch off the breaker again first.</p>
+      </div>
+      <p class="note">The drawings are schematic. How the cover opens differs per model and is described in the installation manual of your unit.</p>
     </section>
 
-    <!-- 3. Wi-Fi setup -->
     <section class="guide-section" id="wifi" aria-labelledby="wifi-titel">
-      <h2 id="wifi-titel">Set up Wi-Fi via hotspot</h2>
-      <p class="step-intro">When powered on without saved Wi-Fi credentials, the module creates its
-        own Wi-Fi hotspot: <code>atmico-xxxxxx</code> (the code on the label). This works from any
-        phone, tablet or laptop.</p>
+      <h2 id="wifi-titel">Set up Wi-Fi</h2>
+
+      <p class="step-intro">As soon as the module has power, it creates its own Wi-Fi hotspot: <code>atmico-xxxxxx</code>. The x’s are the code of your module.</p>
 
       <ol class="frames">
         <li class="frame">
@@ -334,7 +284,7 @@
                 <path class="d-signal" d="M84 70h26M98 62l12 8-12 8"/>
               </svg>
             </div>
-            <figcaption>Open your phone's Wi-Fi settings and connect to <strong><code>atmico-xxxxxx</code></strong>. If your phone warns there is no internet, stay connected anyway.</figcaption>
+            <figcaption>Open the Wi-Fi settings on your phone and connect to <strong><code>atmico-xxxxxx</code></strong>.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -358,214 +308,99 @@
                 <path class="d-on-signal" d="M160 135h36"/>
               </svg>
             </div>
-            <figcaption>The setup page opens automatically (if not, go to <code>http://192.168.4.1</code>). Choose your <strong>2.4 GHz network</strong>, enter the password and save. The hotspot drops right away — that means the module is now joining your home Wi-Fi.</figcaption>
+            <figcaption>The <strong>Set up Wi-Fi</strong> page opens by itself. Choose your network, enter the password and tap <strong>Connect</strong>. The hotspot then disappears; that is normal.</figcaption>
           </figure>
         </li>
       </ol>
-
+      <p class="note"><strong>Privacy.</strong> Your password is stored only on the module. It is not sent to the internet or to the maker.</p>
+      <p class="note"><strong>The red light</strong> on the module blinks slowly until it is connected to Home Assistant or Homey. Then it turns off. You cannot see this with the unit closed, and you do not need to.</p>
       <details>
         <summary>Something not working?</summary>
         <div class="details-body">
-          <p><strong>The <code>atmico-xxxxxx</code> hotspot does not appear.</strong> Wait up to 2
-            minutes after switching power on. If it still does not appear, check whether the LED on
-            the module blinks. If it stays off, it has no power. If it blinks, press and hold the
-            button inside the pinhole for 5 seconds to reset (see
-            <a href="#reset">Reset &amp; later changes</a>).</p>
-          <p><strong>The setup page does not open automatically.</strong> Phones sometimes switch
-            back to mobile data because the hotspot has no internet. Turn mobile data off briefly,
-            make sure you are still on <code>atmico-xxxxxx</code>, and open
-            <code>http://192.168.4.1</code> in your browser (use <code>http://</code>, not
-            <code>https://</code>).</p>
-          <p><strong>My home network is not listed.</strong> The module only supports
-            <strong>2.4 GHz Wi-Fi</strong> (5 GHz networks are not shown). For a hidden SSID, enter
-            the name manually. If the network appears intermittently, the signal at the indoor unit
-            is too weak.</p>
-          <p><strong>I entered the wrong password.</strong> Wait about 2 minutes: if connecting
-            fails, the module switches back to the <code>atmico-xxxxxx</code> hotspot automatically
-            so you can try again.</p>
-          <p><strong>I accidentally picked the wrong network (e.g. a guest network).</strong> While
-            that network is reachable, the module stays connected and the hotspot will not return on
-            its own. Turn that network off for 2 minutes (so the hotspot starts again), or press and
-            hold the pinhole button for 5 seconds (see
-            <a href="#reset">Reset &amp; later changes</a>).</p>
+          <p><strong>The hotspot does not appear.</strong> Wait 2 minutes after switching the power on. Still nothing? Switch off the breaker and check that the plug is fully seated in the CNS connector. If that does not help, reset the module (see <a href="#reset">Reset</a>).</p>
+          <p><strong>The page does not open by itself.</strong> Turn off mobile data for a moment, check that you are still connected to <code>atmico-xxxxxx</code> and open <code>http://192.168.4.1</code> in your browser.</p>
+          <p><strong>My network is not listed.</strong> The module only works with 2.4 GHz Wi-Fi. For a hidden network, enter the name yourself.</p>
+          <p><strong>I entered the wrong password.</strong> Wait about 2 minutes. The hotspot comes back and you can try again.</p>
+          <p><strong>I chose the wrong network.</strong> Turn that network off for 2 minutes and the hotspot comes back. If you cannot, reset the module (see <a href="#reset">Reset</a>).</p>
         </div>
       </details>
     </section>
 
-    <!-- 4. Add to smart home -->
     <section class="guide-section" id="pair" aria-labelledby="pair-titel">
       <h2 id="pair-titel">Add to your smart home</h2>
+
       <h3>Home Assistant</h3>
-
-      <ol class="frames">
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant showing a discovered Atmico device with an Add button">
-                <rect class="d-soft" x="48" y="22" width="268" height="148" rx="10"/>
-                <rect class="d-body" x="44" y="18" width="268" height="148" rx="10"/>
-                <path class="d-soft" d="M46 28a8 8 0 0 1 8-8h42v144H54a8 8 0 0 1-8-8z"/>
-                <path class="d-muted" d="M96 18v148"/>
-                <rect class="d-muted-fill" x="56" y="34" width="28" height="5" rx="2.5"/>
-                <rect class="d-muted-fill" x="56" y="48" width="22" height="5" rx="2.5"/>
-                <rect class="d-muted-fill" x="56" y="62" width="26" height="5" rx="2.5"/>
-                <rect class="d-soft" x="114" y="34" width="76" height="8" rx="4"/>
-                <rect class="d-signal-soft" x="114" y="56" width="178" height="88" rx="8"/>
-                <circle class="d-body" cx="138" cy="84" r="12"/>
-                <path class="d-thin" d="M132 85l6-5 6 5M134 84v6h8v-6"/>
-                <text class="d-text" x="158" y="83">Atmico</text>
-                <rect class="d-soft" x="158" y="90" width="72" height="6" rx="3"/>
-                <rect class="d-signal-fill" x="218" y="110" width="60" height="22" rx="5"/>
-                <path class="d-on-signal" d="M248 115v12M242 121h12"/>
-              </svg>
-            </div>
-            <figcaption>In Home Assistant, go to <strong>Settings → Devices &amp; services</strong>. Under <strong>Discovered</strong> you will see <strong>Atmico</strong> with the code from the label. Click <strong>Add</strong>.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Floor plan with one room highlighted for the air conditioner">
-                <rect class="d-soft" x="68" y="28" width="228" height="136" rx="6"/>
-                <rect class="d-body" x="64" y="24" width="228" height="136" rx="6"/>
-                <path class="d-line" d="M174 24v46M174 96v64M64 96h78M164 96h128"/>
-                <rect class="d-signal-soft" x="180" y="30" width="106" height="60" rx="4"/>
-                <rect class="d-body" x="206" y="36" width="54" height="16" rx="4"/>
-                <path class="d-muted" d="M214 48h38"/>
-                <path class="d-signal" d="M222 60v10M233 60v14M244 60v10"/>
-              </svg>
-            </div>
-            <figcaption>Give it a name, for example <strong>Bedroom AC</strong>, and pick its area. You can also do this later on the device page.</figcaption>
-          </figure>
-        </li>
-      </ol>
-
-      <p class="note">Once Home Assistant or Homey connects, the LED on the module turns off and
-        <strong>Actieve modus</strong> (Active mode) turns on. If your smart home is away for more
-        than 15 minutes, it turns off automatically and the unit switches itself off about 5 minutes
-        later. The remote control always keeps working.</p>
-
-      <h3>Homey</h3>
-      <p class="note">The Atmico app for Homey is still in development and not yet in the Homey
-        App Store. Until then, a test version is available for the pilot.</p>
       <ol class="route">
-        <li>Install the <strong>Atmico</strong> app from the Homey App Store on your Homey (Pro or Self-Hosted Server).</li>
-        <li>Go to <strong>Devices → + → Atmico → Atmico (MHI)</strong>.</li>
-        <li>Select <strong>Atmico</strong> with the code from the label and add it. Homey sets up
-          the encrypted connection automatically (no key needed on a fresh module).</li>
+        <li>Go to <strong>Settings → Devices &amp; services</strong>.</li>
+        <li>Under <strong>Discovered</strong>, find <strong>Atmico</strong> and select <strong>Add</strong>. The code after the name is the same as in the hotspot name.</li>
+        <li>Give it a name, for example <strong>Bedroom air conditioner</strong>, and choose the area.</li>
       </ol>
-
+      <h3>Homey</h3>
+      <!-- Weghalen zodra de app in de Homey App Store staat. -->
+      <p class="note">The Atmico app is coming to the Homey App Store soon.</p>
+      <ol class="route">
+        <li>Install the <strong>Atmico</strong> app from the Homey App Store.</li>
+        <li>Add a device and choose <strong>Atmico → Atmico (MHI)</strong>.</li>
+        <li>Choose your module. Homey secures the connection by itself.</li>
+      </ol>
+      <p class="note"><strong>What if your smart home goes down?</strong> The remote control always keeps working. If the module has no connection to Home Assistant or Homey for 15 minutes, the air conditioner switches itself off about 5 minutes later, so it does not keep running unnoticed. You can switch it back on with the remote control.</p>
       <details>
         <summary>Something not working?</summary>
         <div class="details-body">
-          <p><strong>Atmico is not discovered automatically.</strong> Wait a few minutes and reload
-            the page. If you use a separate IoT network or VLAN, automatic discovery (mDNS) is often
-            blocked. Make sure the module and Home Assistant or Homey are on the same network; in
-            Home Assistant you can also add it manually via <strong>Add integration → ESPHome</strong>
-            using <code>atmico-xxxxxx.local</code> or the module's IP address from your router.</p>
-          <p><strong>I have multiple modules.</strong> Set them up one at a time. Each module's
-            label shows a unique 6-character code (<code>atmico-xxxxxx</code>) that also appears
-            in Home Assistant and Homey.</p>
-          <p><strong>Home Assistant or Homey asks for an encryption key.</strong> An old key is
-            still stored on the module (for example from a previous setup). Reset the module for
-            5 seconds via the pinhole (see <a href="#reset">Reset &amp; later changes</a>) and set
-            up Wi-Fi again. If it still happens, report it on
-            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+          <p><strong>Atmico is not found.</strong> Wait a few minutes and check that the module is on the same network as Home Assistant or Homey, not on a guest or separate IoT network. You can also add it yourself. In Home Assistant: <strong>Add integration → ESPHome</strong>, with <code>atmico-xxxxxx.local</code> or the IP address from your router as host. In Homey, enter the same address when it finds nothing.</p>
+          <p><strong>You are asked for a key.</strong> The module has been paired before. If you already use it in Homey, you will find the key in the device settings under <strong>API encryption key</strong>. If you do not have the key, reset the module (see <a href="#reset">Reset</a>). A new module does not ask for a key.</p>
         </div>
       </details>
     </section>
 
-    <!-- 5. Test -->
     <section class="guide-section" id="test" aria-labelledby="test-titel">
       <h2 id="test-titel">Test</h2>
 
-      <ol class="frames">
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Indoor unit responding next to a Home Assistant card raising the temperature by one degree">
-                <rect class="d-body" x="26" y="46" width="184" height="56" rx="12"/>
-                <path class="d-muted" d="M42 86h152"/>
-                <path class="d-shade" d="M44 92h148l-6 10H50z"/>
-                <circle class="d-signal-fill" cx="190" cy="68" r="3"/>
-                <path class="d-signal" d="M216 56a12 12 0 0 1 0 16M223 50a20 20 0 0 1 0 28"/>
-                <path class="d-muted" d="M68 118c8 6 16-6 24 0s16 6 24 0M116 134c8 6 16-6 24 0s16 6 24 0"/>
-                <rect class="d-soft" x="252" y="38" width="84" height="114" rx="10"/>
-                <rect class="d-body" x="248" y="34" width="84" height="114" rx="10"/>
-                <circle class="d-signal-soft" cx="290" cy="78" r="24"/>
-                <text class="d-text-signal" x="278" y="83">22°</text>
-                <rect class="d-signal-fill" x="272" y="114" width="36" height="20" rx="5"/>
-                <path class="d-on-signal" d="M290 128v-8M285 123l5-5 5 5"/>
-              </svg>
-            </div>
-            <figcaption>Open the Atmico device page in Home Assistant and press <strong>Zelftest</strong> (Self-test) under Diagnostic. The module nudges the target temperature by 1 °C (without turning the unit on), waits for confirmation from the unit, and sets it straight back.</figcaption>
-          </figure>
-        </li>
+      <ol class="route">
+        <li>Switch the air conditioner on from Home Assistant or Homey.</li>
+        <li>Change the temperature and check that the unit responds.</li>
       </ol>
-
-      <p class="note"><strong>Using Homey?</strong> Open the device in Homey and choose
-        <strong>Settings → Maintenance → Run self-test</strong>.</p>
-
-      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Does it show <code>OK</code> with 0 frame errors? Then you are done.</span></p>
+      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Does the unit respond? Then you are done.</span></p>
 
       <details>
-        <summary>Self-test error messages explained</summary>
+        <summary>Does the unit not respond?</summary>
         <div class="details-body">
-          <p>Entity messages are in Dutch, matching the firmware:</p>
-          <p><strong>Mislukt: geen signaal van airco</strong> (no signal from unit). The module is
-            not receiving data from the board. Switch off the breaker and check that the plug is
-            fully seated on both ends and in the CNS connector.</p>
-          <p><strong>Mislukt: zet Actieve modus eerst aan</strong> (turn on Active mode first). Turn
-            on <strong>Actieve modus</strong> (Active mode) on the same device page and run
-            <strong>Zelftest</strong> again.</p>
-          <p><strong>Mislukt: geen reactie op commando (MISO/SB1)</strong> (no response to command).
-            The module reads the unit, but commands are ignored. An extra pull-up (SB1) may be
-            needed, or this model may not support control over CNS. Remove the module (breaker off)
-            and report the result on
-            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
-          <p><strong>Mislukt / Waarschuwing: frame-fouten (+N)</strong> (frame errors). There is
-            noise on the connection or a loose contact. Switch off the breaker, check the plugs, and
-            keep the cable away from mains wiring. A few stray errors per day are normal; many
-            during the self-test are not.</p>
+          <p>Run the <strong>self-test</strong>. It briefly changes the set temperature by 1 °C, checks that the unit confirms it and changes it back. It does not switch the unit on.</p>
+          <p><strong>Home Assistant:</strong> open the Atmico device and press <strong>Zelftest</strong> under <strong>Diagnostic</strong>. The result is shown at <strong>Zelftest resultaat</strong>. The messages are in Dutch.</p>
+          <p><strong>Homey:</strong> open the device settings and choose <strong>Maintenance → Run self-test</strong>.</p>
+          <p><strong>OK.</strong> The connection to the unit works.</p>
+          <p><strong>Mislukt: geen signaal van airco</strong> (no signal from the unit). Switch off the breaker and check that the plug is fully seated in the CNS connector.</p>
+          <p><strong>Mislukt: zet Actieve modus eerst aan</strong> (turn on active mode first). The module is currently not allowed to control the unit. In Home Assistant, turn on the switch <strong>Actieve modus</strong> and try again. With Homey this happens by itself once the module is connected.</p>
+          <p><strong>Mislukt: geen reactie op commando</strong> (no response to command). The module can read the unit, but the unit does not act on commands. Your model may not support control over CNS. Report it with your model number on <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+          <p><strong>Mislukt: terugzetten niet bevestigd</strong> (change back not confirmed). Check the set temperature: it may be off by 1 °C. Then run the test again.</p>
+          <p><strong>Frame-fouten</strong> (frame errors, with Mislukt or Waarschuwing). There is interference on the cable or the plug makes poor contact. Switch off the breaker, push the plug in firmly and keep the cable away from the mains wires. An occasional error per day is normal.</p>
         </div>
       </details>
     </section>
 
-    <!-- 6. Reset & later changes -->
     <section class="guide-section" id="reset" aria-labelledby="reset-titel">
-      <h2 id="reset-titel">Reset &amp; later changes</h2>
+      <h2 id="reset-titel">Reset and later changes</h2>
 
       <ul class="info-list">
-        <li><strong>New router or changed Wi-Fi password:</strong> once the old network is gone, the
-          module restarts its <code>atmico-xxxxxx</code> hotspot automatically after about 90
-          seconds. Connect to it and enter your new Wi-Fi details.</li>
-        <li><strong>Switching Wi-Fi while the old network is still on, moving to a new smart home
-          setup (Home Assistant or Homey), or selling/giving it away:</strong> press
-          <strong>Fabrieksinstellingen</strong> (Factory reset) under Diagnostic on the Home
-          Assistant device page, or use the pinhole button below. This clears Wi-Fi credentials and
-          the API key and reboots into the hotspot.</li>
-        <li><strong>Resetting without an app (pinhole):</strong> gently press the button
-          inside the small pinhole in the enclosure with a paperclip and hold it for
-          <strong>5 seconds</strong> <em>while the module is already powered on</em>. Release once
-          it restarts; shortly after, the <code>atmico-xxxxxx</code> hotspot reappears.</li>
-        <li><strong>Firmware updates:</strong> new versions appear automatically as the
-          <strong>Firmware</strong> update entity in Home Assistant, or via
-          <strong>Settings → Maintenance → Install firmware update</strong> in Homey.</li>
-        <li><strong>Power outage:</strong> if your router takes longer than 90 seconds to come back
-          after a power cut, the <code>atmico-xxxxxx</code> hotspot turns on temporarily until your
-          Wi-Fi returns and the module reconnects.</li>
+        <li><strong>New router or password:</strong> when the module can no longer find the old network, the <code>atmico-xxxxxx</code> hotspot comes back after about 90 seconds. Set up the new Wi-Fi there. The hotspot may also appear briefly after a power cut, until your router is back.</li>
+        <li><strong>Updates:</strong> Home Assistant notifies you of a new version. In Homey, choose <strong>Maintenance → Install firmware update</strong> in the device settings.</li>
       </ul>
-
-      <div class="callout" role="note">
-        <p><strong>Careful with the pinhole button.</strong> Do <em>not</em> hold it while turning
-          power on: that boots the module into flashing mode instead of normal operation. Power the
-          module on first, wait a few seconds, then hold the button for 5 seconds.</p>
-      </div>
+      <h3>Reset</h3>
+      <p>Needed when you give the module away, or want to move to another Wi-Fi network while the old one is still on. A reset clears the Wi-Fi password and the pairing. After that, set up Wi-Fi again.</p>
+      <p><strong>In Home Assistant:</strong> open the Atmico device and press <strong>Fabrieksinstellingen</strong> (factory reset) under <strong>Diagnostic</strong>.</p>
+      <p><strong>With the button on the module:</strong></p>
+      <ol class="route">
+        <li>Switch off the breaker, open the unit and unplug the module from the CNS connector.</li>
+        <li>Take the module out and connect it to a phone charger with a USB-C cable. Wait a few seconds.</li>
+        <li>With a paperclip, hold the button in the small hole for 5 seconds. Shortly after, the <code>atmico-xxxxxx</code> hotspot appears.</li>
+        <li>Unplug the USB cable and fit the module again, with the breaker still off.</li>
+      </ol>
+      <p class="note"><strong>Using Homey?</strong> After the reset, set up Wi-Fi and then choose <strong>Repair</strong> on the device. Your Flows are kept.</p>
     </section>
 
     <!-- 7. Terms & privacy -->
     <section class="guide-section" id="terms" aria-labelledby="terms-titel">
-      <h2 id="terms-titel">Terms &amp; privacy</h2>
+      <h2 id="terms-titel">Terms and privacy</h2>
       <p>You connect this module to your air conditioner's circuit board yourself, at your own risk,
         and always with the circuit breaker switched off. There is no helpdesk: this page is the
         manual; bugs can be reported on
@@ -579,7 +414,7 @@
             ESPHome and the mhi-ac-ctrl-esp32 component) that talks to your air conditioner over its
             CNS connector. It is not a product of Mitsubishi Heavy Industries or the board's
             manufacturer, and they are not involved.</p>
-          <p><strong>No helpdesk.</strong> The module has been tested on an SRK35ZS-W. There is no
+          <p><strong>No helpdesk.</strong> The module has been tested on an SRK35ZS-W and an SRK50ZS-W. There is no
             support or helpdesk; this page is the manual. Your statutory rights as a buyer still
             apply.</p>
           <p><strong>Your responsibility.</strong> You follow the steps on this page, turn off the
@@ -592,7 +427,8 @@
             using the module, as far as the law allows.</p>
           <p><strong>Data.</strong> You enter your Wi-Fi password directly on the module's own
             hotspot. The module only talks to your own smart home (Home Assistant or Homey) on your
-            own network, and periodically checks this website for updates. The maker receives no
+            own network, and periodically checks this website for updates. If you use Home Assistant, the module also passes
+            on Bluetooth messages from nearby sensors to Home Assistant. The maker receives no
             data and no analytics. This website and the updates are hosted on GitHub. Like any
             website, GitHub sees your IP address. Only your own browser remembers your language
             choice and theme.</p>

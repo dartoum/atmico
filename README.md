@@ -30,8 +30,7 @@ Atmico werkt volledig lokaal met **Home Assistant** en **Homey** (Pro en Self-Ho
 - **Home Assistant:** automatische ontdekking via ESPHome en firmware-updates rechtstreeks
   vanuit Home Assistant.
 - **Homey:** eigen **Atmico**-app (lokaal op je thuisnetwerk, zonder Home Assistant) met
-  volledige bediening, Flows en zelftest. **In ontwikkeling:** nog niet in de Homey App Store;
-  er is een testversie voor de pilot.
+  volledige bediening, Flows en zelftest. **Binnenkort** in de Homey App Store.
 
 ### Wat kun je bedienen?
 
@@ -87,8 +86,7 @@ Atmico works fully locally with **Home Assistant** and **Homey** (Pro and Self-H
 - **Home Assistant:** automatic discovery via ESPHome and firmware updates directly from Home
   Assistant.
 - **Homey:** dedicated **Atmico** app (local on your home network, no Home Assistant required)
-  with full control, Flows, and self-test. **In development:** not yet in the Homey App Store;
-  a test version is available for the pilot.
+  with full control, Flows, and self-test. **Coming soon** to the Homey App Store.
 
 ### What can you control?
 

@@ -264,11 +264,11 @@ h2 {
 }
 .toc li:last-child { border-bottom: 0; }
 .toc a {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
   min-height: var(--tap-min);
-  padding: var(--space-1) 0;
+  padding: var(--space-1) 0 var(--space-1) calc(1.5rem + var(--space-3));
   font-size: var(--font-size-small);
   font-weight: var(--weight-medium);
   text-decoration: none;
@@ -276,7 +276,9 @@ h2 {
 }
 .toc a::before {
   content: counter(toc);
-  flex: none;
+  /* Buiten de tekststroom: anders loopt de onderstreping bij hover door onder het cijfer. */
+  position: absolute;
+  left: 0;
   display: grid;
   place-items: center;
   width: 1.5rem;

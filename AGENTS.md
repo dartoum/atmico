@@ -33,6 +33,10 @@ tester, Homey-app). Daarom gesplitst:
   Elke tekstwijziging in beide bestanden doen. Entiteitnamen in HA blijven Nederlands.
 - Thema: tokens van shadcn/ui "neutral" (licht/donker via `theme.js` + `data-theme`), systeemletter.
 - Tekeningen: inline SVG met `.d-*`-klassen, één handeling per kader, `.frame.is-wrong` = "niet zo".
+- Tekeningen alleen bij inbouwen en wifi; koppelen in HA en Homey zijn genummerde stappen.
+- De sticker is op elke module gelijk (`atmico-xxxx`): nooit verwijzen naar een code op het label.
+- Volgorde: airco dicht, dan pas stroom. Wifi, koppelen, testen en resetten nooit met open kap onder spanning.
+- Regel "app komt binnenkort" bij Homey weghalen zodra de app live staat (ook in `README.md`).
 - Lokaal bekijken: `.claude/launch.json` (python http.server op `static/`).
 - Volledige achtergrond (besluiten, hardware, juridisch) staat in de AGENTS.md van
   `atmico-firmware`, niet hier.

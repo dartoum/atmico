@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atmico – Handleiding MHI-airco in je smarthome</title>
+  <title>Atmico installeren – handleiding</title>
   <meta name="description" content="Handleiding voor de Atmico-module: inbouwen, wifi instellen via de hotspot, koppelen met je smarthome (Home Assistant of Homey), zelftest, resetten en probleemoplossing.">
   <link rel="alternate" hreflang="nl" href="./">
   <link rel="alternate" hreflang="en" href="../en/">
@@ -64,68 +64,49 @@
 
   <main class="wrap">
     <div class="guide-header">
-      <h1 class="step-title">Zo bedien je je airco lokaal vanuit je smarthome</h1>
-      <p class="step-intro">De module is al voorzien van software en getest. Je bouwt hem in, stelt
-        draadloos wifi in via de eigen hotspot van de module en voegt hem toe aan je smarthome
-        (Home Assistant of Homey). Reken op ongeveer een half uur; de afstandsbediening blijft
-        daarna gewoon werken.</p>
+      <h1 class="step-title">Atmico installeren</h1>
+      <p class="step-intro">In ongeveer een half uur bedien je je airco vanuit Home Assistant of Homey. De afstandsbediening blijft gewoon werken.</p>
 
       <nav class="toc" aria-label="Inhoudsopgave">
         <ol>
           <li><a href="#prepare">Voorbereiding</a></li>
-          <li><a href="#install">Inbouwen in de airco</a></li>
-          <li><a href="#wifi">Wifi instellen via hotspot</a></li>
-          <li><a href="#pair">Koppelen met je smarthome</a></li>
+          <li><a href="#install">Inbouwen</a></li>
+          <li><a href="#wifi">Wifi instellen</a></li>
+          <li><a href="#pair">Koppelen</a></li>
           <li><a href="#test">Testen</a></li>
-          <li><a href="#reset">Resetten &amp; later wijzigen</a></li>
-          <li><a href="#terms">Voorwaarden &amp; privacy</a></li>
+          <li><a href="#reset">Resetten en later wijzigen</a></li>
+          <li><a href="#terms">Voorwaarden en privacy</a></li>
         </ol>
       </nav>
     </div>
 
-    <!-- 1. Voorbereiding -->
     <section class="guide-section" id="prepare" aria-labelledby="prepare-titel">
       <h2 id="prepare-titel">Voorbereiding</h2>
 
+      <h3>Werkt het met mijn airco?</h3>
+      <ul class="info-list">
+        <li><strong>Getest met Atmico:</strong> SRK35ZS-W en SRK50ZS-W.</li>
+        <li><strong>Werkt volgens andere gebruikers:</strong> de reeksen SRK-ZS-W, SRK-ZS-S, SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W en SRC-ZS-S.</li>
+        <li><strong>Werkt niet:</strong> SRK71ZEA-S1, SRK35ZC-S en de reeks SRK-ZSPR-S (behalve SRK63ZSPR-S).</li>
+        <li><strong>Staat jouw model er niet bij?</strong> Dan is het niet getest.</li>
+      </ul>
+      <p class="note"><strong>De CNS-aansluiting moet vrij zijn.</strong> Zit er al een wifi-module van MHI (WF-RAC) of een bekabelde wandbediening op, dan kan Atmico er niet bij.</p>
+      <h3>Dit heb je nodig</h3>
       <ul class="needs">
-        <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant of Homey (Pro / Self-Hosted Server) op je thuisnetwerk</li>
-        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De Atmico-module (voorzien van kabel)</li>
-        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> Een telefoon, tablet of laptop met wifi (elke browser werkt)</li>
+        <li><svg aria-hidden="true"><use href="#icon-module"/></svg> De Atmico-module met de vaste aansluitkabel</li>
+        <li><svg aria-hidden="true"><use href="#icon-ha"/></svg> Home Assistant of Homey (Pro of Self-Hosted Server)</li>
+        <li><svg aria-hidden="true"><use href="#icon-phone"/></svg> Een telefoon, tablet of laptop</li>
         <li><svg aria-hidden="true"><use href="#icon-wifi"/></svg> De naam en het wachtwoord van je 2,4 GHz-wifi</li>
       </ul>
-
-      <p class="note"><strong>Vrije CNS-poort nodig.</strong> De module gebruikt de CNS-aansluiting
-        in de binnenunit. Zit daar al een officiële MHI-wifi-module (WF-RAC) of een bekabelde
-        wandbediening op, dan kun je ze niet tegelijk gebruiken.</p>
-
-      <details>
-        <summary>Werkt het met mijn airco?</summary>
-        <div class="details-body">
-          <p><strong>Getest:</strong> SRK35ZS-W en SRK50ZS-W (door de maker), SRK25ZS-W en SRK50ZS-W
-            (door de maker van de software).</p>
-          <p><strong>Werkt volgens andere gebruikers:</strong> de reeksen SRK-ZS-W, SRK-ZS-S,
-            SRK-ZS-WF, SRK-ZR-WF, SRF-ZS-W en SRC-ZS-S van Mitsubishi Heavy Industries.</p>
-          <p><strong>Werkt niet:</strong> SRK71ZEA-S1, SRK35ZC-S en de SRK-ZSPR-S-reeks (behalve
-            SRK63ZSPR-S).</p>
-          <p>Staat jouw model er niet bij? Dan is het niet getest.</p>
-        </div>
-      </details>
-
-      <p class="note"><strong>Privacy.</strong> Je wifi-wachtwoord vul je rechtstreeks in op de
-        eigen hotspot van de module. De module praat alleen lokaal met je eigen smarthome; de maker
-        ontvangt niets van je.</p>
+      <p class="note"><strong>Meer modules?</strong> Doe ze één voor één: inbouwen, wifi instellen en koppelen, en dan pas de volgende. Zo weet je welke module bij welke airco hoort.</p>
     </section>
 
-    <!-- 2. Inbouwen -->
     <section class="guide-section" id="install" aria-labelledby="install-titel">
-      <h2 id="install-titel">Inbouwen in de airco</h2>
+      <h2 id="install-titel">Inbouwen</h2>
 
       <div class="callout" role="note">
-        <p><strong>Eerst de stroom eraf.</strong> Zet de groep van de airco uit voordat je de
-          binnenunit opent. Reageert de airco niet meer op de afstandsbediening, dan is de stroom
-          eraf.</p>
+        <p><strong>Werk alleen met de stroom eraf.</strong> In de binnenunit zit 230 V. Weet je niet welke groep bij de airco hoort, of ziet het er anders uit dan hier? Stop dan en vraag een installateur.</p>
       </div>
-
       <ol class="frames">
         <li class="frame">
           <figure>
@@ -163,31 +144,33 @@
                 <path class="d-signal" d="M298 66v56M288 112l10 10 10-10"/>
               </svg>
             </div>
-            <figcaption>Zet de groep van de airco uit. Controleer met de afstandsbediening dat de airco niet meer reageert.</figcaption>
+            <figcaption>Controleer eerst dat de airco op de afstandsbediening reageert. Zet dan de groep uit en controleer dat hij <strong>niet meer</strong> reageert.</figcaption>
           </figure>
         </li>
         <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit met opengeklapte voorkant en een detail van de CNS-aansluiting op de print">
-                <rect class="d-body" x="24" y="78" width="212" height="62" rx="12"/>
-                <path class="d-muted" d="M40 122h180M46 130h168"/>
-                <path class="d-shade" d="M36 78h188l-14-44H50z"/>
-                <path class="d-signal" d="M34 114c-14-18-12-46 6-64M30 48l11-2-2 11"/>
-                <rect class="d-signal-soft" x="176" y="88" width="44" height="28" rx="4"/>
-                <path class="d-dash" d="M220 96l34-26M220 112l34 14"/>
-                <circle class="d-body" cx="296" cy="96" r="46"/>
-                <rect class="d-soft" x="266" y="76" width="60" height="44" rx="4"/>
-                <text class="d-text-signal" x="281" y="71">CNS</text>
-                <rect class="d-body" x="272" y="86" width="48" height="22" rx="2"/>
-                <rect class="d-ink" x="278" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="286" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="294" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="302" y="94" width="4" height="6"/>
-                <rect class="d-ink" x="310" y="94" width="4" height="6"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit van voren met de print aan de rechterkant, en een detail van de CNS-aansluiting">
+                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
+                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
+                <path class="d-line" d="M180 52v78"/>
+                <rect class="d-signal-soft" x="186" y="58" width="42" height="66" rx="4"/>
+                <rect class="d-body" x="192" y="66" width="12" height="7" rx="1"/>
+                <rect class="d-body" x="192" y="80" width="12" height="7" rx="1"/>
+                <rect class="d-body" x="210" y="66" width="12" height="16" rx="1"/>
+                <rect class="d-signal-fill" x="192" y="104" width="16" height="9" rx="1"/>
+                <path class="d-dash" d="M208 104l54-38M208 113l50 14"/>
+                <circle class="d-body" cx="300" cy="96" r="46"/>
+                <text class="d-text-signal" x="285" y="78">CNS</text>
+                <rect class="d-body" x="276" y="88" width="48" height="22" rx="2"/>
+                <rect class="d-ink" x="282" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="290" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="298" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="306" y="96" width="4" height="6"/>
+                <rect class="d-ink" x="314" y="96" width="4" height="6"/>
               </svg>
             </div>
-            <figcaption>Open de voorkant van de binnenunit. Zoek op de print de aansluiting met het opschrift <strong>CNS</strong> (5 pinnen).</figcaption>
+            <figcaption>Open de binnenunit. De print zit aan de <strong>rechterkant</strong>. Zoek daar de aansluiting met het opschrift <strong>CNS</strong> (5 pinnen).</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -214,26 +197,21 @@
             <figcaption>Steek de stekker recht in de aansluiting, met het nokje in de uitsparing. Hij past maar op één manier.</figcaption>
           </figure>
         </li>
-        <li class="frame is-wrong is-unnumbered">
+        <li class="frame">
           <figure>
             <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="5-pins stekker verkeerd om met het nokje aan de verkeerde kant, met een rood kruis">
-                <rect class="d-soft" x="62" y="20" width="184" height="60" rx="6"/>
-                <text class="d-text" x="72" y="38">CNS</text>
-                <path class="d-body" d="M84 42h140v34h-58v-6h-24v6H84z"/>
-                <rect class="d-ink" x="98" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="124" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="150" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="176" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-ink" x="202" y="53" width="8" height="10" rx="1"/>
-                <rect class="d-shade" x="90" y="108" width="128" height="32" rx="4"/>
-                <rect class="d-ink" x="142" y="140" width="24" height="9" rx="1.5"/>
-                <path class="d-thin" d="M102 140v34M128 140v34M154 149v25M180 140v34M206 140v34"/>
-                <circle class="d-danger-soft" cx="304" cy="96" r="24"/>
-                <path class="d-danger" d="M294 86l20 20M314 86l-20 20"/>
+              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit met de module en een ruim liggende kabel aan de rechterkant">
+                <rect class="d-body" x="20" y="52" width="216" height="78" rx="12"/>
+                <path class="d-muted" d="M36 70h132M36 82h132M36 94h132M36 112h132"/>
+                <path class="d-line" d="M180 52v78"/>
+                <rect class="d-soft" x="186" y="58" width="42" height="66" rx="4"/>
+                <rect class="d-ink" x="192" y="104" width="16" height="9" rx="1"/>
+                <path class="d-signal" d="M200 113c0 34 26 32 34 14s16-20 24-20"/>
+                <rect class="d-signal-soft" x="258" y="92" width="74" height="30" rx="5"/>
+                <text class="d-text-small" x="274" y="111">atmico</text>
               </svg>
             </div>
-            <figcaption><strong>Niet zo.</strong> Nooit andersom en nooit met kracht. Gaat het zwaar, kijk dan opnieuw naar het nokje.</figcaption>
+            <figcaption>Plaats de module zo dat de kabel nergens klem zit. Sluit daarna de airco.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -272,47 +250,20 @@
                 <path class="d-signal" d="M298 122V66M288 76l10-10 10 10"/>
               </svg>
             </div>
-            <figcaption>Leg de kabel zo dat hij nergens bekneld raakt, sluit de kap en zet de groep weer aan.</figcaption>
+            <figcaption>Zet de groep weer aan.</figcaption>
           </figure>
         </li>
       </ol>
-
-      <p class="note"><strong>Tip: maak eerst een foto van het label.</strong> Op de onderkant van de
-        module staat de unieke hotspotnaam, bijvoorbeeld <code>atmico-df3b60</code>. Maak er een foto
-        van voordat je de kap sluit; die code heb je zo nodig (en bij meerdere modules weet je welke
-        waar hangt).</p>
-
-      <p class="note">Na het inschakelen van de stroom knippert het lampje op de module langzaam
-        totdat Home Assistant of Homey gekoppeld is. Dat is normaal. De tekeningen zijn schematisch:
-        jouw airco kan er anders uitzien.</p>
-
-      <details>
-        <summary>Lukt het niet?</summary>
-        <div class="details-body">
-          <p><strong>Ik weet niet zeker welke groep bij de airco hoort.</strong> Stop hier en open
-            de airco niet. Laat een installateur of iemand met kennis van de meterkast helpen.</p>
-          <p><strong>Ik vind de CNS-aansluiting niet, of de print ziet er anders uit.</strong> Stop
-            hier en sluit de airco weer. Haal geen andere stekkers los.</p>
-          <p><strong>De CNS-poort is al bezet.</strong> Er zit al een andere adapter (bijv. een
-            MHI-wifi-module) op aangesloten. Je kunt de Atmico-module er niet bij aansluiten.</p>
-          <p><strong>De stekker past niet.</strong> Draai hem niet om en duw niet harder. Stop hier
-            en sluit de airco weer.</p>
-          <p><strong>De kap gaat moeilijk dicht.</strong> Probeer de module een stukje te verleggen
-            zodat de kabel niet klem zit of scherp knikt. Forceer de kap niet.</p>
-          <p><strong>Het lampje blijft helemaal uit nadat de stroom weer aan staat.</strong> De
-            module krijgt geen stroom. Zet de groep weer uit en controleer of de stekker aan beide
-            kanten helemaal vastzit. Blijft hij uit, meld het op
-            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
-        </div>
-      </details>
+      <div class="callout" role="note">
+        <p><strong>Eerst dicht, dan stroom.</strong> Wifi instellen, koppelen en testen gaat draadloos, met de airco dicht. Moet je er toch nog bij? Zet dan eerst de groep weer uit.</p>
+      </div>
+      <p class="note">De tekeningen zijn schematisch. Hoe de kap opengaat, verschilt per model en staat in de installatiehandleiding van je airco.</p>
     </section>
 
-    <!-- 3. Wifi instellen -->
     <section class="guide-section" id="wifi" aria-labelledby="wifi-titel">
-      <h2 id="wifi-titel">Wifi instellen via hotspot</h2>
-      <p class="step-intro">Zodra de module stroom heeft en nog geen wifi kent, maakt hij een eigen
-        wifi-hotspot aan: <code>atmico-xxxxxx</code> (de code op het label). Dit werkt vanaf elke
-        telefoon, tablet of laptop.</p>
+      <h2 id="wifi-titel">Wifi instellen</h2>
+
+      <p class="step-intro">Zodra de module stroom heeft, maakt hij een eigen wifi-hotspot aan: <code>atmico-xxxxxx</code>. Op de plek van de x-en staat de code van jouw module.</p>
 
       <ol class="frames">
         <li class="frame">
@@ -333,7 +284,7 @@
                 <path class="d-signal" d="M84 70h26M98 62l12 8-12 8"/>
               </svg>
             </div>
-            <figcaption>Open de wifi-instellingen op je telefoon en verbind met <strong><code>atmico-xxxxxx</code></strong>. Meldt je telefoon dat er geen internet is? Blijf toch verbonden.</figcaption>
+            <figcaption>Open de wifi-instellingen op je telefoon en verbind met <strong><code>atmico-xxxxxx</code></strong>.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -357,215 +308,99 @@
                 <path class="d-on-signal" d="M160 135h36"/>
               </svg>
             </div>
-            <figcaption>De instellingenpagina opent vanzelf (zo niet: ga naar <code>http://192.168.4.1</code>). Kies je <strong>2,4 GHz-netwerk</strong>, vul het wachtwoord in en sla op. De hotspot valt meteen weg — dat betekent dat de module nu met je thuisnetwerk verbindt.</figcaption>
+            <figcaption>De pagina <strong>Wifi instellen</strong> opent vanzelf. Kies je netwerk, vul het wachtwoord in en tik op <strong>Verbinden</strong>. De hotspot verdwijnt daarna; dat hoort zo.</figcaption>
           </figure>
         </li>
       </ol>
-
+      <p class="note"><strong>Privacy.</strong> Je wachtwoord wordt alleen op de module bewaard. Het gaat niet naar internet of naar de maker.</p>
+      <p class="note"><strong>Het rode lampje</strong> op de module knippert langzaam tot hij met Home Assistant of Homey verbonden is. Daarna gaat het uit. Met de airco dicht zie je dit niet; je hebt het ook niet nodig.</p>
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-          <p><strong>De hotspot <code>atmico-xxxxxx</code> verschijnt niet.</strong> Wacht tot 2 minuten
-            nadat de stroom aan staat. Verschijnt hij dan nog niet? Controleer of het lampje op de
-            module knippert. Zo niet, dan krijgt hij geen stroom. Knippert hij wel, houd dan het
-            knopje in het gaatje (pinhole) 5 seconden ingedrukt om te resetten (zie
-            <a href="#reset">Resetten &amp; later wijzigen</a>).</p>
-          <p><strong>De instellingenpagina opent niet vanzelf.</strong> Telefoons schakelen soms
-            stiekem terug naar 4G/5G omdat de hotspot geen internet heeft. Zet mobiele data even uit,
-            controleer dat je nog op <code>atmico-xxxxxx</code> zit en open
-            <code>http://192.168.4.1</code> in je browser (let op: <code>http://</code>, geen
-            <code>https://</code>).</p>
-          <p><strong>Mijn thuisnetwerk staat niet in de lijst.</strong> De module werkt alleen met
-            <strong>2,4 GHz-wifi</strong> (5 GHz wordt niet getoond). Gebruik je een verborgen
-            netwerknaam? Vul die dan handmatig in. Staat het netwerk er wel maar valt het soms weg,
-            dan is het signaal bij de airco te zwak.</p>
-          <p><strong>Ik heb een verkeerd wachtwoord ingevuld.</strong> Wacht ongeveer 2 minuten:
-            als verbinden mislukt, schakelt de module vanzelf terug naar de hotspot
-            <code>atmico-xxxxxx</code> en kun je het opnieuw invullen.</p>
-          <p><strong>Ik heb per ongeluk het verkeerde netwerk gekozen (bijv. een gastnetwerk).</strong>
-            Zolang dat netwerk bereikbaar is, blijft de module erop verbonden en komt de hotspot
-            niet vanzelf terug. Zet dat netwerk 2 minuten uit (dan start de hotspot opnieuw), óf
-            houd het knopje in het gaatje 5 seconden ingedrukt (zie
-            <a href="#reset">Resetten &amp; later wijzigen</a>).</p>
+          <p><strong>De hotspot verschijnt niet.</strong> Wacht 2 minuten nadat de stroom aan is. Nog steeds niets? Zet de groep uit en controleer of de stekker goed in de CNS-aansluiting zit. Helpt dat niet, reset de module dan (zie <a href="#reset">Resetten</a>).</p>
+          <p><strong>De pagina opent niet vanzelf.</strong> Zet mobiele data even uit, controleer dat je nog met <code>atmico-xxxxxx</code> verbonden bent en open <code>http://192.168.4.1</code> in je browser.</p>
+          <p><strong>Mijn netwerk staat niet in de lijst.</strong> De module werkt alleen met 2,4 GHz-wifi. Een verborgen netwerk vul je zelf in.</p>
+          <p><strong>Ik heb een verkeerd wachtwoord ingevuld.</strong> Wacht ongeveer 2 minuten. De hotspot komt dan terug en je kunt het opnieuw proberen.</p>
+          <p><strong>Ik heb het verkeerde netwerk gekozen.</strong> Zet dat netwerk 2 minuten uit, dan komt de hotspot terug. Kan dat niet, reset de module dan (zie <a href="#reset">Resetten</a>).</p>
         </div>
       </details>
     </section>
 
-    <!-- 4. Koppelen -->
     <section class="guide-section" id="pair" aria-labelledby="pair-titel">
-      <h2 id="pair-titel">Koppelen met je smarthome</h2>
+      <h2 id="pair-titel">Koppelen</h2>
+
       <h3>Home Assistant</h3>
-
-      <ol class="frames">
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Home Assistant met een ontdekt apparaat Atmico en een knop om toe te voegen">
-                <rect class="d-soft" x="48" y="22" width="268" height="148" rx="10"/>
-                <rect class="d-body" x="44" y="18" width="268" height="148" rx="10"/>
-                <path class="d-soft" d="M46 28a8 8 0 0 1 8-8h42v144H54a8 8 0 0 1-8-8z"/>
-                <path class="d-muted" d="M96 18v148"/>
-                <rect class="d-muted-fill" x="56" y="34" width="28" height="5" rx="2.5"/>
-                <rect class="d-muted-fill" x="56" y="48" width="22" height="5" rx="2.5"/>
-                <rect class="d-muted-fill" x="56" y="62" width="26" height="5" rx="2.5"/>
-                <rect class="d-soft" x="114" y="34" width="76" height="8" rx="4"/>
-                <rect class="d-signal-soft" x="114" y="56" width="178" height="88" rx="8"/>
-                <circle class="d-body" cx="138" cy="84" r="12"/>
-                <path class="d-thin" d="M132 85l6-5 6 5M134 84v6h8v-6"/>
-                <text class="d-text" x="158" y="83">Atmico</text>
-                <rect class="d-soft" x="158" y="90" width="72" height="6" rx="3"/>
-                <rect class="d-signal-fill" x="218" y="110" width="60" height="22" rx="5"/>
-                <path class="d-on-signal" d="M248 115v12M242 121h12"/>
-              </svg>
-            </div>
-            <figcaption>Ga in Home Assistant naar <strong>Instellingen → Apparaten &amp; diensten</strong>. Bij <strong>Ontdekt</strong> staat <strong>Atmico</strong> met de code van het label erachter. Klik op <strong>Toevoegen</strong>.</figcaption>
-          </figure>
-        </li>
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Plattegrond met één ruimte gemarkeerd voor de airco">
-                <rect class="d-soft" x="68" y="28" width="228" height="136" rx="6"/>
-                <rect class="d-body" x="64" y="24" width="228" height="136" rx="6"/>
-                <path class="d-line" d="M174 24v46M174 96v64M64 96h78M164 96h128"/>
-                <rect class="d-signal-soft" x="180" y="30" width="106" height="60" rx="4"/>
-                <rect class="d-body" x="206" y="36" width="54" height="16" rx="4"/>
-                <path class="d-muted" d="M214 48h38"/>
-                <path class="d-signal" d="M222 60v10M233 60v14M244 60v10"/>
-              </svg>
-            </div>
-            <figcaption>Geef hem een naam, bijvoorbeeld <strong>Airco slaapkamer</strong>, en kies de ruimte waar hij hangt. Dat kan later ook nog op de apparaatpagina.</figcaption>
-          </figure>
-        </li>
-      </ol>
-
-      <p class="note">Zodra Home Assistant of Homey gekoppeld is, gaat het lampje op de module
-        uit en staat <strong>Actieve modus</strong> aan. Valt je smarthome langer dan 15 minuten
-        weg, dan gaat <strong>Actieve modus</strong> vanzelf uit en zet de airco zichzelf na
-        ongeveer 5 minuten uit. De afstandsbediening blijft altijd werken.</p>
-
-      <h3>Homey</h3>
-      <p class="note">De Atmico-app voor Homey is nog in ontwikkeling en staat nog niet in de
-        Homey App Store. Tot die tijd is er een testversie voor de pilot.</p>
       <ol class="route">
-        <li>Installeer de <strong>Atmico</strong>-app via de Homey App Store op je Homey (Pro of Self-Hosted Server).</li>
-        <li>Ga naar <strong>Apparaten → + → Atmico → Atmico (MHI)</strong>.</li>
-        <li>Selecteer <strong>Atmico</strong> met de code van het label en koppel hem. Homey stelt
-          de versleutelde verbinding automatisch in (op een nieuwe module hoef je geen sleutel in te
-          vullen).</li>
+        <li>Ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>.</li>
+        <li>Zoek onder <strong>Ontdekt</strong> naar <strong>Atmico</strong> en klik op <strong>Toevoegen</strong>. De code erachter is dezelfde als in de naam van de hotspot.</li>
+        <li>Geef hem een naam, bijvoorbeeld <strong>Airco slaapkamer</strong>, en kies de ruimte.</li>
       </ol>
-
+      <h3>Homey</h3>
+      <!-- Weghalen zodra de app in de Homey App Store staat. -->
+      <p class="note">De Atmico-app komt binnenkort in de Homey App Store.</p>
+      <ol class="route">
+        <li>Installeer de app <strong>Atmico</strong> uit de Homey App Store.</li>
+        <li>Voeg een apparaat toe en kies <strong>Atmico → Atmico (MHI)</strong>.</li>
+        <li>Kies je module. Homey beveiligt de verbinding vanzelf.</li>
+      </ol>
+      <p class="note"><strong>Valt je smarthome uit?</strong> De afstandsbediening blijft altijd werken. Heeft de module 15 minuten geen verbinding met Home Assistant of Homey, dan zet de airco zichzelf ongeveer 5 minuten later uit. Zo blijft hij niet ongemerkt aanstaan. Aanzetten kan gewoon weer met de afstandsbediening.</p>
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-          <p><strong>Atmico wordt niet automatisch gevonden.</strong> Wacht een paar minuten en
-            herlaad de pagina. Gebruik je een apart IoT-netwerk of VLAN, dan wordt automatisch
-            ontdekken (mDNS) vaak geblokkeerd. Zorg dat de module en Home Assistant of Homey op
-            hetzelfde netwerk zitten; in Home Assistant kun je hem eventueel ook handmatig toevoegen
-            via <strong>Integratie toevoegen → ESPHome</strong> met <code>atmico-xxxxxx.local</code>
-            of het IP-adres uit je router.</p>
-          <p><strong>Ik heb meerdere modules in huis.</strong> Doe ze één voor één. Op het label
-            van elke module staat een unieke 6-tekencode (<code>atmico-xxxxxx</code>) die ook in
-            Home Assistant en Homey te zien is.</p>
-          <p><strong>Home Assistant of Homey vraagt om een encryptiesleutel.</strong> Dan staat er
-            nog een oude sleutel in het geheugen (bijv. van een vorige installatie). Reset de module
-            5 seconden via het gaatje (zie <a href="#reset">Resetten &amp; later wijzigen</a>) en
-            stel wifi opnieuw in. Blijft het gebeuren, meld het op
-            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+          <p><strong>Atmico wordt niet gevonden.</strong> Wacht een paar minuten en controleer of de module op hetzelfde netwerk zit als Home Assistant of Homey, dus niet op een gastnetwerk of apart IoT-netwerk. Je kunt hem ook zelf toevoegen. In Home Assistant: <strong>Integratie toevoegen → ESPHome</strong>, met als host <code>atmico-xxxxxx.local</code> of het IP-adres uit je router. In Homey vul je hetzelfde adres in als hij niets vindt.</p>
+          <p><strong>Er wordt om een sleutel gevraagd.</strong> De module is dan al eerder gekoppeld. Gebruik je hem al in Homey, dan staat de sleutel daar in de apparaatinstellingen onder <strong>API-sleutel</strong>. Heb je de sleutel niet, reset de module dan (zie <a href="#reset">Resetten</a>). Bij een nieuwe module hoef je geen sleutel in te vullen.</p>
         </div>
       </details>
     </section>
 
-    <!-- 5. Testen -->
     <section class="guide-section" id="test" aria-labelledby="test-titel">
       <h2 id="test-titel">Testen</h2>
 
-      <ol class="frames">
-        <li class="frame">
-          <figure>
-            <div class="drawing">
-              <svg viewBox="0 0 360 190" role="img" aria-label="Binnenunit die reageert naast een Home Assistant-kaart waarop de temperatuur een graad omhoog gaat">
-                <rect class="d-body" x="26" y="46" width="184" height="56" rx="12"/>
-                <path class="d-muted" d="M42 86h152"/>
-                <path class="d-shade" d="M44 92h148l-6 10H50z"/>
-                <circle class="d-signal-fill" cx="190" cy="68" r="3"/>
-                <path class="d-signal" d="M216 56a12 12 0 0 1 0 16M223 50a20 20 0 0 1 0 28"/>
-                <path class="d-muted" d="M68 118c8 6 16-6 24 0s16 6 24 0M116 134c8 6 16-6 24 0s16 6 24 0"/>
-                <rect class="d-soft" x="252" y="38" width="84" height="114" rx="10"/>
-                <rect class="d-body" x="248" y="34" width="84" height="114" rx="10"/>
-                <circle class="d-signal-soft" cx="290" cy="78" r="24"/>
-                <text class="d-text-signal" x="278" y="83">22°</text>
-                <rect class="d-signal-fill" x="272" y="114" width="36" height="20" rx="5"/>
-                <path class="d-on-signal" d="M290 128v-8M285 123l5-5 5 5"/>
-              </svg>
-            </div>
-            <figcaption>Open de apparaatpagina van Atmico in Home Assistant en druk onder <strong>Diagnose</strong> op <strong>Zelftest</strong>. De module past de temperatuur kort met 1 °C aan (zonder de airco aan te zetten), wacht op bevestiging van de airco en zet hem direct terug.</figcaption>
-          </figure>
-        </li>
+      <ol class="route">
+        <li>Zet de airco aan vanuit Home Assistant of Homey.</li>
+        <li>Verander de temperatuur en kijk of de airco reageert.</li>
       </ol>
-
-      <p class="note"><strong>Gebruik je Homey?</strong> Open het apparaat in Homey en kies
-        <strong>Instellingen → Onderhoud → Zelftest starten</strong>.</p>
-
-      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Staat er <code>OK</code> met 0 frame-fouten? Dan ben je klaar.</span></p>
+      <p class="done"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Reageert de airco? Dan ben je klaar.</span></p>
 
       <details>
-        <summary>Uitleg van foutmeldingen</summary>
+        <summary>Reageert de airco niet?</summary>
         <div class="details-body">
-          <p><strong>Mislukt: geen signaal van airco.</strong> De module ontvangt geen gegevens van
-            de printplaat. Zet de groep uit en controleer of de stekker aan beide kanten helemaal
-            vastzit en op de juiste CNS-poort.</p>
-          <p><strong>Mislukt: zet Actieve modus eerst aan.</strong> Zet op dezelfde apparaatpagina
-            <strong>Actieve modus</strong> aan en druk opnieuw op <strong>Zelftest</strong>.</p>
-          <p><strong>Mislukt: geen reactie op commando (MISO/SB1).</strong> De module leest de airco
-            wel uit, maar de airco negeert commando's. Mogelijk is de extra pull-up (SB1) nodig of
-            ondersteunt dit model geen bediening via CNS. Haal de module (met de groep uit) uit de
-            airco en meld het resultaat op
-            <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
-          <p><strong>Mislukt / Waarschuwing: frame-fouten (+N).</strong> Er zit storing op de
-            verbinding of een stekker maakt slecht contact. Zet de groep uit, controleer de stekkers
-            en let erop dat de kabel niet strak langs een netsnoer loopt. Een paar losse fouten per
-            dag is normaal; veel fouten tijdens de zelftest niet.</p>
+          <p>Start dan de <strong>Zelftest</strong>. Die verandert de ingestelde temperatuur even met 1 °C, kijkt of de airco dat bevestigt en zet hem terug. De airco gaat er niet van aan.</p>
+          <p><strong>Home Assistant:</strong> open het apparaat Atmico en druk onder <strong>Diagnose</strong> op <strong>Zelftest</strong>. De uitslag staat bij <strong>Zelftest resultaat</strong>.</p>
+          <p><strong>Homey:</strong> open de instellingen van het apparaat en kies <strong>Onderhoud → Zelftest starten</strong>.</p>
+          <p><strong>OK.</strong> De verbinding met de airco werkt.</p>
+          <p><strong>Mislukt: geen signaal van airco.</strong> Zet de groep uit en controleer of de stekker goed in de CNS-aansluiting zit.</p>
+          <p><strong>Mislukt: zet Actieve modus eerst aan.</strong> De module mag de airco nu niet bedienen. Zet in Home Assistant de schakelaar <strong>Actieve modus</strong> aan en probeer het opnieuw. In Homey gaat dit vanzelf zodra de module verbonden is.</p>
+          <p><strong>Mislukt: geen reactie op commando.</strong> De module leest de airco wel uit, maar de airco voert niets uit. Mogelijk kan jouw model niet via CNS bediend worden. Meld het met je modelnummer op <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
+          <p><strong>Mislukt: terugzetten niet bevestigd.</strong> Controleer de ingestelde temperatuur: die kan 1 °C anders staan. Start de test daarna opnieuw.</p>
+          <p><strong>Frame-fouten</strong> (bij Mislukt of Waarschuwing). Er is storing op de kabel of de stekker maakt slecht contact. Zet de groep uit, druk de stekker goed aan en houd de kabel weg van de stroomdraden. Een enkele fout per dag is normaal.</p>
         </div>
       </details>
     </section>
 
-    <!-- 6. Resetten & later wijzigen -->
     <section class="guide-section" id="reset" aria-labelledby="reset-titel">
-      <h2 id="reset-titel">Resetten &amp; later wijzigen</h2>
+      <h2 id="reset-titel">Resetten en later wijzigen</h2>
 
       <ul class="info-list">
-        <li><strong>Nieuwe router of ander wifi-wachtwoord:</strong> zodra het oude netwerk weg is,
-          start de module na ongeveer 90 seconden vanzelf zijn hotspot <code>atmico-xxxxxx</code>
-          opnieuw. Verbind ermee en vul de nieuwe wifi-gegevens in.</li>
-        <li><strong>Overstappen naar een ander wifi-netwerk terwijl het oude nog aan staat, een
-          nieuwe smarthome-installatie (Home Assistant of Homey), of doorverkopen:</strong> druk in
-          Home Assistant op de apparaatpagina onder Diagnose op <strong>Fabrieksinstellingen</strong>,
-          of gebruik het gaatje (pinhole) hieronder. Dat wist het wifi-wachtwoord en de koppeling en
-          herstart de module naar de hotspot.</li>
-        <li><strong>Resetten zonder app (pinhole):</strong> steek een paperclip voorzichtig
-          in het kleine gaatje (pinhole) in de behuizing en houd de knop <strong>5 seconden</strong>
-          ingedrukt <em>terwijl de module al stroom heeft</em>. Laat los zodra hij herstart; na korte
-          tijd verschijnt de hotspot <code>atmico-xxxxxx</code> weer.</li>
-        <li><strong>Firmware-updates:</strong> nieuwe versies verschijnen vanzelf als
-          <strong>Firmware</strong> update-entiteit in Home Assistant, of via
-          <strong>Instellingen → Onderhoud → Firmware-update installeren</strong> in Homey.</li>
-        <li><strong>Stroomstoring:</strong> als de router na een stroomstoring langzamer opstart dan
-          90 seconden, staat de hotspot <code>atmico-xxxxxx</code> tijdelijk aan totdat de router
-          terug is en de module weer verbindt.</li>
+        <li><strong>Nieuwe router of ander wachtwoord:</strong> vindt de module het oude netwerk niet meer, dan komt na ongeveer 90 seconden de hotspot <code>atmico-xxxxxx</code> terug. Stel daar het nieuwe wifi in. Na een stroomstoring kan de hotspot ook even verschijnen, tot je router weer aan is.</li>
+        <li><strong>Updates:</strong> Home Assistant meldt een nieuwe versie vanzelf. In Homey kies je <strong>Onderhoud → Firmware-update installeren</strong> in de apparaatinstellingen.</li>
       </ul>
-
-      <div class="callout" role="note">
-        <p><strong>Let op bij het pinhole-knopje.</strong> Houd het knopje <em>niet</em> ingedrukt
-          terwijl je de stroom inschakelt: dan start de module in de programmeermodus in plaats van
-          normaal op. Zet eerst de stroom aan, wacht een paar seconden en houd hem dan 5 seconden
-          ingedrukt.</p>
-      </div>
+      <h3>Resetten</h3>
+      <p>Nodig als je de module weggeeft, of naar een ander wifi-netwerk wilt terwijl het oude nog aan staat. Resetten wist het wifi-wachtwoord en de koppeling. Daarna stel je wifi opnieuw in.</p>
+      <p><strong>In Home Assistant:</strong> open het apparaat Atmico en druk onder <strong>Diagnose</strong> op <strong>Fabrieksinstellingen</strong>.</p>
+      <p><strong>Met het knopje op de module:</strong></p>
+      <ol class="route">
+        <li>Zet de groep uit, open de airco en haal de stekker uit de CNS-aansluiting.</li>
+        <li>Neem de module mee en sluit hem met een USB-C-kabel aan op een telefoonlader. Wacht een paar seconden.</li>
+        <li>Houd met een paperclip het knopje in het gaatje 5 seconden ingedrukt. Na korte tijd verschijnt de hotspot <code>atmico-xxxxxx</code>.</li>
+        <li>Haal de USB-kabel eraf en bouw de module weer in, met de groep nog uit.</li>
+      </ol>
+      <p class="note"><strong>Gebruik je Homey?</strong> Stel na het resetten wifi in en kies dan <strong>Repareren</strong> bij het apparaat. Je Flows blijven bewaard.</p>
     </section>
 
     <!-- 7. Voorwaarden & privacy -->
     <section class="guide-section" id="terms" aria-labelledby="terms-titel">
-      <h2 id="terms-titel">Voorwaarden &amp; privacy</h2>
+      <h2 id="terms-titel">Voorwaarden en privacy</h2>
       <p>Je sluit zelf een module aan op de print van je airco. Dat doe je op eigen risico, en altijd
         met de groep in de meterkast uit. Er is geen helpdesk: deze pagina is de handleiding; fouten
         kun je melden via <a href="https://github.com/dartoum/atmico/issues">GitHub</a>.</p>
@@ -578,7 +413,7 @@
             ESPHome en het component mhi-ac-ctrl-esp32) die via de CNS-aansluiting met je airco
             praat. Het is geen product van Mitsubishi Heavy Industries of van de maker van de print,
             en die zijn er niet bij betrokken.</p>
-          <p><strong>Geen helpdesk.</strong> De module is getest op een SRK35ZS-W. Er is geen
+          <p><strong>Geen helpdesk.</strong> De module is getest op een SRK35ZS-W en een SRK50ZS-W. Er is geen
             ondersteuning of helpdesk; deze pagina is de handleiding. Je wettelijke rechten als
             koper blijven gelden.</p>
           <p><strong>Jouw verantwoordelijkheid.</strong> Je volgt de stappen op deze pagina, haalt
@@ -592,7 +427,8 @@
           <p><strong>Gegevens.</strong> Je wifi-wachtwoord vul je rechtstreeks in op de eigen
             hotspot van de module. De module praat alleen met je eigen smarthome (Home Assistant of
             Homey) op je eigen netwerk en vraagt geregeld aan deze website of er een update is.
-            De maker ontvangt geen gegevens en geen statistieken. Deze website en de updates staan
+            Gebruik je Home Assistant, dan geeft de module ook Bluetooth-berichten van sensoren in
+            de buurt aan Home Assistant door. De maker ontvangt geen gegevens en geen statistieken. Deze website en de updates staan
             op GitHub. GitHub ziet, zoals elke website, je IP-adres. Je taalkeuze en thema onthoudt
             alleen je eigen browser.</p>
         </div>
