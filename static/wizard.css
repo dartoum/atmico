@@ -226,10 +226,13 @@ code {
   margin: var(--space-5) 0 var(--space-3);
 }
 
-/* Logo's van derden naast elkaar onder de titel. Ze houden hun eigen lichte vlak; de rand maakt
-   dat ook in licht zichtbaar. */
+/* Titel met logo's van derden, rechts uitgelijnd. Op smalle schermen komen ze onder de titel.
+   De logo's houden hun eigen lichte vlak; de rand maakt dat ook in licht zichtbaar. */
+.brand-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.brand-head h2 { margin: 0; }
 .brands { display: flex; gap: var(--space-2); }
 .brands img { flex: none; border: 1px solid var(--color-border); border-radius: 0.5rem; }
+@media (min-width: 40rem) { .brands { margin-left: auto; } }
 
 .step-title {
   font-size: var(--font-size-step);
