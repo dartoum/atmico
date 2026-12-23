@@ -361,6 +361,7 @@
         <div class="details-body">
           <p><strong>Atmico is not found.</strong> Wait a few minutes and check that the module is on the same network as Home Assistant or Homey, not on a guest or separate IoT network. You can also add it yourself. In Home Assistant: <strong>Add integration → ESPHome</strong>, with <code>atmico-xxxxxx.local</code> or the IP address from your router as host. In Homey, enter the same address when it finds nothing.</p>
           <p><strong>You are asked for a key.</strong> The module has been paired before. If you already use it in Homey, you will find the key in the device settings under <strong>API encryption key</strong>. If you do not have the key, reset the module (see <a href="#factory-reset">Reset</a>). A new module does not ask for a key.</p>
+          <p><strong>Home Assistant still asks for a key after a reset.</strong> Choose <strong>Ignore</strong> for Atmico under <strong>Discovered</strong>. Then use the filter menu to show ignored integrations and choose <strong>Stop ignoring</strong> for Atmico. Atmico then appears again, without asking for a key.</p>
         </div>
       </details>
     </section>
