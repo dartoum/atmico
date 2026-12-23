@@ -361,7 +361,7 @@
         <li><strong>From Homey:</strong> open the device settings and look under <strong>API encryption key</strong>.</li>
       </ul>
       <p class="note"><strong>What if your smart home goes down?</strong> If Home Assistant or Homey is off for more than 15 minutes, the air conditioner switches itself off about 5 minutes later, so it does not keep running unintentionally. You can switch it back on with the remote control. When your smart home is back, the module reconnects by itself; the unit stays off until you or an automation switches it on.</p>
-      <p class="note"><strong>Remote control.</strong> It keeps working, except for the timer: the unit disables it while the module is connected. Use an automation or Flow instead.</p>
+      <p class="note"><strong>Remote control.</strong> It keeps working, except for the timer: the unit disables it while the module is connected. Use an automation or Flow instead. Its display does not change when you control the air conditioner from Home Assistant or Homey. When you press a button, all settings shown on the display apply again, including on or off.</p>
       <p class="note"><strong>Using your own room sensor?</strong> Pass on the temperature at least every 30 minutes. In Home Assistant, an automation enters it in <strong>Externe kamertemperatuur</strong> (external room temperature). In Homey, use the Flow card <strong>Set external room temperature</strong>. If that stops, the air conditioner uses its own sensor again.</p>
       <details>
         <summary>Something not working?</summary>
