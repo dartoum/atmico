@@ -354,13 +354,19 @@
         <li>Add a device and choose <strong>Atmico → Atmico (MHI)</strong>.</li>
         <li>Choose your module. Homey secures the connection by itself.</li>
       </ol>
+      <h3>Home Assistant and Homey</h3>
+      <p>You can use the module in both at the same time. Pair it in one system first. The other one then asks for a key, which you copy:</p>
+      <ul>
+        <li><strong>From Home Assistant:</strong> open the Atmico device and choose <strong>Show encryption key</strong>.</li>
+        <li><strong>From Homey:</strong> open the device settings and look under <strong>API encryption key</strong>.</li>
+      </ul>
       <p class="note"><strong>What if your smart home goes down?</strong> If Home Assistant or Homey is off for more than 15 minutes, the air conditioner switches itself off about 5 minutes later, so it does not keep running unintentionally. You can switch it back on with the remote control. When your smart home is back, the module reconnects by itself; the unit stays off until you or an automation switches it on.</p>
       <p class="note"><strong>Remote control.</strong> It keeps working, except for the timer: the unit disables it while the module is connected. Use an automation or Flow instead.</p>
       <details>
         <summary>Something not working?</summary>
         <div class="details-body">
           <p><strong>Atmico is not found.</strong> Wait a few minutes and check that the module is on the same network as Home Assistant or Homey, not on a guest or separate IoT network. You can also add it yourself. In Home Assistant: <strong>Add integration → ESPHome</strong>, with <code>atmico-xxxxxx.local</code> or the IP address from your router as host. In Homey, enter the same address when it finds nothing.</p>
-          <p><strong>You are asked for a key.</strong> The module has been paired before. Copy the key from the system that already has it. In Home Assistant: open the Atmico device and choose <strong>Show encryption key</strong>. In Homey: open the device settings and look under <strong>API encryption key</strong>. This way you can use the module in both at the same time. If you do not have the key, reset the module (see <a href="#factory-reset">Reset</a>). A new module does not ask for a key.</p>
+          <p><strong>You are asked for a key.</strong> The module has been paired before. Copy the key from the system that already has it, as described above under <strong>Home Assistant and Homey</strong>. If you do not have the key, reset the module (see <a href="#factory-reset">Reset</a>). A new module does not ask for a key.</p>
           <p><strong>Home Assistant still asks for a key after a reset.</strong> Choose <strong>Ignore</strong> for Atmico under <strong>Discovered</strong>. Then choose <strong>Show ignored integrations</strong> in the filter menu and <strong>Stop ignoring</strong> for Atmico. Atmico then appears again, without asking for a key.</p>
         </div>
       </details>
