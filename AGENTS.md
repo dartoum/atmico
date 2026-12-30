@@ -36,7 +36,7 @@ tester, Homey-app). Daarom gesplitst:
 - Tekeningen alleen bij inbouwen en wifi; koppelen in HA en Homey zijn genummerde stappen.
 - De sticker is op elke module gelijk (`atmico-xxxx`): nooit verwijzen naar een code op het label.
 - Volgorde: airco dicht, dan pas stroom. Wifi, koppelen, testen en resetten nooit met open kap onder spanning.
-- "Binnenkort" bij Homey staat alleen nog in `README.md`; weghalen zodra de app live staat.
+- De Homey-app staat sinds 2026-12-30 live: https://homey.app/a/nl.dartoum.atmico/
 - Lokaal bekijken: `.claude/launch.json` (python http.server op `static/`).
 - Volledige achtergrond (besluiten, hardware, juridisch) staat in de AGENTS.md van
   `atmico-firmware`, niet hier.
