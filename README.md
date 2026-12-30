@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="static/images/atmico-airco.png" alt="Airco aan de wand in een woonkamer" height="220">&nbsp;&nbsp;
-  <img src="static/images/atmico-dongle.png" alt="Atmico-dongle met 5-polige CNS-kabel" height="220">
+  <img src="static/images/atmico-airco.png" alt="Airco aan de wand in een woonkamer" width="40%">
+  <img src="static/images/atmico-dongle.png" alt="Atmico-dongle met 5-polige CNS-kabel" width="28%">
+  <img src="static/images/atmico-dashboards.webp" alt="Bediening op de telefoon: links Atmico in Homey, rechts een zelfgemaakt dashboard in Home Assistant" width="24%">
 </p>
 
 ## Nederlands
