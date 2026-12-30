@@ -21,6 +21,8 @@ CNS-poort van je **Mitsubishi Heavy Industries (MHI)**-airco aansluit. 100% loka
 en geen dure MHI WF-RAC-adapter nodig. Je stelt wifi draadloos in via de eigen hotspot van de
 dongle vanaf je telefoon (geen laptop of USB-kabel nodig).
 
+**Atmico kost € 69 en is te koop via [Marktplaats](https://link.marktplaats.nl/m2482449207).**
+
 **[Open de handleiding →](https://dartoum.github.io/atmico/)**
 
 ### Koppelen met je smarthome
@@ -50,16 +52,16 @@ De gewone afstandsbediening blijft werken, behalve de timer.
 Atmico gebruikt de **5-polige CNS-poort** in de binnenunit. Daar past één apparaat op: een
 WF-RAC-wifimodule moet je eerst loskoppelen, en met een bekabelde wandbediening gaat het niet samen.
 
-- **Getest met Atmico:** `SRK35ZS-W`, `SRK50ZS-W`.
-- **Getest door de maker van de firmware-component** (bron:
-  [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32)): `SRK25ZS-W`,
-  `SRK50ZS-W`.
-- **Gemeld werkend door andere gebruikers** (bron:
-  [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)): reeksen `SRK-ZS-W`,
-  `SRK-ZS-WF` en `SRK-ZR-WF`. Bij de WF-modellen zit de WF-RAC-module er standaard in.
-- **Niet geschikt:** `SRK-ZS-S`, `SRF-ZS-W`, `SRK-ZSPR-S`, `SRK71ZEA-S1` en `SRK35ZC-S`.
+- **Geschikt:** `SRK20ZS-W`, `SRK25ZS-W`, `SRK35ZS-W` en `SRK50ZS-W`. De 35 en 50 zijn met
+  Atmico getest. De 20 en 25 werken volgens andere gebruikers van dezelfde firmware-component
+  (bron: [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32)).
+- **Waarschijnlijk geschikt:** `SRK-ZS-WF` en `SRK-ZR-WF`. Gemeld werkend door andere gebruikers
+  (bron: [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)), maar nog niet met Atmico
+  getest. Bij deze modellen zit de WF-RAC-module er standaard in.
+- **Nu niet ondersteund:** `SRK-ZS-S`, `SRF-ZS-W`, `SRK-ZSPR-S`, `SRK71ZEA-S1` en `SRK35ZC-S`.
 
-Staat jouw model er niet bij? Dan is het nog niet getest.
+Heb je een ander model? Vraag het vóór je koopt via [GitHub Issues](https://github.com/dartoum/atmico/issues),
+met het type van je binnenunit. Dat staat op het typeplaatje.
 
 ### Privacy en fouten melden
 
@@ -75,6 +77,8 @@ Atmico is a ready-to-use Wi-Fi dongle that plugs straight into the 5-pin CNS por
 of your **Mitsubishi Heavy Industries (MHI)** air conditioner. 100% local — no cloud and no
 expensive MHI WF-RAC adapter required. Set up Wi-Fi wirelessly through the dongle's own hotspot
 from your phone (no laptop or USB cable needed).
+
+**Atmico costs €69 and is sold through [Marktplaats](https://link.marktplaats.nl/m2482449207)** (Dutch marketplace).
 
 **[Open the setup guide →](https://dartoum.github.io/atmico/)**
 
@@ -105,16 +109,16 @@ Your regular remote control keeps working, except for its timer.
 Atmico uses the **5-pin CNS port** in the indoor unit. It takes one device: unplug a WF-RAC Wi-Fi
 adapter first, and it cannot be combined with a wired wall controller.
 
-- **Tested with Atmico:** `SRK35ZS-W`, `SRK50ZS-W`.
-- **Tested by the firmware component's author** (source:
-  [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32)): `SRK25ZS-W`,
-  `SRK50ZS-W`.
-- **Reported working by other users** (source:
-  [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)): series `SRK-ZS-W`,
-  `SRK-ZS-WF`, and `SRK-ZR-WF`. The WF models come with the WF-RAC adapter fitted.
-- **Not suitable:** `SRK-ZS-S`, `SRF-ZS-W`, `SRK-ZSPR-S`, `SRK71ZEA-S1`, and `SRK35ZC-S`.
+- **Suitable:** `SRK20ZS-W`, `SRK25ZS-W`, `SRK35ZS-W`, and `SRK50ZS-W`. The 35 and 50 have been
+  tested with Atmico. The 20 and 25 work according to other users of the same firmware component
+  (source: [hberntsen/mhi-ac-ctrl-esp32](https://github.com/hberntsen/mhi-ac-ctrl-esp32)).
+- **Probably suitable:** `SRK-ZS-WF` and `SRK-ZR-WF`. Reported working by other users
+  (source: [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)), but not yet tested with
+  Atmico. These models come with the WF-RAC adapter fitted.
+- **Not supported at the moment:** `SRK-ZS-S`, `SRF-ZS-W`, `SRK-ZSPR-S`, `SRK71ZEA-S1`, and `SRK35ZC-S`.
 
-Model not listed? Then it has not been tested yet.
+Have a different model? Ask before you buy via [GitHub Issues](https://github.com/dartoum/atmico/issues),
+and include the model of your indoor unit. You can find it on the rating plate.
 
 ### Privacy and reporting issues
 
