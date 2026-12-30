@@ -67,13 +67,16 @@ met het type van je binnenunit. Dat staat op het typeplaatje.
 ### Veelgestelde vragen
 
 **Hoe koppel ik mijn Mitsubishi Heavy Industries-airco aan Homey of Home Assistant?**
+
 Sluit Atmico aan op de CNS-poort van de binnenunit en verbind hem met je wifi. Daarna voeg je hem
 toe in Homey of Home Assistant. Dat duurt ongeveer een half uur.
 
 **Heb ik de WF-RAC-module of de Smart M-Air-app nodig?**
+
 Nee. Atmico komt op de plek van de WF-RAC-module en werkt zonder die app en zonder cloud.
 
 **Werkt Atmico met Mitsubishi Electric (MELCloud)?**
+
 Nee. Mitsubishi Electric is een ander merk. Atmico is alleen voor Mitsubishi Heavy Industries.
 
 ### Privacy en fouten melden
@@ -136,13 +139,16 @@ and include the model of your indoor unit. You can find it on the rating plate.
 ### Frequently asked questions
 
 **How do I connect my Mitsubishi Heavy Industries air conditioner to Homey or Home Assistant?**
+
 Plug Atmico into the CNS port of the indoor unit and connect it to your Wi-Fi. Then add it in Homey
 or Home Assistant. This takes about half an hour.
 
 **Do I need the WF-RAC adapter or the Smart M-Air app?**
+
 No. Atmico takes the place of the WF-RAC adapter and works without that app and without a cloud.
 
 **Does Atmico work with Mitsubishi Electric (MELCloud)?**
+
 No. Mitsubishi Electric is a different brand. Atmico is only for Mitsubishi Heavy Industries.
 
 ### Privacy and reporting issues
