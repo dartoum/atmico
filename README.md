@@ -47,8 +47,8 @@ De gewone afstandsbediening blijft werken, behalve de timer.
 
 ### Ondersteunde MHI-modellen
 
-Vereist een **vrije 5-polige CNS-poort** (niet te combineren met een WF-RAC-module of bekabelde
-wandbediening).
+Atmico gebruikt de **5-polige CNS-poort** in de binnenunit. Daar past één apparaat op: een
+WF-RAC-wifimodule moet je eerst loskoppelen, en met een bekabelde wandbediening gaat het niet samen.
 
 - **Getest met Atmico:** `SRK35ZS-W`, `SRK50ZS-W`.
 - **Getest door de maker van de firmware-component** (bron:
@@ -56,10 +56,8 @@ wandbediening).
   `SRK50ZS-W`.
 - **Gemeld werkend door andere gebruikers** (bron:
   [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)): reeksen `SRK-ZS-W`,
-  `SRK-ZS-S`, `SRK-ZS-WF`, `SRK-ZR-WF`, `SRF-ZS-W` en `SRC-ZS-S`.
-- **Gemeld als niet-werkend** (bron:
-  [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)): `SRK71ZEA-S1`,
-  `SRK35ZC-S` en `SRK-ZSPR-S` (behalve `SRK63ZSPR-S`).
+  `SRK-ZS-WF` en `SRK-ZR-WF`. Bij de WF-modellen zit de WF-RAC-module er standaard in.
+- **Niet geschikt:** `SRK-ZS-S`, `SRF-ZS-W`, `SRK-ZSPR-S`, `SRK71ZEA-S1` en `SRK35ZC-S`.
 
 Staat jouw model er niet bij? Dan is het nog niet getest.
 
@@ -104,8 +102,8 @@ Your regular remote control keeps working, except for its timer.
 
 ### Supported MHI models
 
-Requires a **free 5-pin CNS port** (cannot be combined with a WF-RAC adapter or a wired wall
-controller).
+Atmico uses the **5-pin CNS port** in the indoor unit. It takes one device: unplug a WF-RAC Wi-Fi
+adapter first, and it cannot be combined with a wired wall controller.
 
 - **Tested with Atmico:** `SRK35ZS-W`, `SRK50ZS-W`.
 - **Tested by the firmware component's author** (source:
@@ -113,10 +111,8 @@ controller).
   `SRK50ZS-W`.
 - **Reported working by other users** (source:
   [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)): series `SRK-ZS-W`,
-  `SRK-ZS-S`, `SRK-ZS-WF`, `SRK-ZR-WF`, `SRF-ZS-W`, and `SRC-ZS-S`.
-- **Reported not working** (source:
-  [absalom-muc/MHI-AC-Ctrl](https://github.com/absalom-muc/MHI-AC-Ctrl)): `SRK71ZEA-S1`,
-  `SRK35ZC-S`, and `SRK-ZSPR-S` (except `SRK63ZSPR-S`).
+  `SRK-ZS-WF`, and `SRK-ZR-WF`. The WF models come with the WF-RAC adapter fitted.
+- **Not suitable:** `SRK-ZS-S`, `SRF-ZS-W`, `SRK-ZSPR-S`, `SRK71ZEA-S1`, and `SRK35ZC-S`.
 
 Model not listed? Then it has not been tested yet.
 
